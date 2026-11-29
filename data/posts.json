@@ -1,5 +1,104 @@
 [
  {
+  "id": 7951,
+  "date": "2026-11-27T15:00:22+00:00",
+  "link": "https://www.eleman.net/is-ilani/karakazan-bulasikcisi-i4816187",
+  "post": 795,
+  "kind": "job",
+  "title": "Қозон ювувчи (Karakazan Bulaşıkçısı)",
+  "company": "His Catering",
+  "place": "İstanbul, Ümraniye",
+  "salary": "45.000 TL",
+  "schedule": "Тўлиқ иш куни",
+  "points": [
+   "Маош 45.000 TL, тушлик, сервис ва суғурта берилади"
+  ],
+  "w": 640,
+  "h": 800
+ },
+ {
+  "id": 7952,
+  "date": "2026-11-27T15:00:22+00:00",
+  "link": "https://www.eleman.net/is-ilani/asci-yardimcisi-i4815968",
+  "post": 795,
+  "kind": "job",
+  "title": "Ошпаз ёрдамчиси (Aşçı Yardımcısı)",
+  "company": "ISS HAZIR YEMEK ÜRETİM VE HİZMET",
+  "place": "İstanbul, Beşiktaş",
+  "salary": "39.000 TL",
+  "schedule": "07:00 - 16:00",
+  "points": [
+   "Брут маош 39.000 TL ва 3.628 TL йўл ҳақи берилади"
+  ],
+  "w": 640,
+  "h": 800
+ },
+ {
+  "id": 7953,
+  "date": "2026-11-27T15:00:22+00:00",
+  "link": "https://www.eleman.net/is-ilani/depo-personeli-i4816292",
+  "post": 795,
+  "kind": "job",
+  "title": "Омбор ходими (Depo Personeli)",
+  "company": "Avva Mağazacılık",
+  "place": "İstanbul, Bahçelievler",
+  "salary": "28.075 TL",
+  "schedule": "Сменали иш",
+  "points": [
+   "Маош 28.075 TL, логистика омборига бепул сервис бор"
+  ],
+  "w": 640,
+  "h": 800
+ },
+ {
+  "id": 7954,
+  "date": "2026-11-27T15:00:22+00:00",
+  "link": "https://www.eleman.net/is-ilani/temizlik-personeli-beykoz-i4816085",
+  "post": 795,
+  "kind": "job",
+  "title": "Тозалик ходими (Temizlik Personeli)",
+  "company": "ISS TESİS YÖNETİM HİZMETLERİ A.Ş.",
+  "place": "İstanbul, Beykoz",
+  "salary": "28.000 TL - 35.000 TL",
+  "schedule": "Сменали иш",
+  "points": [
+   "Брут маош 33.030 TL, йўл ҳақи берилади"
+  ],
+  "w": 640,
+  "h": 800
+ },
+ {
+  "id": 793,
+  "date": "2026-11-27T12:00:24+00:00",
+  "link": "https://www.akdenizmanset.com.tr/20-ilde-sari-alarm-kar-kuvvetli-yagis-ve-firtina-uyarisi",
+  "kind": "news",
+  "title": "20 та вилоятда сариқ огоҳлантириш: қор ва кучли бўрон кутилмоқда",
+  "cat": "obhavo",
+  "lead": "Туркиянинг 20 та вилоятида қор, кучли ёмғир ва бўрон хавфи сабабли сариқ даражали огоҳлантириш эълон қилинди.",
+  "facts": [
+   "20 та вилоятда сариқ огоҳлантириш берилди",
+   "Қор, кучли ёмғир ва бўрон кутилмоқда"
+  ],
+  "source": "akdenizmanset.com.tr",
+  "w": 640,
+  "h": 800
+ },
+ {
+  "id": 791,
+  "date": "2026-11-27T09:31:19+00:00",
+  "link": "https://www.haberet.com/gundem/cumhurbaskani-erdogan-imzaladi-karadaga-turkiyeden-vize-yaniti-18-yillik-uygulama-sona-erdi-111421",
+  "kind": "news",
+  "title": "Туркия Қоратоғга 18 йиллик визасиз режимни бекор қилди",
+  "cat": "hujjat",
+  "lead": "Президент Эрдўған имзолаган қарорга кўра, Қоратоғ фуқаролари учун Туркияга 18 йил давомида амал қилган визасиз кириш амалиёти тугатилди.",
+  "facts": [
+   "Энди Қоратоғ фуқаролари Туркияга кириш учун виза олишлари керак бўлади."
+  ],
+  "source": "haberet.com",
+  "w": 640,
+  "h": 800
+ },
+ {
   "id": 7891,
   "date": "2026-11-27T06:30:36+00:00",
   "link": "https://www.eleman.net/is-ilani/ayristirma-personeli-sultanbeyli-i4815641",
