@@ -9,9 +9,9 @@ from translit import to_latin, slugify
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://muslimceek.github.io"
-TG = "https://t.me/turk_ish_iskandar"
+TG = "https://t.me/turkiya_360"
 BOT = "https://t.me/istanbulda_ish_bot"
-HANDLE, BRAND = "@turk_ish_iskandar", "TURK | ISH"
+HANDLE, BRAND = "@turkiya_360", "TURKIYA 360"
 IST = timezone(timedelta(hours=3))
 PER_PAGE = 24
 LP = "@@L@@"          # language path prefix, filled in per script version
@@ -37,7 +37,7 @@ LINKS = [
     ("İBB", "Истанбул шаҳар ҳокимлиги: транспорт, тадбирлар ва шаҳар эълонлари.", "https://www.ibb.istanbul"),
 ]
 FAQ = [
-    ("«TURK | ISH» канали нима?",
+    ("«TURKIYA 360» канали нима?",
      "Туркияда, асосан Истанбулда яшаётган ва ишлаётган ўзбеклар учун бепул Telegram канал. Ҳар куни шаҳар янгиликлари, нархлар, ҳужжатлар бўйича ўзгаришлар ва иш эълонлари ўзбек тилида чиқади."),
     ("Иш эълонлари қаердан олинади?",
      "Эълонлар Туркиядаги очиқ иш сайтларидан танлаб олинади ва ўзбек тилига қисқача таржима қилинади. Ҳар бир эълонда асл манбага ҳавола бор — ариза ўша ерда топширилади."),
