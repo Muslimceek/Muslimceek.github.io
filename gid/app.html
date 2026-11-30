@@ -51,13 +51,25 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .opill:active{transform:scale(.94)}
 .opill.on{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgb(0 122 255/.32)}
 
-.dpicks{display:flex;gap:9px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px 6px;scrollbar-width:none}.dpicks::-webkit-scrollbar{display:none}
-.dpick{position:relative;flex:none;width:118px;height:84px;border-radius:18px;overflow:hidden;background:#111;text-align:left;box-shadow:0 6px 16px rgb(15 23 42/.12);transition:transform 200ms var(--out),box-shadow 200ms ease}
-.dpick:active{transform:scale(.94)}
-.dpick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dpick:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgb(0 0 0/.82) 100%)}
-.dpick span{position:absolute;z-index:2;left:8px;right:8px;bottom:7px;color:#fff;font-size:.74rem;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dpick.on{box-shadow:0 0 0 2.5px var(--blue),0 10px 22px rgb(0 122 255/.32);transform:translateY(-2px)}
+.dpicks{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 16px;padding:4px 16px 8px;scrollbar-width:none}.dpicks::-webkit-scrollbar{display:none}
+.dpick{position:relative;flex:none;width:134px;height:104px;border-radius:20px;overflow:hidden;background:#0b1220;text-align:left;box-shadow:0 8px 22px rgb(15 23 42/.18),inset 0 1px 0 rgb(255 255 255/.26);transition:transform 220ms cubic-bezier(.34,1.56,.64,1),box-shadow 220ms ease}
+.dpick:active{transform:scale(.93)}
+.dpick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 420ms var(--out)}
+.dpick:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.24) 0%,transparent 35%,rgb(0 0 0/.86) 100%)}
+.dpick .dpTag{position:absolute;z-index:2;top:7px;left:7px;padding:2.5px 7px;border-radius:999px;font-size:.62rem;font-weight:800;color:#fff;background:rgba(16,185,129,.84);backdrop-filter:blur(8px)}
+.dpick .dpTag.vip{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.dpick span.dpName{position:absolute;z-index:2;left:9px;right:9px;bottom:8px;color:#fff;font-size:.77rem;font-weight:700;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 8px rgb(0 0 0/.5)}
+.dpick.on{box-shadow:0 0 0 2.5px #38bdf8,0 12px 26px rgb(14 165 233/.36);transform:translateY(-2px)}
+.dpick.locked img{filter:brightness(.86)}
+
+/* Blurred Secret Text for Locked VIP Places (Curiosity / FOMO Effect) */
+.blurTxt{filter:blur(5.5px);-webkit-user-select:none;user-select:none;pointer-events:none;opacity:.88}
+.vipBlurWrap{position:relative}
+.vipGateBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:18px;margin-bottom:14px;background:linear-gradient(135deg,rgb(245 158 11/.2),rgb(234 88 12/.14));border:.5px solid rgb(245 158 11/.45);cursor:pointer;transition:transform 160ms var(--out)}
+.vipGateBar:active{transform:scale(.97)}
+.vipGateBar b{display:block;font-size:.86rem;font-weight:800;color:#f59e0b}
+.vipGateBar small{display:block;font-size:.74rem;color:var(--label2);margin-top:1px}
+.vipGateBar span.vgbBtn{flex:none;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111827;font-size:.74rem;font-weight:800}
 
 /* Apple Wallet Boarding Pass */
 .pass{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(155deg,#0c2461 0%,#0a66e6 55%,#0ea5e9 100%);color:#fff;padding:18px;margin-bottom:14px;box-shadow:0 18px 40px rgb(10 102 230/.28),inset 0 1px 0 rgb(255 255 255/.3)}
@@ -889,6 +901,7 @@ function updatePinModes(){
 }
 
 const FREE_IDS=new Set(['ayasofya','kuzguncuk','ortakoy','galata','uskudar']);
+if(location.search.includes('demo=1')){try{localStorage.removeItem('gid_vip');localStorage.removeItem('gid_auth')}catch(_){}}
 let isVip=false;try{isVip=!!localStorage.getItem('gid_vip')||!!localStorage.getItem('gid_auth')}catch(e){}
 const isLocked=id=>!isVip&&!FREE_IDS.has(id);
 const ADMIN_TG='Muslim_Ostanov';
@@ -924,11 +937,11 @@ function openPaywall(itemName=''){
 function renderCardHtml(p){
   const c=CAT[p.category]||CAT.history,sv=saved.includes(p.id),fr=isFree(p),lk=isLocked(p.id);
   return `<div class="mcard glass ${p.id===activeId?'active':''}" data-cid="${p.id}">
-    <div class="mcard-img" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${esc(p.name)}" loading="lazy"><span class="mcard-tag">${lk?'🔒 VIP':(Lstr('c_'+p.category)||c[2])}</span></div>
+    <div class="mcard-img" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><span class="mcard-tag">${lk?'🔒 VIP':(Lstr('c_'+p.category)||c[2])}</span></div>
     <div class="mcard-body">
       <div>
-        <div class="mcard-title" data-p="${p.id}">${esc(p.name)}</div>
-        <div class="mcard-meta">${lk?'<span class="vipTag">🔒 VIP</span>':(fr?`<span class="mcard-free">${Lstr('freeTag')}</span>`:'')}<span>${esc(p.district.split('(')[0].trim())}</span></div>
+        <div class="mcard-title ${lk?'blurTxt':''}" data-p="${p.id}">${esc(p.name)}</div>
+        <div class="mcard-meta">${lk?'<span class="vipTag">🔒 VIP</span>':(fr?`<span class="mcard-free">${Lstr('freeTag')}</span>`:'')}<span class="${lk?'blurTxt':''}">${esc(p.district.split('(')[0].trim())}</span></div>
       </div>
       <div class="mcard-acts">
         ${lk?`<button class="mcard-go" data-p="${p.id}" style="background:linear-gradient(135deg,#f59e0b,#ea580c)"><i class="ph-fill ph-lock-key-open"></i>${Lstr('unlockBtn')}</button>`:`<a class="mcard-go" data-ext href="${gUrl(p)}"><i class="ph-fill ph-navigation-arrow"></i>${Lstr('goBtn')}</a><button class="mcard-open" data-p="${p.id}">${Lstr('openBtn')}</button>`}
@@ -1056,6 +1069,7 @@ $('#cats').onclick=e=>{
     map.fitBounds(L.latLngBounds(filtered.map(p=>p.coords)),{paddingTopLeft:[24,120],paddingBottomRight:[24,210],maxZoom:14});
   }
 };
+$('#q').onfocus=()=>{if(!isVip){$('#q').blur();openPaywall()}};
 $('#q').oninput=e=>{
   if(!isVip&&e.target.value.trim().length>0){e.target.value='';e.target.blur();openPaywall();return}
   query=e.target.value.toLowerCase().trim();gridLimit=40;list();
@@ -1065,7 +1079,7 @@ function renderGrid(){
   const slice=filtered.slice(0,gridLimit);
   mgrid.innerHTML=slice.length?slice.map(p=>{
     const c=CAT[p.category]||CAT.history,fr=isFree(p),lk=isLocked(p.id);
-    return `<button class="gcard" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${esc(p.name)}" loading="lazy"><div class="gt"><span class="gpill">${Lstr('c_'+p.category)||c[2]}</span>${lk?'<span class="gpill" style="background:linear-gradient(135deg,#f59e0b,#ea580c)">🔒 VIP</span>':(fr?`<span class="gpill" style="background:rgba(16,185,129,.78)">${Lstr('freeTag')}</span>`:'')}</div><div class="gb"><b>${esc(p.name)}</b><small>${esc(p.district.split('(')[0].trim())}</small></div></button>`;
+    return `<button class="gcard" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><div class="gt"><span class="gpill">${Lstr('c_'+p.category)||c[2]}</span>${lk?'<span class="gpill" style="background:linear-gradient(135deg,#f59e0b,#ea580c)">🔒 VIP</span>':(fr?`<span class="gpill" style="background:rgba(16,185,129,.78)">${Lstr('freeTag')}</span>`:'')}</div><div class="gb"><b class="${lk?'blurTxt':''}">${esc(p.name)}</b><small class="${lk?'blurTxt':''}">${esc(p.district.split('(')[0].trim())}</small></div></button>`;
   }).join('')+(filtered.length>gridLimit?`<button class="btn tinted wide" id="moreGrid" style="grid-column:span 2;margin-top:6px">${Lstr('showMore')} (${filtered.length-gridLimit})</button>`:''):`<p class="empty" style="grid-column:span 2">—</p>`;
 }
 
@@ -1219,7 +1233,7 @@ mb.addEventListener('click',e=>{
     if(MASTER_CODES.has(raw)){
       isVip=true;
       try{localStorage.setItem('gid_vip','1')}catch(_){}
-      close();list();today();haptic('medium');toast('👑 VIP OK! 252/252');
+      close();list();today();renderToPicks();$('#to').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');$('#to').value=toId;haptic('medium');toast('👑 VIP OK! 252/252');
       return;
     }
     const code=raw.slice(0,8).length>4?raw.slice(0,4)+'-'+raw.slice(4,8):raw;
@@ -1277,16 +1291,24 @@ $('#fromPills').onclick=e=>{
   fromKey=b.dataset.ok;renderOrigins();go();
 };
 
-$('#to').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+$('#to').innerHTML=P.map(p=>`<option value="${p.id}">${isLocked(p.id)?'🔒 ':''}${esc(p.name)}</option>`).join('');
 $('#to').value=toId;
-$('#toPicks').innerHTML=QUICK_DESTS.map(byId).filter(Boolean).map(p=>`<button class="dpick ${p.id===toId?'on':''}" data-dk="${p.id}"><img src="${pImg(p,true)}" alt="" loading="lazy"><span>${esc(p.name.split('—')[0].split('-')[0].trim())}</span></button>`).join('');
+function renderToPicks(){
+  $('#toPicks').innerHTML=QUICK_DESTS.map(byId).filter(Boolean).map(p=>{
+    const lk=isLocked(p.id);
+    return `<button class="dpick ${p.id===toId?'on':''} ${lk?'locked':''}" data-dk="${p.id}"><img src="${pImg(p,true)}" alt="" loading="lazy"><span class="dpTag ${lk?'vip':''}">${lk?'🔒 VIP':'FREE'}</span><span class="dpName ${lk?'blurTxt':''}">${esc(p.name.split('—')[0].split('-')[0].trim())}</span></button>`;
+  }).join('');
+}
+renderToPicks();
 $('#toPicks').onclick=e=>{
   const b=e.target.closest('[data-dk]');if(!b)return;
+  if(isLocked(b.dataset.dk))return openPaywall();
   tick();toId=b.dataset.dk;$('#to').value=toId;
   $('#toPicks').querySelectorAll('.dpick').forEach(x=>x.classList.toggle('on',x===b));
   go();
 };
 $('#to').onchange=()=>{
+  if(isLocked($('#to').value)){$('#to').value=toId;return openPaywall()}
   tick();toId=$('#to').value;
   $('#toPicks').querySelectorAll('.dpick').forEach(x=>x.classList.toggle('on',x.dataset.dk===toId));
   go();
@@ -1384,6 +1406,7 @@ function renderRoutes(){
 }
 $('#routes').addEventListener('click',e=>{
   const b=e.target.closest('[data-rs]');if(!b)return;
+  if(!isVip)return openPaywall();
   const k=b.dataset.rs;doneSteps[k]=!doneSteps[k];
   try{localStorage.setItem('gid_rsteps',JSON.stringify(doneSteps))}catch(_){}
   haptic();renderRoutes();
@@ -1405,10 +1428,10 @@ function renderChatUI(){
   say('bot',`<p>${Lstr('gidHello')}</p>`);
   $('#qs').innerHTML=Object.entries(A).map(([k,a])=>{const [ic,bg,tk,sub]=Q_META[k]||['chat-circle','var(--blue)','qBud','24/7'];return `<button class="qcard" data-q="${k}"><span class="qic" style="background:${bg}"><i class="ph-fill ph-${ic}"></i></span><div><b>${Lstr(tk)||a.question}</b><small>${sub}</small></div></button>`}).join('');
 }
-$('#qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tick();const a=A[b.dataset.q];say('me',esc(a.question));setTimeout(()=>say('bot',a.answerHtml,a.relatedIds),240)};
-$('#askIn').onfocus=()=>{document.body.classList.add('kbd');$('#tabs').classList.add('hide')};
+$('#qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!isVip)return openPaywall();tick();const a=A[b.dataset.q];say('me',esc(a.question));setTimeout(()=>say('bot',a.answerHtml,a.relatedIds),240)};
+$('#askIn').onfocus=()=>{if(!isVip){$('#askIn').blur();openPaywall();return}document.body.classList.add('kbd');$('#tabs').classList.add('hide')};
 $('#askIn').onblur=()=>{document.body.classList.remove('kbd');if(!isOpen)$('#tabs').classList.remove('hide')};
-$('#ask').onsubmit=e=>{e.preventDefault();const t=$('#askIn').value.trim();if(!t)return;$('#askIn').value='';say('me',esc(t));const q=t.toLowerCase(),has=(...w)=>w.some(x=>q.includes(x));
+$('#ask').onsubmit=e=>{e.preventDefault();if(!isVip)return openPaywall();const t=$('#askIn').value.trim();if(!t)return;$('#askIn').value='';say('me',esc(t));const q=t.toLowerCase(),has=(...w)=>w.some(x=>q.includes(x));
  const ans=(html,ids)=>setTimeout(()=>say('bot',html,ids),260);
  if(has('kema','parom','vapur','orol','buyukada','büyükada'))ans(A.which_ship.answerHtml,A.which_ship.relatedIds);
  else if(has('yashirin','kuzguncuk','pierre','camlica','hech kim'))ans(A.secret_gems.answerHtml,A.secret_gems.relatedIds);
@@ -1484,10 +1507,10 @@ function budget(){
   $('#barFo').style.width=Math.round(fo/tot*100)+'%';
   updateWallet();
 }
-document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.b.split(':');B[k]=Math.max(1,Math.min(k==='days'?30:20,B[k]+ +v));$('#bP').textContent=B.people;$('#bD').textContent=B.days;tick();budget()});
-$('#foodPills').onclick=e=>{const b=e.target.closest('[data-food]');if(!b)return;B.food=+b.dataset.food;$('#foodPills').querySelectorAll('.bpillBtn').forEach(x=>x.classList.toggle('on',x===b));tick();budget()};
-$('#ridePills').onclick=e=>{const b=e.target.closest('[data-rides]');if(!b)return;B.rides=+b.dataset.rides;$('#ridePills').querySelectorAll('.bpillBtn').forEach(x=>x.classList.toggle('on',x===b));tick();budget()};
-$('#tix').onchange=()=>{tick();budget()};
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(!isVip)return openPaywall();const [k,v]=b.dataset.b.split(':');B[k]=Math.max(1,Math.min(k==='days'?30:20,B[k]+ +v));$('#bP').textContent=B.people;$('#bD').textContent=B.days;tick();budget()});
+$('#foodPills').onclick=e=>{const b=e.target.closest('[data-food]');if(!b)return;if(!isVip)return openPaywall();B.food=+b.dataset.food;$('#foodPills').querySelectorAll('.bpillBtn').forEach(x=>x.classList.toggle('on',x===b));tick();budget()};
+$('#ridePills').onclick=e=>{const b=e.target.closest('[data-rides]');if(!b)return;if(!isVip)return openPaywall();B.rides=+b.dataset.rides;$('#ridePills').querySelectorAll('.bpillBtn').forEach(x=>x.classList.toggle('on',x===b));tick();budget()};
+$('#tix').onchange=e=>{if(!isVip){e.target.checked=!e.target.checked;return openPaywall()}tick();budget()};
 $('#prices').innerHTML=[...P.slice(0,30).map(p=>[p.name,p.entryPrice]),...G.ships.map(s=>[s.name,s.price])].map(([a,b])=>`<div class="row"><span class="tx">${esc(a)}</span><span class="val">${esc(b)}</span></div>`).join('');
 
 // ---- audio player: one voice at a time
@@ -1645,7 +1668,7 @@ function today(){
   <div class="tiles m-in m-d4">${TILE_DEF.map(([k,tk,bg,glow,svg])=>`<button class="tile" data-sec="${k}"><span class="squircle" style="background:${bg};--glow:${glow}">${svg}</span>${Lstr(tk)}</button>`).join('')}</div>
 
   <div class="sechead m-in m-d5"><h3>${Lstr('featuredH')}</h3><button type="button" id="allPlacesBtn">${Lstr('allBtn')} (${P.length})</button></div>
-  <div class="hstrip m-in m-d5">${featured.map(p=>{const c=CAT[p.category]||CAT.history;return `<button class="pmini" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${esc(p.name)}" loading="lazy"><span class="ptag">${c[2]}</span><span class="pinfo"><b>${esc(p.name)}</b><small>${esc(p.district.split('(')[0].trim())}</small></span></button>`}).join('')}</div>
+  <div class="hstrip m-in m-d5">${featured.map(p=>{const c=CAT[p.category]||CAT.history,lk=isLocked(p.id);return `<button class="pmini" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><span class="ptag" ${lk?'style="background:linear-gradient(135deg,#f59e0b,#ea580c)"':''}>${lk?'🔒 VIP':(Lstr('c_'+p.category)||c[2])}</span><span class="pinfo"><b class="${lk?'blurTxt':''}">${esc(p.name)}</b><small class="${lk?'blurTxt':''}">${esc(p.district.split('(')[0].trim())}</small></span></button>`}).join('')}</div>
 
   <div class="sechead m-in m-d6"><h3>${Lstr('todayPlan')}</h3></div>
   <button class="rcard m-in m-d6" id="planToday">
