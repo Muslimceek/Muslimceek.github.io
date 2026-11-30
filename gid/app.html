@@ -127,6 +127,65 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .total dl{margin:12px 0 0;padding-top:10px;border-top:.5px solid rgb(255 255 255/.34);display:grid;gap:6px}.total dl div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.total dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}.total dt{opacity:.92}
 .prose{padding:13px 16px;line-height:1.42}.prose p{margin:0 0 8px}.prose p:last-child{margin:0}
 /* === Redesigned Visual Place Card, Gid Chat, Byudjet Card & 5-Lang Picker === */
+/* === Luxury Editorial Place Card (Stories Carousel + Filmstrip + Sticky Glass Bar) === */
+.modal{border-radius:26px 26px 0 0}
+.mbody{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.pStage{position:relative;overflow:hidden;border-radius:0 0 32px 32px;background:#0a0f1c;box-shadow:0 18px 42px rgb(0 0 0/.35)}
+.pBars{position:absolute;z-index:5;top:12px;left:16px;right:56px;display:flex;gap:5px;pointer-events:none}
+.pBars span{flex:1;height:3px;border-radius:999px;background:rgb(255 255 255/.32);overflow:hidden}
+.pBars span i{display:block;height:100%;width:0;background:#fff;border-radius:999px}
+.pBars span.done i{width:100%}
+.pBars span.cur i{animation:barFill 4.2s linear forwards}
+@keyframes barFill{from{width:0}to{width:100%}}
+.pStage .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y}
+.pStage .gtrack::-webkit-scrollbar{display:none}
+.pStage .gtrack img{flex:none;width:100%;aspect-ratio:4/4.4;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;animation:kenBurns 14s ease-in-out infinite alternate}
+.pStage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.42) 0%,transparent 28%,transparent 52%,rgb(0 0 0/.88) 100%);pointer-events:none}
+.pTopPills{position:absolute;z-index:4;top:24px;left:16px;display:flex;align-items:center;gap:7px}
+.pGlassPill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgb(15 23 42/.52);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);color:#fff;font-size:.73rem;font-weight:700;border:.5px solid rgb(255 255 255/.26)}
+.pGlassPill.live{background:rgb(16 185 129/.78);border-color:rgb(255 255 255/.35)}
+.pHeroCap{position:absolute;z-index:4;left:18px;right:18px;bottom:18px;color:#fff}
+.pHeroCap h2{font-size:1.78rem;line-height:1.08;letter-spacing:-.03em;font-weight:800;text-shadow:0 4px 18px rgb(0 0 0/.45)}
+.pHeroMeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.pHeroLoc{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;font-weight:600;color:rgb(255 255 255/.88)}
+.pThumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}.pThumbs::-webkit-scrollbar{display:none}
+.pThumb{flex:none;width:54px;height:54px;border-radius:14px;overflow:hidden;border:2px solid rgb(255 255 255/.32);opacity:.72;transition:transform 220ms cubic-bezier(.34,1.56,.64,1),opacity 180ms ease,border-color 180ms ease}
+.pThumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pThumb.on{opacity:1;border-color:#fff;transform:scale(1.06);box-shadow:0 6px 16px rgb(0 0 0/.4)}
+
+.pPad{padding:20px 18px 10px}
+.pMetrics{display:flex;gap:10px;overflow-x:auto;margin:0 -18px 20px;padding:2px 18px 6px;scrollbar-width:none}.pMetrics::-webkit-scrollbar{display:none}
+.pMet{flex:none;min-width:136px;max-width:210px;padding:13px 14px;border-radius:20px;background:var(--cell);box-shadow:0 6px 20px rgb(15 23 42/.06),inset 0 .5px 0 var(--glass-edge)}
+.pMet .pmTop{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;margin-bottom:5px}
+.pMet .pmTop i{font-size:1rem}
+.pMet b{display:block;font-size:.9rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.pMet.free{background:linear-gradient(145deg,rgb(16 185 129/.18),rgb(5 150 105/.08));border:.5px solid rgb(16 185 129/.35)}
+.pMet.free b{color:#10b981}
+
+.pTipCard{position:relative;overflow:hidden;padding:17px 18px;border-radius:24px;margin-bottom:22px;background:linear-gradient(145deg,rgb(14 165 233/.16),rgb(99 102 241/.12));border:.5px solid rgb(56 189 248/.34)}
+.pTipCard .ptHead{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;color:var(--blue-text);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}
+.pTipCard p{margin:0;font-size:.94rem;line-height:1.45;font-weight:500}
+
+.pSecT{font-size:1.08rem;font-weight:800;letter-spacing:-.022em;margin:0 2px 12px}
+.pSeeGrid{display:grid;gap:9px;margin-bottom:22px}
+.pSeeItem{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:18px;background:var(--cell);font-size:.9rem;font-weight:600;line-height:1.3;box-shadow:0 4px 14px rgb(15 23 42/.05)}
+.pSeeItem i{flex:none;width:28px;height:28px;border-radius:10px;background:rgb(52 199 89/.16);color:#34c759;display:grid;place-items:center;font-size:1rem}
+
+.pInfoCards{display:grid;gap:11px;margin-bottom:22px}
+.pInfoCard{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start;padding:15px;border-radius:22px;background:var(--cell);box-shadow:0 6px 18px rgb(15 23 42/.055),inset 0 .5px 0 var(--glass-edge)}
+.pInfoCard .pic2{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.3rem}
+.pInfoCard small{display:block;font-size:.72rem;font-weight:700;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;margin-bottom:3px}
+.pInfoCard b{display:block;font-size:.9rem;font-weight:600;line-height:1.38}
+
+/* Sticky Floating Liquid Glass Bottom Action Dock inside Modal */
+.pDock{position:fixed;z-index:35;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);width:min(92vw,444px);display:flex;align-items:center;gap:8px;padding:8px;border-radius:26px;border:.5px solid var(--glass-edge);transition:transform 260ms var(--drawer),opacity 180ms ease}
+.pDock a.goMain{flex:1;height:46px;border-radius:18px;background:linear-gradient(135deg,#007aff,#0ea5e9);color:#fff;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 20px rgb(0 122 255/.34);transition:transform 160ms var(--out)}
+.pDock a.goMain:active,.pDock a.goSub:active,.pDock button:active{transform:scale(.93)}
+.pDock a.goSub{height:46px;padding:0 15px;border-radius:18px;background:var(--cell2);color:var(--label);font-size:.85rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.pDock button{width:46px;height:46px;border-radius:18px;background:var(--cell2);color:var(--label);display:grid;place-items:center;font-size:1.25rem;flex:none;transition:transform 180ms cubic-bezier(.34,1.56,.64,1),background 180ms ease,color 180ms ease}
+.pDock button.on{background:rgba(255,159,10,.2);color:#f59e0b}
+.pDock button.seenOn{background:rgba(52,199,89,.2);color:#34c759}
+
 .pad{padding:20px 18px 0}
 .mtitle{font-size:1.72rem;line-height:1.12;letter-spacing:-.028em;font-weight:800}
 .msub{margin:6px 0 18px;color:var(--label2);line-height:1.38;font-size:.94rem}
@@ -1030,40 +1089,88 @@ let saved=[];try{saved=JSON.parse(localStorage.getItem('gid_saved')||'[]')}catch
 function persist(){try{localStorage.setItem('gid_saved',JSON.stringify(saved))}catch(e){}const b=$('#planN');b.textContent=saved.length;b.classList.toggle('on',saved.length>0)}
 persist();
 const R=(ic,col,a,b)=>`<div class="row"><span class="ic" style="background:${col}"><i class="ph-fill ph-${ic}"></i></span><span class="tx">${a}${b?`<small>${b}</small>`:''}</span></div>`;
-function place(id){const p=byId(id);if(!p)return;if(isLocked(id))return openPaywall(p.name);const on=saved.includes(id);haptic();clearInterval(galTimer);
-  const seenBtn=`<button class="act" data-seen="${id}"><i class="${seen.includes(id)?'ph-fill':'ph'} ph-check-circle"></i>${seen.includes(id)?"Bo'ldim":'Bordim'}</button>`;
-  const saveBtn=`<button class="act" data-save="${id}"><i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i>${on?'Rejada':'Rejaga'}</button>`;
+function place(id){const p=byId(id);if(!p)return;if(isLocked(id))return openPaywall(p.name);const on=saved.includes(id),sn=seen.includes(id);haptic();clearInterval(galTimer);
   const ph=p.photos&&p.photos.length?p.photos:[{a:'Istanbul',l:'',u:'#'}];
   const imgs=p.img?[p.img]:ph.map((_,i)=>`photos/${p.id}-${i+1}.jpg`);
   const cat=CAT[p.category]||CAT.history;
-  const shortPrice=isFree(p)?'BEPUL (0 ₺)':p.entryPrice.split('•')[0].trim();
+  const fr=isFree(p);
+  const shortPrice=fr?Lstr('freeTag')+' (0 ₺)':p.entryPrice.split('•')[0].trim();
   const shortHours=p.hours.split('(')[0].trim();
   const shortLine=p.routeLine.split('→')[0].trim();
-  open(`<div class="gal"><span class="p-hero-badge"><i class="ph-fill ph-${cat[0]}" style="color:${cat[1]};margin-right:5px"></i>${esc(cat[2])}${isFree(p)?' · BEPUL':''}</span><div class="gtrack" id="gt">${imgs.map((src,i)=>`<img src="${src}" alt="${esc(p.name)}" ${i?'loading="lazy"':''}>`).join('')}</div><div class="gcap"><h2>${esc(p.name)}</h2><span>${esc(p.district)}</span></div>${imgs.length>1?`<div class="dots">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
-  <div class="pad rise">
-  <div class="qfacts">
-    <div class="qfact"><i class="ph-fill ph-ticket" style="color:#34c759"></i><b>${esc(shortPrice)}</b><small>Kirish</small></div>
-    <div class="qfact"><i class="ph-fill ph-clock" style="color:#ff9500"></i><b>${esc(shortHours)}</b><small>Vaqt</small></div>
-    <div class="qfact"><i class="ph-fill ph-train-simple" style="color:#007aff"></i><b>${esc(shortLine)}</b><small>${esc(p.routeCost.split('=')[0].trim())}</small></div>
+  const hasAudio=!p.img;
+  open(`
+  <div class="pStage">
+    ${imgs.length>1?`<div class="pBars" id="pBars">${imgs.map((_,i)=>`<span class="${i===0?'cur':''}"><i></i></span>`).join('')}</div>`:''}
+    <div class="pTopPills">
+      <span class="pGlassPill"><i class="ph-fill ph-${cat[0]}" style="color:${cat[1]}"></i>${esc(cat[2])}</span>
+      ${fr?`<span class="pGlassPill live">● ${Lstr('freeTag')}</span>`:''}
+    </div>
+    <div class="gtrack" id="gt">${imgs.map((src,i)=>`<img src="${src}" alt="${esc(p.name)}" ${i?'loading="lazy"':''}>`).join('')}</div>
+    <div class="pHeroCap">
+      <h2>${esc(p.name)}</h2>
+      <div class="pHeroMeta">
+        <span class="pHeroLoc"><i class="ph-fill ph-map-pin"></i>${esc(p.district)}</span>
+        ${imgs.length>1?`<span class="pGlassPill" id="pIdxPill">1 / ${imgs.length}</span>`:''}
+      </div>
+      ${imgs.length>1?`<div class="pThumbs" id="pThumbs">${imgs.map((src,i)=>`<button type="button" class="pThumb ${i===0?'on':''}" data-th="${i}"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+    </div>
   </div>
-  ${mapActs(gUrl(p),yUrl(p),saveBtn+seenBtn)}<div style="height:20px"></div>
-  <div class="alertpill" style="margin-bottom:20px;background:var(--tint);border:.5px solid rgb(0 122 255/.24)"><span class="aic" style="background:linear-gradient(135deg,#38bdf8,#007aff);box-shadow:0 4px 12px rgb(0 122 255/.28)"><i class="ph-fill ph-lightbulb"></i></span><div><b style="color:var(--blue-text)">Gid layfxaki</b>${esc(p.guideTipUz)}</div></div>
-  <div class="sechead" style="margin-top:0"><h3>Nimani ko'rish kerak</h3></div>
-  <div class="chips-see">${p.see.map(x=>`<span><i class="ph-fill ph-check-circle"></i>${esc(x)}</span>`).join('')}</div>
-  <div class="group" style="border-radius:22px;margin-bottom:18px">${R('train-simple','#007aff',p.routeLine,p.routeStation+' · '+p.routeCost)}${R('camera','#ff2d55',p.photoSpot,'Eng zo\'r kadr')}${R('coffee','#a2845e',p.sitWhere,"Qayerda o'tirish")}</div>
-  <div class="group" style="border-radius:22px;margin-bottom:26px"><details><summary class="row tap"><span class="ic" style="background:#5856d6"><i class="ph-fill ph-book-open"></i></span><span class="tx">Tarixi va batafsil<small>Qisqa ma'lumotni ochish</small></span><i class="ph ph-caret-right chev"></i></summary><div class="prose" style="padding-top:4px"><p>${esc(p.about)}</p><p>${esc(p.historyUz)}</p></div></details></div>
+
+  <div class="pPad rise">
+    ${hasAudio?`<button class="vbar" data-audio="${p.id}" style="margin-bottom:18px"><span class="vic"><i class="ph-fill ph-play-circle"></i></span><span class="vtx"><b>${Lstr('vTitle')}</b><small>${esc(p.name.split('—')[0].split('-')[0].trim())}</small></span><span class="veq"><i></i><i></i><i></i><i></i></span></button>`:''}
+
+    <div class="pMetrics">
+      <div class="pMet ${fr?'free':''}"><div class="pmTop"><i class="ph-fill ph-ticket" style="color:#34c759"></i><span>Kirish</span></div><b>${esc(shortPrice)}</b></div>
+      <div class="pMet"><div class="pmTop"><i class="ph-fill ph-clock" style="color:#ff9500"></i><span>Vaqt</span></div><b>${esc(shortHours)}</b></div>
+      <div class="pMet"><div class="pmTop"><i class="ph-fill ph-train-simple" style="color:#007aff"></i><span>Transport</span></div><b>${esc(shortLine)}</b></div>
+    </div>
+
+    <div class="pTipCard">
+      <div class="ptHead"><i class="ph-fill ph-sparkle"></i><span>Gid layfxaki</span></div>
+      <p>${esc(p.guideTipUz)}</p>
+    </div>
+
+    <h3 class="pSecT">Nimani ko'rish kerak</h3>
+    <div class="pSeeGrid">${p.see.map(x=>`<div class="pSeeItem"><i class="ph-fill ph-check-circle"></i><span>${esc(x)}</span></div>`).join('')}</div>
+
+    <div class="pInfoCards">
+      <div class="pInfoCard"><span class="pic2" style="background:linear-gradient(145deg,#38bdf8,#007aff)"><i class="ph-fill ph-train-simple"></i></span><div><small>Qanday boriladi</small><b>${esc(p.routeLine)} · ${esc(p.routeStation)} (${esc(p.routeCost)})</b></div></div>
+      <div class="pInfoCard"><span class="pic2" style="background:linear-gradient(145deg,#fb7185,#e11d48)"><i class="ph-fill ph-camera"></i></span><div><small>Eng zo'r foto nuqta</small><b>${esc(p.photoSpot)}</b></div></div>
+      <div class="pInfoCard"><span class="pic2" style="background:linear-gradient(145deg,#fbbf24,#d97706)"><i class="ph-fill ph-coffee"></i></span><div><small>Qayerda o'tirish</small><b>${esc(p.sitWhere)}</b></div></div>
+    </div>
+
+    <div class="group" style="border-radius:22px;margin-bottom:20px"><details><summary class="row tap"><span class="ic" style="background:#5856d6"><i class="ph-fill ph-book-open"></i></span><span class="tx">Tarixi va batafsil<small>Qisqa ma'lumotni ochish</small></span><i class="ph ph-caret-right chev"></i></summary><div class="prose" style="padding-top:4px"><p>${esc(p.about)}</p><p>${esc(p.historyUz)}</p></div></details></div>
+  </div>
+
+  <div class="pDock glass">
+    <a class="goMain" data-ext href="${gUrl(p)}"><i class="ph-fill ph-google-logo"></i>Google Maps</a>
+    <a class="goSub" data-ext href="${yUrl(p)}"><i class="ph-fill ph-compass"></i>Yandex</a>
+    <button type="button" class="${on?'on':''}" data-save="${id}" aria-label="Rejaga"><i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i></button>
+    <button type="button" class="${sn?'seenOn':''}" data-seen="${id}" aria-label="Bordim"><i class="${sn?'ph-fill':'ph'} ph-check-circle"></i></button>
   </div>`);
-  const gt=$('#gt'),ds2=mb.querySelectorAll('.dots i');
-  if(gt&&ds2.length>1){
+
+  const gt=$('#gt'),bars=mb.querySelectorAll('#pBars span'),thumbs=mb.querySelectorAll('#pThumbs .pThumb'),pill=$('#pIdxPill');
+  if(gt&&imgs.length>1){
     let gi=0;
-    gt.addEventListener('scroll',()=>{gi=Math.round(gt.scrollLeft/gt.clientWidth);ds2.forEach((d,i)=>d.classList.toggle('on',i===gi))},{passive:true});
+    const syncSlide=idx=>{
+      gi=idx;
+      bars.forEach((b,i)=>{b.className=i<gi?'done':(i===gi?'cur':'')});
+      thumbs.forEach((t,i)=>t.classList.toggle('on',i===gi));
+      if(pill)pill.textContent=`${gi+1} / ${imgs.length}`;
+    };
+    gt.addEventListener('scroll',()=>{const n=Math.round(gt.scrollLeft/gt.clientWidth);if(n!==gi)syncSlide(n)},{passive:true});
     gt.addEventListener('touchstart',()=>clearInterval(galTimer),{passive:true});
-    if(!REDUCE)galTimer=setInterval(()=>{if(!isOpen||!gt.clientWidth)return;gi=(gi+1)%ds2.length;gt.scrollTo({left:gi*gt.clientWidth,behavior:'smooth'})},4200);
+    mb.querySelector('#pThumbs')?.addEventListener('click',e=>{
+      const tb=e.target.closest('[data-th]');if(!tb)return;
+      clearInterval(galTimer);haptic();
+      const idx=+tb.dataset.th;gt.scrollTo({left:idx*gt.clientWidth,behavior:'smooth'});syncSlide(idx);
+    });
+    if(!REDUCE)galTimer=setInterval(()=>{if(!isOpen||!gt.clientWidth)return;const nxt=(gi+1)%imgs.length;gt.scrollTo({left:nxt*gt.clientWidth,behavior:'smooth'});syncSlide(nxt)},4200);
   }}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c&&!c.closest('#seg')&&!e.target.closest('[data-qsave]')&&!e.target.closest('[data-ext]'))place(c.dataset.p)});
 mb.addEventListener('click',e=>{
-  const v=e.target.closest('[data-seen]');if(v){const id=v.dataset.seen;seen=seen.includes(id)?seen.filter(x=>x!==id):[...seen,id];try{localStorage.setItem('gid_seen',JSON.stringify(seen))}catch(_){}haptic('medium');const on=seen.includes(id);v.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-check-circle"></i>${on?"Bo'ldim":'Bordim'}`;today();return}
-  const s=e.target.closest('[data-save]');if(s){const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();drawPlanRoute();list();haptic('medium');const on=saved.includes(id);s.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i>${on?'Rejada':'Rejaga'}`;return}
+  const v=e.target.closest('[data-seen]');if(v){const id=v.dataset.seen;seen=seen.includes(id)?seen.filter(x=>x!==id):[...seen,id];try{localStorage.setItem('gid_seen',JSON.stringify(seen))}catch(_){}haptic('medium');const on=seen.includes(id);v.classList.toggle('seenOn',on);v.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-check-circle"></i>`;today();return}
+  const s=e.target.closest('[data-save]');if(s){const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();drawPlanRoute();list();haptic('medium');const on=saved.includes(id);s.classList.toggle('on',on);s.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i>`;return}
   if(e.target.closest('#showPlanOnMap')){close();tab('map');if(gridMode)gridBtn.click();drawPlanRoute();const pts=saved.map(byId).filter(Boolean);if(pts.length&&map)map.fitBounds(L.latLngBounds(pts.map(p=>p.coords)),{paddingTopLeft:[30,120],paddingBottomRight:[30,210],maxZoom:14});return}
   const db=e.target.closest('[data-dist]');if(db){const [n,sub,c,z]=DISTRICTS[+db.dataset.dist];close();if(gridMode)gridBtn.click();if(map)map.flyTo(c,z,{duration:.8});toast('📍 '+n);return}
   const goBtn=e.target.closest('#vipCodeGo');if(goBtn){
@@ -1868,7 +1975,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(
 (async function(){
   const txt=document.getElementById('loadTxt'),done=()=>{const l=document.getElementById('load');if(l)l.remove()};
   try{
-    const r=await fetch('content.json?v=252',{cache:'no-store'});
+    const r=await fetch('content.json?v=253',{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     window.G=await r.json();
     start();
