@@ -235,6 +235,25 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .bleg small i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .bleg b{display:block;font-size:.86rem;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
 
+/* === My Money -> Lira Interactive Wallet Converter on Budget Screen === */
+.myWal{border-radius:24px;padding:16px;margin-bottom:16px;background:var(--cell);box-shadow:0 8px 24px rgb(15 23 42/.07),inset 0 .5px 0 var(--glass-edge)}
+.myWalHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.myWalHead b{font-size:.94rem;font-weight:800;letter-spacing:-.015em}
+.myWalHead small{font-size:.72rem;font-weight:700;color:var(--blue-text);padding:3px 9px;border-radius:999px;background:var(--tint)}
+.curPills{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 2px;scrollbar-width:none}.curPills::-webkit-scrollbar{display:none}
+.curPill{flex:none;height:34px;padding:0 11px;border-radius:999px;background:var(--bg);font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:transform 160ms var(--out),background 160ms ease,color 160ms ease}
+.curPill:active{transform:scale(.93)}
+.curPill.on{background:var(--blue);color:#fff;box-shadow:0 5px 14px rgb(0 122 255/.3)}
+.myWalInRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--bg);margin-bottom:10px}
+.myWalInRow input{min-height:36px;padding:0;background:none;font-size:1.45rem;font-weight:800;font-variant-numeric:tabular-nums}
+.myWalInRow span{font-size:.9rem;font-weight:800;color:var(--label2)}
+.myWalRes{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgb(16 185 129/.14),rgb(14 165 233/.12));border:.5px solid rgb(16 185 129/.3)}
+.myWalRes strong{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.myWalRes small{display:block;font-size:.74rem;color:var(--label2);margin-top:2px}
+.myWalStatus{font-size:.75rem;font-weight:800;padding:5px 10px;border-radius:12px;text-align:right;line-height:1.25;max-width:52%}
+.myWalStatus.ok{background:rgb(16 185 129/.2);color:#10b981}
+.myWalStatus.low{background:rgb(245 158 11/.22);color:#f59e0b}
+
 .bgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .bstepCard{padding:14px;border-radius:22px;background:var(--cell);box-shadow:0 6px 18px rgb(15 23 42/.055),inset 0 .5px 0 var(--glass-edge)}
 .bstepCard small{display:block;font-size:.74rem;font-weight:600;color:var(--label2);margin-bottom:10px}
@@ -730,6 +749,15 @@ body.kbd .ask{bottom:10px}#v-chat{padding-bottom:calc(90px + env(safe-area-inset
         <div><small><i style="background:#fbbf24"></i><span data-i="fo">Ovqat</span></small><b id="tFo">0 ₺</b></div>
       </div>
     </div>
+    <div class="myWal">
+      <div class="myWalHead"><b data-i="walTitle">Mening pulim → Turk lirasi</b><small id="walRate"></small></div>
+      <div class="curPills" id="curPills"></div>
+      <div class="myWalInRow"><input id="walIn" type="number" inputmode="decimal" value="500000" aria-label="Summa"><span id="walSym">₸</span></div>
+      <div class="myWalRes">
+        <div><strong id="walTL">0 ₺</strong><small id="walUsd">~$0 USD</small></div>
+        <div class="myWalStatus ok" id="walStatus"></div>
+      </div>
+    </div>
     <div class="bgrid2">
       <div class="bstepCard"><small id="lblPeople">Necha kishi</small><div class="bstepRow"><button data-b="people:-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button><output id="bP">2</output><button data-b="people:1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button></div></div>
       <div class="bstepCard"><small id="lblDays">Necha kun</small><div class="bstepRow"><button data-b="days:-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button><output id="bD">4</output><button data-b="days:1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button></div></div>
@@ -780,7 +808,7 @@ function velocity(hist){const n=hist.length;if(n<2)return 0;const a=hist[Math.ma
 
 function start(){
 const $=s=>document.querySelector(s),P=G.places,byId=id=>P.find(p=>p.id===id),fmt=n=>Math.round(n).toLocaleString('en-US');
-const FARE=46.2;let FX={usd:50,eur:56,uzs:238,rub:1.95,kzt:10.2};
+const FARE=46.2;let FX={usd:50,eur:56,uzs:238,rub:1.95,kzt:10.2,kgs:1.72,tjs:0.21};
 const gUrl=p=>`https://www.google.com/maps/search/?api=1&query=${p.coords[0]},${p.coords[1]}`;
 const yUrl=p=>`https://yandex.com/maps/?pt=${p.coords[1]},${p.coords[0]}&z=16&l=map`;
 const CAT={history:['bank','#f59e0b','Tarix'],secret:['diamond','#8e44ec','Yashirin'],food:['fork-knife','#ef4444','Ovqat'],photo:['camera','#0ea5a4','Foto'],bazaar:['shopping-bag','#e0701a','Bozor']};
@@ -814,7 +842,7 @@ function bindDrag(el,scroller,canDrag,move,end){
 
 let map=null,markers={},layers={},cat='all',query='',meDot=null,activeId=null,filtered=[],gridMode=false,planLine=null,baseLayer=null,styleIdx=0,gridLimit=40;
 const pImg=(p,t)=>p.img||(t?`photos/${p.id}-t.jpg`:`photos/${p.id}-1.jpg`);
-const isFree=p=>/bepul|0\s*tl/i.test(p.entryPrice);
+const isFree=p=>/bepul|бесплатн|тегін|бекер|ройгон|ücretsiz|0\s*tl|0\s*₺/i.test(p.entryPrice);
 const isUzbek=p=>/o'zbek|ozbek|buxoro|samarqand|ali qushchi|kumkap|aksaray|laleli/i.test(p.name+' '+p.turkishName+' '+p.guideTipUz);
 const FLAGSHIP=new Set(['ayasofya','kuzguncuk','buyukada','pierre_loti','anadolu_kavagi','valide_han','camlica','topkapi','galata','eminonu','suleymaniye','kapalicarsi','balat','dolmabahce','ortakoy','uskudar','ozbekler_tekkesi','otagtepe','kanlica','moda','kadikoy_bazaar','camondo']);
 const MAP_STYLES=[
@@ -1391,16 +1419,61 @@ $('#ask').onsubmit=e=>{e.preventDefault();const t=$('#askIn').value.trim();if(!t
  else if(has('galata','istiqlol','taksim'))ans("<p><b>Galata minorasi</b>ga <b>M2 Metro</b>da <b>Şişhane</b> bekatida tushing yoki Karaköydan <b>F2 Tünel</b> vagoniga chiqing (46.20 TL).</p>",['galata']);
  else ans("<p>Quyidagi mashhur joylardan birini tanlang — narx, yo'l va xarita tayyor:</p>",['kuzguncuk','buyukada','pierre_loti','ayasofya','ortakoy','ozbekler_tekkesi'])};
 
-// === Redesigned Byudjet (Apple Card + Visual Breakdown Bar + 1-Tap Pills) ===
-const B={people:2,days:4,food:1250,rides:4};
+// === Redesigned Byudjet (Apple Card + My Money -> Lira Converter + Breakdown Bar) ===
+const B={people:2,days:4,food:1250,rides:4,lastTotal:20000};
+const WAL_CURS=[
+  {code:'KZT',flag:'🇰🇿',sym:'₸',def:500000,rate:()=>FX.kzt},
+  {code:'UZS',flag:'🇺🇿',sym:"so'm",def:5000000,rate:()=>FX.uzs},
+  {code:'KGS',flag:'🇰🇬',sym:'сом',def:50000,rate:()=>FX.kgs},
+  {code:'TJS',flag:'🇹🇯',sym:'смн',def:5000,rate:()=>FX.tjs},
+  {code:'RUB',flag:'🇷🇺',sym:'₽',def:50000,rate:()=>FX.rub},
+  {code:'USD',flag:'🇺🇸',sym:'$',def:600,rate:()=>1/FX.usd}
+];
+let walCur='KZT';
+function initWalletCur(){
+  const map={kk:'KZT',uz:'UZS',cyr:'UZS',ky:'KGS',tg:'TJS',ru:'RUB',tr:'USD'};
+  walCur=map[lang]||'KZT';
+  const curObj=WAL_CURS.find(x=>x.code===walCur)||WAL_CURS[0];
+  const inp=$('#walIn');if(inp)inp.value=curObj.def;
+  $('#curPills').innerHTML=WAL_CURS.map(c=>`<button type="button" class="curPill ${c.code===walCur?'on':''}" data-wc="${c.code}">${c.flag} ${c.code}</button>`).join('');
+  updateWallet();
+}
+function updateWallet(){
+  const curObj=WAL_CURS.find(x=>x.code===walCur)||WAL_CURS[0];
+  const amt=+$('#walIn')?.value||0;
+  const perTL=curObj.rate()||1;
+  const tl=amt/perTL;
+  const usd=tl/FX.usd;
+  if($('#walSym'))$('#walSym').textContent=curObj.sym;
+  if($('#walRate'))$('#walRate').textContent=curObj.code==='USD'?`1 $ = ${FX.usd.toFixed(1)} ₺`:`1 ₺ ≈ ${perTL>=10?Math.round(perTL):perTL.toFixed(2)} ${curObj.sym}`;
+  if($('#walTL'))$('#walTL').textContent=fmt(tl)+' ₺';
+  if($('#walUsd'))$('#walUsd').textContent=`~$${fmt(usd)} USD`;
+  const st=$('#walStatus');
+  if(st){
+    const diff=Math.round(tl-B.lastTotal);
+    if(diff>=0){st.className='myWalStatus ok';st.textContent=`✅ ${Lstr('walOk')} +${fmt(diff)} ₺`;}
+    else{st.className='myWalStatus low';st.textContent=`⚠️ ${Lstr('walLow')} ${fmt(-diff)} ₺`;}
+  }
+}
+$('#curPills').onclick=e=>{
+  const b=e.target.closest('[data-wc]');if(!b)return;
+  tick();walCur=b.dataset.wc;
+  const curObj=WAL_CURS.find(x=>x.code===walCur)||WAL_CURS[0];
+  $('#walIn').value=curObj.def;
+  $('#curPills').querySelectorAll('.curPill').forEach(x=>x.classList.toggle('on',x===b));
+  updateWallet();
+};
+$('#walIn').oninput=updateWallet;
+
 $('#tix').innerHTML=G.tickets.map(t=>`<label class="row" style="margin:0;padding:13px 16px;font-size:.96rem;font-weight:500;color:var(--label)"><span class="tx">${esc(t.name)}<small>${fmt(t.tl)} ₺</small></span><span class="switch"><input type="checkbox" data-t="${t.tl}" ${t.on?'checked':''}><span></span></span></label>`).join('');
 function budget(){
   const {people:p,days:d,food,rides}=B;
   const tr=Math.round(Math.ceil(p/3)*165+p*d*rides*FARE);
   const ti=[...document.querySelectorAll('#tix input:checked')].reduce((s,c)=>s+ +c.dataset.t,0)*p;
   const fo=food*p*d,all=tr+ti+fo;
+  B.lastTotal=all;
   const el=$('#tTL');el.textContent=fmt(all)+' ₺';el.classList.remove('num-pop');void el.offsetWidth;el.classList.add('num-pop');
-  const locB=lang==='ru'?`${fmt(all*FX.rub)} ₽`:lang==='kk'?`${fmt(all*FX.kzt)} ₸`:lang==='ky'?`${fmt(all*FX.kzt/5.5)} сом`:`${fmt(all*FX.uzs)} so'm`;
+  const locB=lang==='ru'?`${fmt(all*FX.rub)} ₽`:lang==='kk'?`${fmt(all*FX.kzt)} ₸`:lang==='ky'?`${fmt(all*FX.kgs)} сом`:lang==='tg'?`${fmt(all*FX.tjs)} смн`:`${fmt(all*FX.uzs)} so'm`;
   $('#tFx').textContent=`~$${fmt(all/FX.usd)} USD · ~€${fmt(all/FX.eur)} · ≈ ${locB}`;
   $('#tNote').textContent=`${p} ${Lstr('paxW')} · ${d} ${Lstr('dayW')}`;
   $('#tPer').textContent=`1 ${Lstr('paxW')}: ${fmt(all/p)} ₺`;
@@ -1409,6 +1482,7 @@ function budget(){
   $('#barTr').style.width=Math.round(tr/tot*100)+'%';
   $('#barTi').style.width=Math.round(ti/tot*100)+'%';
   $('#barFo').style.width=Math.round(fo/tot*100)+'%';
+  updateWallet();
 }
 document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.b.split(':');B[k]=Math.max(1,Math.min(k==='days'?30:20,B[k]+ +v));$('#bP').textContent=B.people;$('#bD').textContent=B.days;tick();budget()});
 $('#foodPills').onclick=e=>{const b=e.target.closest('[data-food]');if(!b)return;B.food=+b.dataset.food;$('#foodPills').querySelectorAll('.bpillBtn').forEach(x=>x.classList.toggle('on',x===b));tick();budget()};
@@ -1436,7 +1510,7 @@ const listen=(src,t="Tinglash")=>`<button class="listen" data-audio="${src}"><i 
 
 // ---- live exchange rate, with a saved value for offline use
 function loadFx(){try{const c=JSON.parse(localStorage.getItem('gid_fx')||'null');if(c&&c.usd)FX={...FX,...c}}catch(e){}
-  fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{const r=d.rates;if(!r||!r.TRY)return;FX={usd:r.TRY,eur:r.TRY/r.EUR,uzs:r.UZS/r.TRY,rub:(r.RUB||95)/r.TRY,kzt:(r.KZT||500)/r.TRY,at:Date.now()};try{localStorage.setItem('gid_fx',JSON.stringify(FX))}catch(e){}budget();go();today()}).catch(()=>{})}
+  fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{const r=d.rates;if(!r||!r.TRY)return;FX={usd:r.TRY,eur:r.TRY/r.EUR,uzs:r.UZS/r.TRY,rub:(r.RUB||95)/r.TRY,kzt:(r.KZT||500)/r.TRY,kgs:(r.KGS||87)/r.TRY,tjs:(r.TJS||10.8)/r.TRY,at:Date.now()};try{localStorage.setItem('gid_fx',JSON.stringify(FX))}catch(e){}budget();go();today()}).catch(()=>{})}
 
 // ---- prayer times, calculated on the phone (Diyanet angles), so they work offline
 const CITY=[41.0082,28.9784,3];
@@ -1719,6 +1793,7 @@ const LANG_LIST=[
   ['ru','🇷🇺','Русский','RU'],
   ['kk','🇰🇿','Қазақша','KZ'],
   ['ky','🇰🇬','Кыргызча','KG'],
+  ['tg','🇹🇯','Тоҷикӣ','TJ'],
   ['tr','🇹🇷','Türkçe','TR']
 ];
 const AP_I18N={
@@ -1905,7 +1980,7 @@ const I18N={
     gidT:'Gid yordamchi',gidS:'1 tugmada tezkor javoblar · 24/7',gidHeroS:'Mavzuni bosing yoki savol yozing',askPh:'Savolingiz...',budT:'Byudjet',budS:'Tez va aniq sayohat hisoblagichi',people:'Necha kishi',days:'Necha kun',food:'Ovqatlanish uslubi (kuniga)',rides:'Kunlik transport',tix:'Muzey va kema chiptalari',tr:'Transport',ti:'Chiptalar',fo:'Ovqat',
     vAll:'Hammasi',vSec:'Yashirin',vFree:'Bepul',vUzb:"O'zbek izi",vPho:'Foto',vFoo:'Ovqat',vHis:'Tarix',vBaz:'Bozor',c_history:'Tarix',c_secret:'Yashirin',c_food:'Ovqat',c_photo:'Foto',c_bazaar:'Bozor',searchPh:'ta joydan qidiring...',showMore:"Yana ko'rsatish",
     pEntry:'Kirish',pTime:'Vaqt',pTip:'Gid layfxaki',pSee:"Nimani ko'rish kerak",pHow:'Qanday boriladi',pPhoto:"Eng zo'r foto nuqta",pSit:"Qayerda o'tirish",pHist:'Tarixi va batafsil',pHistS:"Qisqa ma'lumotni ochish",
-    myGps:'Mening joyim (GPS)',myGpsOk:'Mening joyim ✓',passTag:'Istanbulkart · 2 tomon',pFromLbl:'Qayerdan',pToLbl:'Qayerga',paxW:'kishi',dayW:'kun',saveW:'tejaysiz',minW:'daq',doneW:'bajarildi',qShip:'Kemalar',qSec:'Yashirin joylar',qAir:'Aeroportdan',qFood:'Halol ovqat',qShop:'Bozorlar',qBud:'1-kun rejasi',gidHello:"Salom! Men <b>Sardor Agha</b>. Yuqoridagi kartalardan birini bosing yoki savolingizni yozing 👇",bospT:'Bosfor siri',bospS:"$40–50 turist kemasi o'rniga oddiy Istanbulkart bilan 46–65 ₺ ga davlat kemasida suzing!",fEco:'Tejamkor',fMid:"O'rtacha",rWalk:'Piyoda',rAct:'Faol',priceTbl:'2026 narxlar jadvali',priceTblS:"Ko'p joylarga kirish bepul",
+    myGps:'Mening joyim (GPS)',myGpsOk:'Mening joyim ✓',passTag:'Istanbulkart · 2 tomon',pFromLbl:'Qayerdan',pToLbl:'Qayerga',paxW:'kishi',dayW:'kun',saveW:'tejaysiz',minW:'daq',doneW:'bajarildi',walTitle:'Mening pulim → Turk lirasi',walOk:'Yetadi!',walLow:'Yetmaydi:',qShip:'Kemalar',qSec:'Yashirin joylar',qAir:'Aeroportdan',qFood:'Halol ovqat',qShop:'Bozorlar',qBud:'1-kun rejasi',gidHello:"Salom! Men <b>Sardor Agha</b>. Yuqoridagi kartalardan birini bosing yoki savolingizni yozing 👇",bospT:'Bosfor siri',bospS:"$40–50 turist kemasi o'rniga oddiy Istanbulkart bilan 46–65 ₺ ga davlat kemasida suzing!",fEco:'Tejamkor',fMid:"O'rtacha",rWalk:'Piyoda',rAct:'Faol',priceTbl:'2026 narxlar jadvali',priceTblS:"Ko'p joylarga kirish bepul",
     onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 ta joy · Google Xarita',"Rasmni ko'ring, bosing va 1 tugmada Google yoki Yandex orqali boring."],['train-simple','linear-gradient(145deg,#34d399,#059669)',"Yo'l va Kemalar","GPS joylashuvingizdan narxni hisoblang va taksidan 5× tejang."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Gid va Byudjet',"Savol bering, xarajatlarni ko'ring va o'z marshrutingizni tuzing."]],next:'Davom etish',start:'Boshlash →',skip:"O'tkazish"},
   ru:{tabs:['Сегодня','Карта','Путь','Гид','Бюджет'],greet:['Доброе утро','Добрый день','Добрый вечер'],
     daysArr:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],
@@ -1920,7 +1995,7 @@ const I18N={
     gidT:'Гид-помощник',gidS:'Быстрые ответы в 1 нажатие · 24/7',gidHeroS:'Нажмите тему или напишите вопрос',askPh:'Ваш вопрос...',budT:'Бюджет',budS:'Удобный расчёт поездки по Стамбулу',people:'Сколько человек',days:'Сколько дней',food:'Питание (в день)',rides:'Транспорт в день',tix:'Билеты в музеи и на паромы',tr:'Транспорт',ti:'Билеты',fo:'Еда',
     vAll:'Все',vSec:'Скрытые',vFree:'Бесплатно',vUzb:'Узбекский след',vPho:'Фото',vFoo:'Еда',vHis:'История',vBaz:'Рынки',c_history:'История',c_secret:'Скрытое',c_food:'Еда',c_photo:'Фото',c_bazaar:'Рынок',searchPh:'мест — поиск...',showMore:'Показать ещё',
     pEntry:'Вход',pTime:'Время',pTip:'Лайфхак гида',pSee:'Что посмотреть',pHow:'Как добраться',pPhoto:'Лучшая фото-точка',pSit:'Где посидеть',pHist:'История и детали',pHistS:'Открыть описание',
-    myGps:'Моё место (GPS)',myGpsOk:'Моё место ✓',passTag:'Istanbulkart · Туда-обратно',pFromLbl:'Откуда',pToLbl:'Куда',paxW:'чел',dayW:'дн',saveW:'экономия',minW:'мин',doneW:'выполнено',qShip:'Паромы',qSec:'Скрытые места',qAir:'Из аэропорта',qFood:'Халяль еда',qShop:'Рынки',qBud:'1-й день в городе',gidHello:'Привет! Я <b>Сардор Ага</b>. Нажмите на любую карточку сверху или напишите ваш вопрос 👇',bospT:'Секрет Босфора',bospS:'Вместо туристического кораблика за $40–50 плывите на городском пароме за 46–65 ₺ по Istanbulkart!',fEco:'Эконом',fMid:'Средний',rWalk:'Пешком',rAct:'Активно',priceTbl:'Таблица цен 2026',priceTblS:'Во многие места вход бесплатный',
+    myGps:'Моё место (GPS)',myGpsOk:'Моё место ✓',passTag:'Istanbulkart · Туда-обратно',pFromLbl:'Откуда',pToLbl:'Куда',paxW:'чел',dayW:'дн',saveW:'экономия',minW:'мин',doneW:'выполнено',walTitle:'Мои деньги → Турецкие лиры',walOk:'Хватит! Остаток',walLow:'Не хватает',qShip:'Паромы',qSec:'Скрытые места',qAir:'Из аэропорта',qFood:'Халяль еда',qShop:'Рынки',qBud:'1-й день в городе',gidHello:'Привет! Я <b>Сардор Ага</b>. Нажмите на любую карточку сверху или напишите ваш вопрос 👇',bospT:'Секрет Босфора',bospS:'Вместо туристического кораблика за $40–50 плывите на городском пароме за 46–65 ₺ по Istanbulkart!',fEco:'Эконом',fMid:'Средний',rWalk:'Пешком',rAct:'Активно',priceTbl:'Таблица цен 2026',priceTblS:'Во многие места вход бесплатный',
     onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 места на Google Карте',"Смотрите реальные фото прямо на карте и стройте маршрут в 1 нажатие."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Транспорт и Паромы',"Определите свою GPS-локацию, узнайте цену и экономьте до 5× на такси."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Гид и Бюджет',"Выбирайте темы в 1 тап и наглядно считайте бюджет всей поездки."]],next:'Далее',start:'Начать →',skip:'Пропустить'},
   kk:{tabs:['Бүгін','Карта','Жол','Гид','Бюджет'],greet:['Қайырлы таң','Қайырлы күн','Қайырлы кеш'],
     daysArr:['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі'],
@@ -1935,7 +2010,7 @@ const I18N={
     gidT:'Гид-көмекші',gidS:'1 батырмада жылдам жауаптар · 24/7',gidHeroS:'Тақырыпты басыңыз немесе сұрақ жазыңыз',askPh:'Сұрағыңыз...',budT:'Бюджет',budS:'Саяхат шығынын жылдам есептеңіз',people:'Неше адам',days:'Неше күн',food:'Тамақтану (күніне)',rides:'Күндік көлік',tix:'Мұражай және кеме билеттері',tr:'Көлік',ti:'Билеттер',fo:'Тамақ',
     vAll:'Барлығы',vSec:'Жасырын',vFree:'Тегін',vUzb:'Өзбек ізі',vPho:'Фото',vFoo:'Тамақ',vHis:'Тарих',vBaz:'Базар',c_history:'Тарих',c_secret:'Жасырын',c_food:'Тамақ',c_photo:'Фото',c_bazaar:'Базар',searchPh:'орыннан іздеу...',showMore:'Тағы көрсету',
     pEntry:'Кіру',pTime:'Уақыт',pTip:'Гид кеңесі',pSee:'Нені көру керек',pHow:'Қалай баруға болады',pPhoto:'Ең жақсы фото',pSit:'Қайда отыруға болады',pHist:'Тарихы және толығырақ',pHistS:'Қысқаша ақпаратты ашу',
-    myGps:'Менің орным (GPS)',myGpsOk:'Менің орным ✓',passTag:'Istanbulkart · Барып-қайту',pFromLbl:'Қайдан',pToLbl:'Қайда',paxW:'адам',dayW:'күн',saveW:'үнемдейсіз',minW:'мин',doneW:'орындалды',qShip:'Кемелер',qSec:'Жасырын орындар',qAir:'Әуежайдан',qFood:'Халал тағам',qShop:'Базарлар',qBud:'1-күн жоспары',gidHello:'Сәлем! Мен <b>Сардор Аға</b>. Жоғарыдағы карталардың бірін басыңыз немесе сұрағыңызды жазыңыз 👇',bospT:'Босфор сыры',bospS:'$40–50 туристік кеме орнына Istanbulkart арқылы 46–65 ₺ мемлекеттік пароммен жүзіңіз!',fEco:'Үнемді',fMid:'Орташа',rWalk:'Жаяу',rAct:'Белсенді',priceTbl:'2026 баға кестесі',priceTblS:'Көп орындарға кіру тегін',
+    myGps:'Менің орным (GPS)',myGpsOk:'Менің орным ✓',passTag:'Istanbulkart · Барып-қайту',pFromLbl:'Қайдан',pToLbl:'Қайда',paxW:'адам',dayW:'күн',saveW:'үнемдейсіз',minW:'мин',doneW:'орындалды',walTitle:'Менің ақшам → Түрік лирасы',walOk:'Жетеді! Қалдық',walLow:'Жетпейді',qShip:'Кемелер',qSec:'Жасырын орындар',qAir:'Әуежайдан',qFood:'Халал тағам',qShop:'Базарлар',qBud:'1-күн жоспары',gidHello:'Сәлем! Мен <b>Сардор Аға</b>. Жоғарыдағы карталардың бірін басыңыз немесе сұрағыңызды жазыңыз 👇',bospT:'Босфор сыры',bospS:'$40–50 туристік кеме орнына Istanbulkart арқылы 46–65 ₺ мемлекеттік пароммен жүзіңіз!',fEco:'Үнемді',fMid:'Орташа',rWalk:'Жаяу',rAct:'Белсенді',priceTbl:'2026 баға кестесі',priceTblS:'Көп орындарға кіру тегін',
     onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 орын · Google Карта',"Нақты фотоларды қарап, 1 батырмамен Google немесе Yandex арқылы барыңыз."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Жол және Кемелер',"GPS арқылы бағаны есептеп, таксиден 5 есе үнемдеңіз."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Гид және Бюджет',"Сұрақ қойып, бүкіл сапар бюджетін оңай жоспарлаңыз."]],next:'Келесі',start:'Бастау →',skip:'Өткізу'},
   ky:{tabs:['Бүгүн','Карта','Жол','Гид','Бюджет'],greet:['Кутман таң','Кутман күн','Кутман кеч'],
     daysArr:['Жекшемби','Дүйшөмбү','Шейшемби','Шаршемби','Бейшемби','Жума','Ишемби'],
@@ -1950,8 +2025,23 @@ const I18N={
     gidT:'Гид-жардамчы',gidS:'1 баскычта тез жооптор · 24/7',gidHeroS:'Теманы басыңыз же суроо жазыңыз',askPh:'Сурооңуз...',budT:'Бюджет',budS:'Саякат чыгымын тез эсептеңиз',people:'Канча киши',days:'Канча күн',food:'Тамактануу (күнүнө)',rides:'Күндүк транспорт',tix:'Музей жана кеме билеттери',tr:'Транспорт',ti:'Билеттер',fo:'Тамак',
     vAll:'Баары',vSec:'Жашыруун',vFree:'Бекер',vUzb:'Өзбек изи',vPho:'Фото',vFoo:'Тамак',vHis:'Тарых',vBaz:'Базар',c_history:'Тарых',c_secret:'Жашыруун',c_food:'Тамак',c_photo:'Фото',c_bazaar:'Базар',searchPh:'жайдан издөө...',showMore:'Дагы көрсөтүү',
     pEntry:'Кирүү',pTime:'Убакыт',pTip:'Гид кеңеши',pSee:'Эмнени көрүү керек',pHow:'Кантип баруу керек',pPhoto:'Эң сонун фото',pSit:'Кайда отуруу керек',pHist:'Тарыхы жана кененирээк',pHistS:'Маалыматты ачуу',
-    myGps:'Менин ордум (GPS)',myGpsOk:'Менин ордум ✓',passTag:'Istanbulkart · Барып-келүү',pFromLbl:'Кайдан',pToLbl:'Кайда',paxW:'киши',dayW:'күн',saveW:'үнөмдөйсүз',minW:'мүн',doneW:'аткарылды',qShip:'Кемелер',qSec:'Жашыруун жайлар',qAir:'Аэропорттон',qFood:'Халал тамак',qShop:'Базарлар',qBud:'1-күн планы',gidHello:'Салам! Мен <b>Сардор Ага</b>. Жогорудагы карталардын бирин басыңыз же сурооңузду жазыңыз 👇',bospT:'Босфор сыры',bospS:'$40–50 туристтик кеме ордуна Istanbulkart менен 46–65 ₺ мамлекеттик паромго түшүңүз!',fEco:'Үнөмдүү',fMid:'Орточо',rWalk:'Жөө',rAct:'Активдүү',priceTbl:'2026 баа таблицасы',priceTblS:'Көп жайларга кирүү бекер',
+    myGps:'Менин ордум (GPS)',myGpsOk:'Менин ордум ✓',passTag:'Istanbulkart · Барып-келүү',pFromLbl:'Кайдан',pToLbl:'Кайда',paxW:'киши',dayW:'күн',saveW:'үнөмдөйсүз',minW:'мүн',doneW:'аткарылды',walTitle:'Менин акчам → Түрк лирасы',walOk:'Жетет! Артык',walLow:'Жетпейт',qShip:'Кемелер',qSec:'Жашыруун жайлар',qAir:'Аэропорттон',qFood:'Халал тамак',qShop:'Базарлар',qBud:'1-күн планы',gidHello:'Салам! Мен <b>Сардор Ага</b>. Жогорудагы карталардын бирин басыңыз же сурооңузду жазыңыз 👇',bospT:'Босфор сыры',bospS:'$40–50 туристтик кеме ордуна Istanbulkart менен 46–65 ₺ мамлекеттик паромго түшүңүз!',fEco:'Үнөмдүү',fMid:'Орточо',rWalk:'Жөө',rAct:'Активдүү',priceTbl:'2026 баа таблицасы',priceTblS:'Көп жайларга кирүү бекер',
     onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 жай · Google Карта',"Сүрөттөрдү көрүп, 1 баскыч менен Google же Yandex аркылуу барыңыз."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Жол жана Кемелер',"GPS аркылуу бааны эсептеп, таксиден 5 эсе үнөмдөңүз."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Гид жана Бюджет',"Суроо берип, бүт сапар бюджетин оңой пландаңыз."]],next:'Кийинки',start:'Баштоо →',skip:'Өткөрүү'},
+  tg:{tabs:['Имрӯз','Харита','Роҳ','Роҳнамо','Буҷет'],greet:['Субҳ ба хайр','Рӯз ба хайр','Шом ба хайр'],
+    daysArr:['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'],
+    monthsArr:['январ','феврал','март','апрел','май','июн','июл','август','сентябр','октябр','ноябр','декабр'],
+    airBadge:'Нав фуруд омадед?',airTitle:'Аз фурудгоҳ ба шаҳр — қадам ба қадам',airNew:'Нав',airAsia:'Осиё',airGuideT:'Аз фурудгоҳ ба шаҳр',airGuideS:'Фурудгоҳ ва нақлиётро интихоб кунед:',apMetro:'Метро',apTaxi:'Такси',
+    fxLabel:'Қурби асъор',placesW:'ҷой',openMap:'Кушодани харита',myTrip:'Сафари ман',visited:'Дида шуд',closedToday:'Имрӯз пӯшида',quickHelp:'Кӯмаки фаврӣ',featuredH:'Беҳтарин ҷойҳо',allBtn:'Ҳама',todayPlan:'Масири имрӯз',nearMe:'Наздики ман',nearSub:'8 макони наздиктарин бо GPS',openBtn:'Кушодан',goBtn:'Рафтан',freeTag:'РОЙГОН',unlockBtn:'Кушодани VIP',
+    vTitle:'Ёрдамчии овозӣ',vShort:'Аудио',vHome:'Чӣ тавр аз роҳнамо ва фурудгоҳ истифода баред',vGo:'Чӣ тавр роҳ, GPS ва киштиҳоро интихоб кунед',vChat:'Чӣ тавр аз роҳнамо истифода баред',vMoney:'Чӣ тавр буҷетро ҳисоб кунед',
+    goTitle:'Роҳ ва Киштиҳо',goSub:'Istanbulkart 46.20 ₺ · 5× арзонтар аз такси',segCalc:'Ҳисоб',segShip:'Киштиҳо',segPlan:'Нақшаҳо',step1From:'1. Ҳоло дар куҷоед?',step2To:'2. Ба куҷо меравед?',
+    payTitle:'VIP Роҳнаморо пурра кушоед',paySub:'5 беҳтарин ҷой ройгон кушода аст. Барои кушодани 252 ҷой дар Telegram нависед:',payP1:'Ҳама 252 ҷой + 150 макони пинҳон',payP2:'Ҷустуҷӯ дар харита, Google ва Спутник',payP3:'Ёрдамчии овозӣ ва масирҳои тайёр',payCta:'Барои пардохт дар Telegram нависед',payHaveCode:'Код доред? Ин ҷо ворид кунед:',payBadCode:'Код нодуруст аст',payTgMsg:'Салом! Мехоҳам дастрасии пурраи Istanbul VIP Gid-ро кушоям',
+    wowBadge:'РӮЙХАТИ ПИНҲОН · 2026',wowTitle:'ИСТАНБУЛИ ПИНҲОН, КИ ҲАМА ХОМӮШАНД',wowSub:'247 макони пинҳон, ки сайёҳон намедонанд! 5 беҳтаринаш ройгон — бубинед ва ҳамаашро кушоед.',wowCta:'Кушодани 247 макони пинҳон',
+    t_air:'Фурудгоҳ',t_phr:'Ибораҳо',t_scam:'Огоҳӣ',t_shop:'Харид',t_sos:'SOS 24/7',t_nam:'Намоз',
+    gidT:'Роҳнамо',gidS:'Ҷавобҳои зуд · 24/7',gidHeroS:'Мавзӯъро интихоб кунед ё савол нависед',askPh:'Саволи шумо...',budT:'Буҷет',budS:'Ҳисоби зуди хароҷоти сафар',people:'Чанд нафар',days:'Чанд рӯз',food:'Хӯрок (дар як рӯз)',rides:'Нақлиёт дар як рӯз',tix:'Билетҳои осорхона ва киштӣ',tr:'Нақлиёт',ti:'Билетҳо',fo:'Хӯрок',
+    vAll:'Ҳама',vSec:'Пинҳон',vFree:'Ройгон',vUzb:'Нақши ӯзбек',vPho:'Акс',vFoo:'Хӯрок',vHis:'Таърих',vBaz:'Бозор',c_history:'Таърих',c_secret:'Пинҳон',c_food:'Хӯрок',c_photo:'Акс',c_bazaar:'Бозор',searchPh:'ҷой — ҷустуҷӯ...',showMore:'Бештар',
+    pEntry:'Даромад',pTime:'Вақт',pTip:'Маслиҳати роҳнамо',pSee:'Чиро бояд дид',pHow:'Чӣ тавр расидан',pPhoto:'Беҳтарин нуқтаи акс',pSit:'Дар куҷо нишастан',pHist:'Таърих ва тафсилот',pHistS:'Кушодани маълумот',
+    myGps:'Ҷои ман (GPS)',myGpsOk:'Ҷои ман ✓',passTag:'Istanbulkart · Рафтуомад',pFromLbl:'Аз куҷо',pToLbl:'Ба куҷо',paxW:'нафар',dayW:'рӯз',saveW:'сарфа',minW:'дақ',doneW:'иҷро шуд',walTitle:'Пули ман → Лираи туркӣ',walOk:'Мерасад! Боқӣ',walLow:'Намерасад',qShip:'Киштиҳо',qSec:'Ҷойҳои пинҳон',qAir:'Аз фурудгоҳ',qFood:'Хӯроки ҳалол',qShop:'Бозорҳо',qBud:'Рӯзи 1-ум',gidHello:'Салом! Ман <b>Сардор Оғо</b>. Яке аз кортҳоро пахш кунед ё савол нависед 👇',bospT:'Сирри Босфор',bospS:'Ба ҷои киштии сайёҳии $40–50 бо Istanbulkart ба 46–65 ₺ савор шавед!',fEco:'Арзон',fMid:'Миёна',rWalk:'Пиёда',rAct:'Фаъол',priceTbl:'Ҷадвали нархҳои 2026',priceTblS:'Ба бисёр ҷойҳо даромад ройгон аст',
+    onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 ҷой · Google Харита','Аксҳоро бинед ва бо 1 тугма тавассути Google ё Yandex равед.'],['train-simple','linear-gradient(145deg,#34d399,#059669)','Роҳ ва Киштиҳо','Бо GPS нархро ҳисоб кунед ва аз такси 5× сарфа кунед.'],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Роҳнамо ва Буҷет','Савол диҳед ва тамоми буҷети сафарро ба осонӣ ҳисоб кунед.']],next:'Давом',start:'Оғоз →',skip:'Гузаштан'},
   tr:{tabs:['Bugün','Harita','Ulaşım','Rehber','Bütçe'],greet:['Günaydın','İyi günler','İyi akşamlar'],
     daysArr:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],
     monthsArr:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
@@ -1965,25 +2055,27 @@ const I18N={
     gidT:'Rehber Asistan',gidS:'Tek dokunuşla hızlı yanıtlar · 7/24',gidHeroS:'Bir konu seçin veya sorunuzu yazın',askPh:'Sorunuz...',budT:'Bütçe',budS:'İstanbul gezi bütçeni anında hesapla',people:'Kişi sayısı',days:'Gün sayısı',food:'Yemek tarzı (günlük)',rides:'Günlük ulaşım',tix:'Müze ve vapur biletleri',tr:'Ulaşım',ti:'Biletler',fo:'Yemek',
     vAll:'Tümü',vSec:'Gizli',vFree:'Ücretsiz',vUzb:'Özbek İzi',vPho:'Fotoğraf',vFoo:'Yemek',vHis:'Tarih',vBaz:'Çarşı',c_history:'Tarih',c_secret:'Gizli',c_food:'Yemek',c_photo:'Foto',c_bazaar:'Çarşı',searchPh:'yer içinde ara...',showMore:'Daha fazla',
     pEntry:'Giriş',pTime:'Saatler',pTip:'Rehber İpucu',pSee:'Neler Görülmeli',pHow:'Nasıl Gidilir',pPhoto:'En İyi Fotoğraf',pSit:'Nerede Oturulur',pHist:'Tarih ve Detaylar',pHistS:'Açıklamayı aç',
-    myGps:'Konumum (GPS)',myGpsOk:'Konumum ✓',passTag:'İstanbulkart · Gidiş-Dönüş',pFromLbl:'Nereden',pToLbl:'Nereye',paxW:'kişi',dayW:'gün',saveW:'tasarruf',minW:'dk',doneW:'tamamlandı',qShip:'Vapurlar',qSec:'Gizli Yerler',qAir:'Havalimanı',qFood:'Helal Yemek',qShop:'Çarşılar',qBud:'1. Gün Planı',gidHello:'Merhaba! Ben <b>Sardor Agha</b>. Yukarıdaki kartlardan birine dokunun veya sorunuzu yazın 👇',bospT:'Boğaz Sırrı',bospS:'$40–50 turist tekneleri yerine İstanbulkart ile 46–65 ₺ şehir hatları vapuruna binin!',fEco:'Ekonomik',fMid:'Orta',rWalk:'Yürüyüş',rAct:'Aktif',priceTbl:'2026 Fiyat Listesi',priceTblS:'Birçok yere giriş ücretsiz',
+    myGps:'Konumum (GPS)',myGpsOk:'Konumum ✓',passTag:'İstanbulkart · Gidiş-Dönüş',pFromLbl:'Nereden',pToLbl:'Nereye',paxW:'kişi',dayW:'gün',saveW:'tasarruf',minW:'dk',doneW:'tamamlandı',walTitle:'Param → Türk Lirası',walOk:'Yeterli! Kalan',walLow:'Eksik',qShip:'Vapurlar',qSec:'Gizli Yerler',qAir:'Havalimanı',qFood:'Helal Yemek',qShop:'Çarşılar',qBud:'1. Gün Planı',gidHello:'Merhaba! Ben <b>Sardor Agha</b>. Yukarıdaki kartlardan birine dokunun veya sorunuzu yazın 👇',bospT:'Boğaz Sırrı',bospS:'$40–50 turist tekneleri yerine İstanbulkart ile 46–65 ₺ şehir hatları vapuruna binin!',fEco:'Ekonomik',fMid:'Orta',rWalk:'Yürüyüş',rAct:'Aktif',priceTbl:'2026 Fiyat Listesi',priceTblS:'Birçok yere giriş ücretsiz',
     onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 Yer · Google Harita',"Gerçek fotoğraflara bak, tek dokunuşla Google veya Yandex ile git."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Ulaşım ve Vapurlar',"GPS konumundan maliyeti hesapla, taksiye göre 5× tasarruf et."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Rehber ve Bütçe',"Tek tıkla yanıt al ve tüm gezi bütçeni görsel olarak planla."]],next:'Devam',start:'Başla →',skip:'Atla'}
 };
 const MAP=[["yo'",'йў'],["o'",'ў'],["o‘",'ў'],["g'",'ғ'],["g‘",'ғ'],['sh','ш'],['ch','ч'],['yo','ё'],['yu','ю'],['ya','я'],['ye','е'],['a','а'],['b','б'],['d','д'],['e','е'],['f','ф'],['g','г'],['h','ҳ'],['i','и'],['j','ж'],['k','к'],['l','л'],['m','м'],['n','н'],['o','о'],['p','п'],['q','қ'],['r','р'],['s','с'],['t','т'],['u','у'],['v','в'],['x','х'],['y','й'],['z','з']];
 const cyrl=s=>{let o='',i=0;while(i<s.length){const w=s.slice(i,i+3),lo=w.toLowerCase();let hit=null;for(const [a,b] of MAP)if(lo.startsWith(a)){hit=[a,b];break}
   if(hit){const up=s[i]!==s[i].toLowerCase();let c=hit[1];if(hit[0]==='e'&&(i===0||!/\p{L}/u.test(s[i-1])))c='э';o+=up?c.toUpperCase():c;i+=hit[0].length}else{const mid=s[i]==="'"&&i>0&&/\p{L}/u.test(s[i-1])&&/\p{L}/u.test(s[i+1]||'');o+=mid?'ъ':s[i];i++}}return o};
-let lang='uz';try{const s=localStorage.getItem('gid_lang');if(s&&['uz','cyr','ru','kk','ky','tr'].includes(s))lang=s}catch(e){}
+let lang='uz';try{const s=localStorage.getItem('gid_lang');if(s&&['uz','cyr','ru','kk','ky','tg','tr'].includes(s))lang=s}catch(e){}
 const cyr=lang==='cyr';
 function applyLangUI(){
   const L=I18N[lang==='cyr'?'uz':lang]||I18N.uz;
   const meta=LANG_LIST.find(x=>x[0]===lang)||LANG_LIST[0];
   $('#langBtn').textContent=meta[3]+' ▾';
   document.querySelectorAll('#tabs button').forEach((b,i)=>{const ic=b.querySelector('i');b.innerHTML='';b.append(ic,L.tabs[i])});
+  const navs=[['#v-today .nav',L.tabs[0]],['#v-go .nav',L.tabs[2]],['#v-chat .nav',L.tabs[3]],['#v-money .nav',L.tabs[4]]];
+  navs.forEach(([sel,txt])=>{const el=$(sel);if(el)el.textContent=txt});
   const setT=(id,v)=>{const el=$(id);if(el)el.textContent=v};
   setT('#gidTitle',L.gidT);setT('#gidSub',L.gidS);setT('#budTitle',L.budT);setT('#budSub',L.budS);
   setT('#lblPeople',L.people);setT('#lblDays',L.days);setT('#lblFood',L.food);setT('#lblRides',L.rides);setT('#lblTix',L.tix);
   document.querySelectorAll('[data-i]').forEach(el=>{if(L[el.dataset.i])el.textContent=L[el.dataset.i]});
   const ai=$('#askIn');if(ai&&L.askPh)ai.placeholder=L.askPh;
-  renderVibes();renderOrigins();renderRoutes();renderChatUI();
+  renderVibes();renderOrigins();renderRoutes();renderChatUI();initWalletCur();
   const now=new Date(),ist=new Date(now.getTime()+(now.getTimezoneOffset()+180)*6e4),hr=ist.getHours();
   setT('#greetTitle',L.greet[hr<12?0:hr<18?1:2]);
 }
@@ -2021,11 +2113,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-tg]');if(
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});
 }
 
-// Content: load directly from local content.json without access code.
+// Content: load full natively translated data/<lang>.json without access code.
 (async function(){
   const txt=document.getElementById('loadTxt'),done=()=>{const l=document.getElementById('load');if(l)l.remove()};
+  let dl='uz';try{const s=localStorage.getItem('gid_lang');if(['ru','kk','ky','tg'].includes(s))dl=s}catch(_){}
   try{
-    const r=await fetch('content.json?v=253',{cache:'no-store'});
+    const r=await fetch(`data/${dl}.json?v=254`,{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     window.G=await r.json();
     start();
