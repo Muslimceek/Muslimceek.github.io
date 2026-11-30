@@ -37,6 +37,88 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .pick{display:block}.pick label{display:block;color:var(--label2);font-size:.82rem;margin-bottom:3px}.pick select{min-height:30px;padding:0;background:none;border-radius:0;font-weight:500;-webkit-appearance:none;appearance:none;color:var(--blue-text);text-overflow:ellipsis}
 .step{display:flex;flex:none;align-items:center;background:var(--cell2);border-radius:10px;overflow:hidden}.step button{width:46px;height:34px;display:grid;place-items:center;font-size:1rem}.step button:active{background:var(--sep)}.step output{min-width:30px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
 .switch{position:relative;flex:none;width:51px;height:31px}.switch input{position:absolute;inset:0;opacity:0;margin:0;min-height:0;z-index:1}.switch span{position:absolute;inset:0;border-radius:999px;background:var(--cell2);transition:background 180ms ease}.switch span:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgb(0 0 0/.25);transition:transform 220ms var(--drawer)}.switch input:checked+span{background:var(--green)}.switch input:checked+span:after{transform:translateX(20px)}
+/* === Apple Wallet & Motion Yo'l (Transit, Ferries, Day Plans) === */
+#v-go{background:var(--bg)}
+.go-seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;margin:0 0 16px;border-radius:18px;border:.5px solid var(--glass-edge)}
+.go-seg button{position:relative;z-index:1;height:40px;font-size:.84rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--label2);transition:color 180ms ease}
+.go-seg button.on{color:var(--label)}
+.go-seg i.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:14px;background:var(--cell);box-shadow:0 4px 14px rgb(15 23 42/.12);transition:transform 340ms cubic-bezier(.34,1.25,.64,1)}
+:root[data-theme=dark] .go-seg i.pill{background:#2c2c2e}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go-seg i.pill{background:#2c2c2e}}
+
+.glabel{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--label2);margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between}
+.opills{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px;scrollbar-width:none}.opills::-webkit-scrollbar{display:none}
+.opill{flex:none;height:38px;padding:0 13px;border-radius:999px;background:var(--cell);font-size:.82rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgb(15 23 42/.05);transition:transform 180ms var(--out),background 180ms ease,color 180ms ease}
+.opill:active{transform:scale(.94)}
+.opill.on{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgb(0 122 255/.32)}
+
+.dpicks{display:flex;gap:9px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px 6px;scrollbar-width:none}.dpicks::-webkit-scrollbar{display:none}
+.dpick{position:relative;flex:none;width:118px;height:84px;border-radius:18px;overflow:hidden;background:#111;text-align:left;box-shadow:0 6px 16px rgb(15 23 42/.12);transition:transform 200ms var(--out),box-shadow 200ms ease}
+.dpick:active{transform:scale(.94)}
+.dpick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dpick:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgb(0 0 0/.82) 100%)}
+.dpick span{position:absolute;z-index:2;left:8px;right:8px;bottom:7px;color:#fff;font-size:.74rem;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dpick.on{box-shadow:0 0 0 2.5px var(--blue),0 10px 22px rgb(0 122 255/.32);transform:translateY(-2px)}
+
+/* Apple Wallet Boarding Pass */
+.pass{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(155deg,#0c2461 0%,#0a66e6 55%,#0ea5e9 100%);color:#fff;padding:18px;margin-bottom:14px;box-shadow:0 18px 40px rgb(10 102 230/.28),inset 0 1px 0 rgb(255 255 255/.3)}
+.pass:before{content:"";position:absolute;width:180px;height:180px;right:-40px;top:-50px;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255/.2),transparent 70%);pointer-events:none}
+.pass-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.pass-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.18);font-size:.73rem;font-weight:700}
+.pass-pax{display:inline-flex;align-items:center;gap:6px;background:rgb(0 0 0/.22);padding:3px;border-radius:999px}
+.pass-pax button{width:28px;height:28px;border-radius:50%;background:rgb(255 255 255/.18);color:#fff;display:grid;place-items:center;font-size:.85rem}
+.pass-pax button:active{transform:scale(.9)}
+.pass-pax output{min-width:44px;text-align:center;font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pass-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px dashed rgb(255 255 255/.3);margin-bottom:14px}
+.pass-node small{display:block;font-size:.68rem;opacity:.78;text-transform:uppercase;letter-spacing:.04em}
+.pass-node b{display:block;font-size:.96rem;font-weight:700;line-height:1.18;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pass-node.r{text-align:right}
+.pass-mid{width:34px;height:34px;border-radius:50%;background:rgb(255 255 255/.2);display:grid;place-items:center;font-size:1rem}
+.pass-price{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pass-price strong{display:block;font-size:2.35rem;line-height:1;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.pass-price small{display:block;font-size:.78rem;opacity:.88;margin-top:4px}
+.pass-save{text-align:right}
+.pass-save del{display:block;font-size:.84rem;opacity:.7;font-variant-numeric:tabular-nums}
+.pass-save span{display:inline-block;margin-top:4px;padding:4px 9px;border-radius:999px;background:#10b981;color:#fff;font-size:.73rem;font-weight:800;box-shadow:0 4px 12px rgb(16 185 129/.35)}
+.pass-steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pass-steps span{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:10px;background:rgb(0 0 0/.2);font-size:.75rem;font-weight:600}
+.pass-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pass-acts a{height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.86rem;font-weight:700;transition:transform 160ms var(--out)}
+.pass-acts a:active{transform:scale(.96)}
+.pass-acts a.g{background:#fff;color:#0c2461}
+.pass-acts a.y{background:rgb(255 255 255/.2);color:#fff;border:.5px solid rgb(255 255 255/.3)}
+
+/* Visual Ferry Cards */
+.shipCard{position:relative;overflow:hidden;border-radius:24px;background:var(--cell);margin-bottom:14px;box-shadow:0 10px 28px rgb(15 23 42/.08),inset 0 .5px 0 var(--glass-edge)}
+.shipHead{position:relative;height:126px;background:#0b1220;overflow:hidden}
+.shipHead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shipHead:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.22),rgb(0 0 0/.78))}
+.shipBadges{position:absolute;z-index:2;top:11px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sbadge{padding:4px 10px;border-radius:999px;background:rgb(15 23 42/.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:.72rem;font-weight:700;border:.5px solid rgb(255 255 255/.22)}
+.sbadge.pr{background:rgba(16,185,129,.88);border-color:transparent}
+.shipTitle{position:absolute;z-index:2;left:14px;right:14px;bottom:11px;color:#fff}
+.shipTitle b{display:block;font-size:1.06rem;font-weight:700;line-height:1.18;letter-spacing:-.02em}
+.shipTitle small{display:block;font-size:.76rem;opacity:.86;margin-top:2px}
+.shipBody{padding:13px 14px 14px}
+.shipFlow{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;background:var(--bg);font-size:.8rem;font-weight:600;margin-bottom:10px}
+.shipFlow i{color:var(--blue-text);font-size:1.1rem;flex:none}
+.shipTip{font-size:.82rem;line-height:1.36;color:var(--label2);margin:0 0 11px}
+
+/* Interactive Visual Day Plan Cards */
+.planCard{border-radius:24px;background:var(--cell);overflow:hidden;margin-bottom:16px;box-shadow:0 10px 28px rgb(15 23 42/.08),inset 0 .5px 0 var(--glass-edge)}
+.planHead{position:relative;height:132px;background:#0b1220;overflow:hidden}
+.planHead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.planHead:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.2),rgb(0 0 0/.82))}
+.planBody{padding:14px}
+.planProg{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.76rem;font-weight:700;color:var(--label2)}
+.planProg div{flex:1;height:5px;border-radius:999px;background:var(--cell2);overflow:hidden}
+.planProg i{display:block;height:100%;background:linear-gradient(90deg,#34c759,#0ea5e9);border-radius:999px;transition:width 320ms var(--out)}
+.pstep{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 10px;border-radius:14px;text-align:left;margin-bottom:6px;background:var(--bg);font-size:.85rem;line-height:1.34;transition:transform 160ms var(--out),opacity 180ms ease}
+.pstep:active{transform:scale(.98)}
+.pstep .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:.74rem;font-weight:700;display:grid;place-items:center;transition:background 200ms ease}
+.pstep.done{opacity:.58}
+.pstep.done .num{background:var(--green)}
+.pstep.done span:last-child{text-decoration:line-through}
+
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:2px;margin:0 0 18px;border-radius:10px;background:var(--cell2)}
 .seg button{position:relative;z-index:1;min-height:34px;font-size:.87rem;font-weight:500}.seg i{position:absolute;z-index:0;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);border-radius:8px;background:var(--cell);box-shadow:0 1px 4px rgb(0 0 0/.14);transition:transform 260ms var(--drawer)}
 :root[data-theme=dark] .seg i{background:#636366}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg i{background:#636366}}
@@ -44,44 +126,397 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .total{padding:20px;border-radius:22px;background:var(--blue);color:#fff;margin-bottom:22px}.total small{display:block;font-size:.92rem;line-height:1.35;opacity:.92}.total strong{display:block;font-size:2.75rem;line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums}
 .total dl{margin:12px 0 0;padding-top:10px;border-top:.5px solid rgb(255 255 255/.34);display:grid;gap:6px}.total dl div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.total dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}.total dt{opacity:.92}
 .prose{padding:13px 16px;line-height:1.42}.prose p{margin:0 0 8px}.prose p:last-child{margin:0}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.act{display:grid;justify-items:center;gap:3px;min-height:58px;padding:9px 6px;border-radius:14px;background:var(--cell);color:var(--blue-text);font-size:.78rem;font-weight:500;transition:transform 140ms var(--out)}.act:active{transform:scale(.97)}.act i{font-size:1.4rem}
-.acts.three{grid-template-columns:repeat(4,1fr)}.act.main{background:var(--blue);color:#fff}
+/* === Redesigned Visual Place Card, Gid Chat, Byudjet Card & 5-Lang Picker === */
+.pad{padding:20px 18px 0}
+.mtitle{font-size:1.72rem;line-height:1.12;letter-spacing:-.028em;font-weight:800}
+.msub{margin:6px 0 18px;color:var(--label2);line-height:1.38;font-size:.94rem}
+.qfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.qfact{padding:13px 10px;border-radius:20px;background:var(--cell);text-align:center;box-shadow:0 6px 18px rgb(15 23 42/.06),inset 0 .5px 0 var(--glass-edge)}
+.qfact i{font-size:1.4rem;display:block;margin-bottom:6px}
+.qfact b{display:block;font-size:.78rem;font-weight:700;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qfact small{display:block;font-size:.68rem;color:var(--label2);margin-top:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act{display:grid;justify-items:center;gap:5px;min-height:64px;padding:11px 8px;border-radius:18px;background:var(--cell);color:var(--blue-text);font-size:.78rem;font-weight:700;box-shadow:0 4px 14px rgb(15 23 42/.05);transition:transform 160ms var(--out)}.act:active{transform:scale(.95)}.act i{font-size:1.45rem}
+.acts.three{grid-template-columns:repeat(4,1fr)}.act.main{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgb(0 122 255/.28)}
+.chips-see{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips-see span{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:14px;background:var(--cell);font-size:.84rem;font-weight:600;line-height:1.25;box-shadow:0 4px 12px rgb(15 23 42/.05)}
+.chips-see i{color:var(--green);font-size:1.05rem;flex:none}
+.p-hero-badge{position:absolute;z-index:3;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:rgb(15 23 42/.56);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;font-size:.76rem;font-weight:700;border:.5px solid rgb(255 255 255/.24)}
+
+/* Language Picker & Interactive Onboarding */
+.langSheet{display:grid;gap:10px;margin-top:8px}
+.langOpt{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:18px;background:var(--cell);font-size:1rem;font-weight:600;box-shadow:0 4px 14px rgb(15 23 42/.05);transition:transform 160ms var(--out)}
+.langOpt:active{transform:scale(.97)}
+.langOpt.on{box-shadow:0 0 0 2px var(--blue);color:var(--blue-text)}
+.langOpt span{display:flex;align-items:center;gap:10px}
+
+/* Redesigned Gid (AI Concierge) Screen */
+.gidHero{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:24px;background:var(--cell);margin-bottom:16px;box-shadow:0 8px 24px rgb(15 23 42/.06),inset 0 .5px 0 var(--glass-edge)}
+.gidAv{position:relative;width:52px;height:52px;border-radius:18px;background:linear-gradient(145deg,#38bdf8,#007aff);color:#fff;display:grid;place-items:center;font-size:1.6rem;flex:none;box-shadow:0 8px 18px rgb(0 122 255/.3)}
+.gidAv:after{content:"";position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:#34c759;border:2.5px solid var(--cell)}
+.gidHero b{display:block;font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
+.gidHero small{display:block;font-size:.8rem;color:var(--label2);margin-top:2px}
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.qcard{display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:20px;background:var(--cell);text-align:left;box-shadow:0 6px 18px rgb(15 23 42/.055),inset 0 .5px 0 var(--glass-edge);transition:transform 180ms var(--out)}
+.qcard:active{transform:scale(.95)}
+.qcard .qic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:1.15rem;flex:none}
+.qcard b{display:block;font-size:.82rem;font-weight:700;line-height:1.2}
+.qcard small{display:block;font-size:.7rem;color:var(--label2);margin-top:2px}
+
+/* Redesigned Byudjet (Apple Card Style) */
+.bcard{position:relative;overflow:hidden;border-radius:28px;padding:22px 20px;margin-bottom:18px;background:linear-gradient(145deg,#0f172a 0%,#1e3a8a 52%,#0284c7 100%);color:#fff;box-shadow:0 20px 44px rgb(15 23 42/.26),inset 0 1px 0 rgb(255 255 255/.28)}
+.bcard:before{content:"";position:absolute;width:200px;height:200px;right:-50px;top:-60px;border-radius:50%;background:radial-gradient(circle,rgb(56 189 248/.35),transparent 70%);pointer-events:none}
+.bcard .btop{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:600;opacity:.88;margin-bottom:6px}
+.bcard strong{display:block;font-size:2.6rem;line-height:1.05;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:4px 0}
+.bcard .bfx{font-size:.86rem;opacity:.9;margin-bottom:16px}
+.bbar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:rgb(255 255 255/.18);gap:2px;margin-bottom:12px}
+.bbar span{display:block;height:100%;transition:width 360ms var(--out)}
+.bleg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bleg div{background:rgb(255 255 255/.12);padding:8px 10px;border-radius:14px}
+.bleg small{display:flex;align-items:center;gap:5px;font-size:.7rem;opacity:.85}
+.bleg small i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.bleg b{display:block;font-size:.86rem;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+
+.bgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.bstepCard{padding:14px;border-radius:22px;background:var(--cell);box-shadow:0 6px 18px rgb(15 23 42/.055),inset 0 .5px 0 var(--glass-edge)}
+.bstepCard small{display:block;font-size:.74rem;font-weight:600;color:var(--label2);margin-bottom:10px}
+.bstepRow{display:flex;align-items:center;justify-content:space-between}
+.bstepRow button{width:36px;height:36px;border-radius:12px;background:var(--cell2);display:grid;place-items:center;font-size:1rem;transition:transform 140ms var(--out)}
+.bstepRow button:active{transform:scale(.9)}
+.bstepRow output{font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bpillRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.bpillBtn{padding:12px 8px;border-radius:18px;background:var(--cell);text-align:center;box-shadow:0 4px 14px rgb(15 23 42/.05);transition:transform 160ms var(--out),background 180ms ease}
+.bpillBtn:active{transform:scale(.95)}
+.bpillBtn.on{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgb(0 122 255/.28)}
+.bpillBtn b{display:block;font-size:.8rem;font-weight:700;margin-top:4px}
+.bpillBtn small{display:block;font-size:.68rem;opacity:.75;margin-top:2px}
+
+/* === ElevenLabs Voice Assistant Bar & VIP Lock Paywall === */
+.vbar{display:flex;align-items:center;gap:11px;width:100%;padding:10px 14px;border-radius:20px;margin-bottom:14px;background:linear-gradient(135deg,rgb(99 102 241/.16),rgb(14 165 233/.12));border:.5px solid rgb(99 102 241/.32);text-align:left;transition:transform 180ms var(--out),background 180ms ease}
+.vbar:active{transform:scale(.975)}
+.vbar .vic{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#6366f1,#0ea5e9);color:#fff;display:grid;place-items:center;font-size:1.25rem;flex:none;box-shadow:0 6px 14px rgb(99 102 241/.32)}
+.vbar .vtx{flex:1;min-width:0}
+.vbar b{display:block;font-size:.84rem;font-weight:700;letter-spacing:-.01em}
+.vbar small{display:block;font-size:.73rem;color:var(--label2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.veq{display:flex;align-items:flex-end;gap:2.5px;height:16px;padding:0 4px}
+.veq i{width:3px;height:5px;border-radius:3px;background:var(--blue-text);transition:height 150ms ease}
+.vbar.on{background:linear-gradient(135deg,#4f46e5,#0284c7);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgb(79 70 229/.32)}
+.vbar.on small{color:rgb(255 255 255/.86)}
+.vbar.on .vic{background:rgb(255 255 255/.22);box-shadow:none}
+.vbar.on .veq i{background:#fff;animation:eqBar .7s ease-in-out infinite alternate}
+.vbar.on .veq i:nth-child(2){animation-delay:.18s}.vbar.on .veq i:nth-child(3){animation-delay:.36s}.vbar.on .veq i:nth-child(4){animation-delay:.12s}
+@keyframes eqBar{from{height:4px}to{height:16px}}
+.mapVbar{position:absolute;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 150px);height:32px;padding:0 11px;border-radius:999px;font-size:.73rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--label);border:.5px solid var(--glass-edge);transition:transform 160ms var(--out),background 180ms ease}
+.mapVbar:active{transform:scale(.92)}
+.mapVbar.on{background:linear-gradient(135deg,#6366f1,#0ea5e9);color:#fff;border-color:transparent}
+
+.vipTag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:.66rem;font-weight:800;flex:none}
+.payHero{text-align:center;padding:8px 4px 14px}
+.payHero .pic{width:68px;height:68px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(145deg,#f59e0b,#ef4444);color:#fff;display:grid;place-items:center;font-size:2rem;box-shadow:0 14px 30px rgb(245 158 11/.34)}
+.payPerks{display:grid;gap:9px;margin:14px 0 18px}
+.payPerk{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:18px;background:var(--cell);font-size:.86rem;font-weight:600}
+.payPerk i{color:#f59e0b;font-size:1.25rem;flex:none}
+.payCodeBox{margin-top:14px;padding:14px;border-radius:20px;background:var(--cell)}
+.payCodeRow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.payCodeRow input{min-height:44px;font-weight:700;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+.payCodeRow button{min-height:44px;padding:0 16px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:.86rem}
+
+.num-pop{animation:numPop 260ms var(--out)}
+@keyframes numPop{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1);opacity:1}}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .call{padding:12px 14px;border-radius:14px;background:var(--tint);line-height:1.4;font-size:.94rem;margin:0 0 22px}.call b{display:block;color:var(--blue-text);font-size:.82rem;margin-bottom:2px}
 details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
 details{position:relative}details[open] .chev{transform:rotate(90deg)}.chev{transition:transform 200ms var(--drawer)}
 .body{padding:0 16px 14px}.body .rows{display:grid;gap:9px}.line{display:grid;grid-template-columns:22px 1fr;gap:8px;line-height:1.36;font-size:.94rem}.line i{color:var(--blue-text);font-size:1.1rem;margin-top:1px}.line small{display:block;color:var(--label2);font-size:.82rem}
 .body .call{margin:12px 0 10px}.steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}.steps li{position:relative;counter-increment:s;padding-left:32px;margin-bottom:10px;line-height:1.38;font-size:.95rem}.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.76rem;font-weight:600}
-/* map + detent sheet */
+/* === Apple Maps × Google Maps Live Visual-First Map === */
 #map{position:absolute;inset:0;background:var(--cell2);z-index:0}
-:root[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}}
-.leaflet-control-attribution{font-size:9px;background:transparent!important}.leaflet-container{font-family:inherit;background:var(--cell2)}.leaflet-div-icon{background:none;border:0}
-.fab{position:absolute;z-index:3;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:grid;border-radius:14px;overflow:hidden}.fab button{position:relative;width:46px;height:46px;display:grid;place-items:center;font-size:1.3rem;color:var(--blue-text)}.fab button+button{border-top:.5px solid var(--sep)}.fab button:active{background:var(--sep)}
-.badge{position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:.66rem;font-weight:600;display:none;place-items:center}.badge.on{display:grid}
-.pin{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 3px 9px rgb(0 0 0/.34);font-size:.95rem}
+:root[data-theme=dark] #map:not(.sat) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.92) saturate(.88)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #map:not(.sat) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.92) saturate(.88)}}
+.leaflet-control-attribution{font-size:8px;opacity:.55;background:transparent!important;bottom:80px!important}.leaflet-container{font-family:inherit;background:var(--cell2)}.leaflet-div-icon{background:none;border:0}
+
+/* Compact Micro-Dots (for 252 places when zoomed out) */
+.mpin{width:14px;height:14px;border-radius:50%;background:var(--pc,#007aff);border:2px solid #fff;box-shadow:0 2px 7px rgb(0 0 0/.4);transition:transform 200ms var(--out);cursor:pointer}
+.mpin:hover{transform:scale(1.35)}
+.mapStyleBadge{position:absolute;z-index:5;left:12px;top:calc(env(safe-area-inset-top) + 112px);height:32px;padding:0 11px;border-radius:999px;font-size:.74rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;color:var(--label);border:.5px solid var(--glass-edge);transition:transform 180ms var(--out)}
+.mapStyleBadge:active{transform:scale(.92)}
+
+/* Photo Pins on Map */
+.ppin{position:relative;width:44px;height:44px;border-radius:16px;padding:2.5px;background:var(--pc,#007aff);box-shadow:0 6px 18px rgb(0 0 0/.34),0 0 0 2px rgb(255 255 255/.9);transition:transform 280ms cubic-bezier(.34,1.56,.64,1),box-shadow 240ms ease;cursor:pointer}
+.ppin img{width:100%;height:100%;border-radius:13.5px;object-fit:cover;display:block;background:#111}
+.ppin:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:var(--pc,#007aff);border-radius:2px;z-index:-1}
+.ppin .pdot{position:absolute;top:-5px;right:-5px;padding:1px 5px;border-radius:999px;background:#10b981;color:#fff;font-size:9px;font-weight:800;box-shadow:0 2px 6px rgb(0 0 0/.3);border:1.5px solid #fff;line-height:1.3}
+.ppin .pdot.sec{background:linear-gradient(135deg,#a855f7,#6366f1)}
+.ppin.active{transform:scale(1.36) translateY(-6px);box-shadow:0 14px 30px rgb(0 122 255/.48),0 0 0 3px #fff}
+.ppin.active:before{content:"";position:absolute;inset:-6px;border-radius:21px;border:2px solid var(--pc,#007aff);animation:pinPulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes pinPulse{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.35);opacity:0}}
 .medot{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 6px var(--tint)}
-.dsheet{position:absolute;z-index:4;left:0;right:0;top:0;bottom:0;border-radius:16px 16px 0 0;will-change:transform;display:flex;flex-direction:column;touch-action:none}
+
+/* Floating Top Search & Vibe Filter Bar */
+.mtop{position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.msearchRow{display:flex;align-items:center;gap:8px}
+.msearch{flex:1;position:relative;display:flex;align-items:center;height:44px;border-radius:22px;padding:0 12px 0 38px;border:.5px solid var(--glass-edge)}
+.msearch svg{position:absolute;left:13px;color:var(--label2);pointer-events:none}
+.msearch input{min-height:40px;padding:0;background:none;border-radius:0;font-size:.92rem;font-weight:500}
+.msearch input::placeholder{color:var(--label2)}
+.mcount{flex:none;height:24px;padding:0 8px;border-radius:999px;background:var(--tint);color:var(--blue-text);font-size:.74rem;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.mviewBtn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--label);border:.5px solid var(--glass-edge);transition:transform 180ms var(--out)}
+.mviewBtn:active{transform:scale(.92)}
+.mviewBtn.on{background:var(--blue);color:#fff}
+
+.mvibes{display:flex;gap:7px;overflow-x:auto;margin:9px -12px 0;padding:0 12px 4px;scrollbar-width:none}.mvibes::-webkit-scrollbar{display:none}
+.vchip{flex:none;height:34px;padding:0 13px;border-radius:999px;font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;gap:5px;color:var(--label);border:.5px solid var(--glass-edge);transition:transform 180ms var(--out),background 180ms ease,color 180ms ease}
+.vchip:active{transform:scale(.93)}
+.vchip.on{background:var(--blue);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgb(0 122 255/.32)}
+
+/* Right-side Floating Glass Action Rail */
+.fab{position:absolute;z-index:5;right:12px;top:calc(env(safe-area-inset-top) + 112px);display:flex;flex-direction:column;gap:8px;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.fab button{position:relative;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-size:1.22rem;color:var(--label);border:.5px solid var(--glass-edge);transition:transform 180ms cubic-bezier(.34,1.56,.64,1),background 180ms ease}
+.fab button:active{transform:scale(.9)}
+.fab button.on{background:var(--blue);color:#fff;border-color:transparent}
+.fab button.dice{background:linear-gradient(145deg,#a855f7,#6366f1);color:#fff;border-color:rgb(255 255 255/.3);box-shadow:0 8px 20px rgb(99 102 241/.36)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:.66rem;font-weight:700;display:none;place-items:center;border:1.5px solid var(--bg)}.badge.on{display:grid}
+
+/* Floating Bottom Interactive Photo Carousel */
+.mdeck{position:absolute;z-index:6;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 84px);display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:6px 14px 8px;scrollbar-width:none;transition:transform 320ms var(--drawer),opacity 220ms ease}
+.mdeck::-webkit-scrollbar{display:none}
+.mdeck.hide{transform:translateY(140px);opacity:0;pointer-events:none}
+.mcard{position:relative;flex:none;width:min(85vw,346px);display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px;border-radius:24px;scroll-snap-align:center;border:.5px solid var(--glass-edge);text-align:left;transition:transform 240ms var(--out),box-shadow 240ms ease}
+.mcard.active{box-shadow:0 16px 36px rgb(15 23 42/.22),0 0 0 1.5px var(--blue),inset 0 .5px 0 var(--glass-edge)}
+.mcard-img{position:relative;width:104px;height:112px;border-radius:16px;overflow:hidden;background:#111;cursor:pointer}
+.mcard-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard-tag{position:absolute;top:6px;left:6px;padding:3px 7px;border-radius:999px;background:rgb(15 23 42/.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.64rem;font-weight:700;border:.5px solid rgb(255 255 255/.22)}
+.mcard-body{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:2px 2px 2px 0}
+.mcard-title{font-size:.96rem;font-weight:700;line-height:1.18;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.mcard-meta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.74rem;color:var(--label2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard-free{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,.16);color:#059669;font-size:.7rem;font-weight:700;flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mcard-free{color:#34d399}}
+:root[data-theme=dark] .mcard-free{color:#34d399}
+.mcard-acts{display:flex;align-items:center;gap:6px;margin-top:8px}
+.mcard-acts a,.mcard-acts button{height:34px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:.76rem;font-weight:600;transition:transform 160ms var(--out)}
+.mcard-acts a:active,.mcard-acts button:active{transform:scale(.93)}
+.mcard-go{flex:1;background:var(--blue);color:#fff;padding:0 10px}
+.mcard-open{padding:0 10px;background:var(--tint);color:var(--blue-text)}
+.mcard-save{width:34px;flex:none;background:var(--cell2);color:var(--label)}
+.mcard-save.on{background:rgba(255,159,10,.18);color:#f59e0b}
+
+/* Visual Photo Grid Overlay (Instagram-style Explore Mode) */
+.mgridWrap{position:absolute;z-index:7;inset:calc(env(safe-area-inset-top) + 108px) 0 0 0;background:var(--bg);border-radius:26px 26px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px calc(104px + env(safe-area-inset-bottom));transform:translateY(105%);opacity:0;pointer-events:none;transition:transform 340ms var(--drawer),opacity 220ms ease}
+.mgridWrap.on{transform:none;opacity:1;pointer-events:auto}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gcard{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/4.8;background:#111;text-align:left;box-shadow:0 8px 22px rgb(15 23 42/.12);transition:transform 180ms var(--out)}
+.gcard:active{transform:scale(.95)}
+.gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.2) 0%,transparent 40%,rgb(0 0 0/.82) 100%)}
+.gcard .gt{position:absolute;z-index:2;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center}
+.gcard .gpill{padding:3px 8px;border-radius:999px;background:rgb(15 23 42/.56);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.65rem;font-weight:700;border:.5px solid rgb(255 255 255/.2)}
+.gcard .gb{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;color:#fff}
+.gcard b{display:block;font-size:.86rem;line-height:1.18;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gcard small{display:block;margin-top:3px;font-size:.7rem;color:rgb(255 255 255/.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Visual-First Place Sheet Quick-Fact Pills */
+.qfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.qfact{padding:10px 9px;border-radius:16px;background:var(--cell);text-align:center;box-shadow:0 4px 12px rgb(15 23 42/.04)}
+.qfact i{font-size:1.25rem;display:block;margin-bottom:4px}
+.qfact b{display:block;font-size:.76rem;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qfact small{display:block;font-size:.66rem;color:var(--label2);margin-top:2px}
+.chips-see{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chips-see span{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:12px;background:var(--cell);font-size:.82rem;font-weight:600;line-height:1.25;box-shadow:0 2px 8px rgb(15 23 42/.04)}
+.chips-see i{color:var(--green);font-size:1rem;flex:none}
+.dsheet{display:none}
 .grab{flex:none;height:22px;display:grid;place-items:center}.grab:before{content:"";width:38px;height:5px;border-radius:3px;background:var(--label3)}
 .dhead{flex:none;padding:0 14px 8px}
 .search{position:relative}.search i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--label2)}.search input{min-height:38px;padding:0 12px 0 34px;border-radius:11px;background:var(--cell2)}
 .search input::placeholder{color:var(--label2)}
 .chips{display:flex;gap:7px;overflow-x:auto;margin:9px -14px 0;padding:0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;min-height:34px;padding:0 13px;border-radius:999px;background:var(--cell2);font-size:.87rem;font-weight:500;display:inline-flex;align-items:center;gap:5px;transition:transform 140ms var(--out)}.chip:active{transform:scale(.96)}.chip.on{background:var(--blue);color:#fff}
-.dlist{flex:1;min-height:0;overflow:hidden;padding:0 14px calc(100px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}.dsheet.full .dlist{overflow-y:auto;overscroll-behavior:contain}
+.dlist{flex:1;min-height:0;overflow:hidden;padding:0 14px calc(100px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 .item{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;text-align:left}.item+.item:before{content:"";position:absolute;left:68px;right:0;top:0;height:.5px;background:var(--sep)}.item:active{opacity:.6}
 .item img{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--cell2)}.item .tx{min-width:0;flex:1;line-height:1.26}.item b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item small{display:block;color:var(--label2);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .empty{padding:30px 12px;text-align:center;color:var(--label2);line-height:1.4}
 .thead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pcard{display:flex;width:100%;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:22px;margin-bottom:14px;background:linear-gradient(135deg,#0a84ff,#0040dd);color:#fff;text-align:left;transition:transform 140ms var(--out)}.pcard small{display:block;font-size:.85rem;opacity:.9}.pcard b{font-size:1.2rem;font-weight:600}.pcard strong{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* === Apple Liquid Glass & Motion Home Screen === */
+#v-today{position:fixed;background:var(--bg)}
+.amb{position:absolute;inset:0 0 auto 0;height:420px;overflow:hidden;pointer-events:none;z-index:0}
+.amb i{position:absolute;border-radius:50%;filter:blur(64px);opacity:.42;will-change:transform}
+.amb i:nth-child(1){width:280px;height:280px;top:-90px;left:-70px;background:radial-gradient(circle,#38bdf8,#007aff 68%,transparent);animation:orb1 14s ease-in-out infinite alternate}
+.amb i:nth-child(2){width:240px;height:240px;top:-40px;right:-60px;background:radial-gradient(circle,#818cf8,#5856d6 68%,transparent);animation:orb2 17s ease-in-out infinite alternate}
+.amb i:nth-child(3){width:200px;height:200px;top:120px;left:30%;background:radial-gradient(circle,#2dd4bf,transparent 72%);opacity:.24;animation:orb3 19s ease-in-out infinite alternate}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .amb i{opacity:.28}}
+:root[data-theme=dark] .amb i{opacity:.28}
+@keyframes orb1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(26px,18px,0) scale(1.12)}}
+@keyframes orb2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-24px,22px,0) scale(1.08)}}
+@keyframes orb3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(18px,-16px,0) scale(1.15)}}
+
+#v-today .page{position:relative;z-index:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.livepill{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:-.01em;color:var(--label);background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 4px 16px rgb(15 23 42/.07),inset 0 .5px 0 var(--glass-edge)}
+.livepill .dot{width:7px;height:7px;border-radius:50%;background:#34c759;box-shadow:0 0 0 0 rgb(52 199 89/.55);animation:pulseDot 2.2s ease-out infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgb(52 199 89/.55)}70%{box-shadow:0 0 0 7px rgb(52 199 89/0)}100%{box-shadow:0 0 0 0 rgb(52 199 89/0)}}
+.topacts{display:flex;align-items:center;gap:7px}
+.gbtn{height:32px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.8rem;font-weight:600;color:var(--label);background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 4px 16px rgb(15 23 42/.07),inset 0 .5px 0 var(--glass-edge);transition:transform 180ms var(--out),background 180ms ease}
+.gbtn.ico{width:32px;padding:0}
+.gbtn:active{transform:scale(.92)}
+.hhead{margin:0 2px 16px}
+.hhead .large{margin:0;font-size:2.25rem;letter-spacing:-.035em;line-height:1.06}
+.hhead .subdate{margin:4px 0 0;color:var(--label2);font-size:.93rem;font-weight:500;letter-spacing:-.01em}
+
+/* Staggered Apple motion entrance */
+.m-in{opacity:0;transform:translateY(18px) scale(.985);animation:cardIn 560ms cubic-bezier(.22,1,.36,1) forwards}
+.m-d1{animation-delay:40ms}.m-d2{animation-delay:95ms}.m-d3{animation-delay:150ms}.m-d4{animation-delay:210ms}.m-d5{animation-delay:270ms}.m-d6{animation-delay:330ms}
+@keyframes cardIn{to{opacity:1;transform:none}}
+
+/* Hero Spotlight Card */
+.heroCard{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/11.5;margin-bottom:14px;background:#0b1220;box-shadow:0 20px 44px rgb(15 23 42/.18),0 2px 8px rgb(15 23 42/.08);cursor:pointer;transform:translateZ(0);transition:transform 280ms var(--out),box-shadow 280ms var(--out)}
+.heroCard:active{transform:scale(.975)}
+.heroCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenBurns 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenBurns{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.075) translate3d(-1.5%,-1%,0)}}
+.heroCard:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgb(0 0 0/.32) 0%,rgb(0 0 0/.04) 38%,rgb(0 0 0/.28) 62%,rgb(0 0 0/.82) 100%)}
+.heroCard:after{content:"";position:absolute;inset:0;z-index:2;border-radius:28px;box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -1px 0 rgb(255 255 255/.1);pointer-events:none}
+.heroTop{position:absolute;z-index:3;top:14px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hpill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgb(20 24 34/.46);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);color:#fff;font-size:.75rem;font-weight:600;border:.5px solid rgb(255 255 255/.24)}
+.hdots{display:flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;background:rgb(20 24 34/.42);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:.5px solid rgb(255 255 255/.2)}
+.hdots button{width:6px;height:6px;border-radius:999px;background:rgb(255 255 255/.45);transition:width 260ms var(--drawer),background 200ms ease}
+.hdots button.on{width:18px;background:#fff}
+.heroBot{position:absolute;z-index:3;left:16px;right:16px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#fff}
+.heroBot h2{font-size:1.38rem;line-height:1.12;letter-spacing:-.025em;font-weight:700;text-shadow:0 2px 12px rgb(0 0 0/.35)}
+.heroBot p{margin:4px 0 0;font-size:.82rem;color:rgb(255 255 255/.84);display:flex;align-items:center;gap:6px}
+.heroCta{flex:none;height:38px;padding:0 14px;border-radius:999px;background:rgb(255 255 255/.92);color:#0b1220;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;box-shadow:0 6px 20px rgb(0 0 0/.24);transition:transform 180ms var(--out)}
+.heroCard:active .heroCta{transform:scale(.94)}
+
+/* === Animated Airport Motion Card & Apple Stocks Currency Graph === */
+.airCard{position:relative;overflow:hidden;border-radius:26px;padding:16px 17px;margin-bottom:14px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 55%,#06b6d4 100%);color:#fff;box-shadow:0 16px 36px rgb(29 78 216/.26),inset 0 1px 0 rgb(255 255 255/.32);cursor:pointer;transition:transform 200ms var(--out)}
+.airCard:active{transform:scale(.975)}
+.airCard:before{content:"";position:absolute;width:160px;height:160px;right:-35px;top:-45px;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255/.24),transparent 70%);pointer-events:none}
+.airTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.airBadge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.18);backdrop-filter:blur(10px);font-size:.72rem;font-weight:700;letter-spacing:.01em}
+.airArc{position:relative;height:34px;margin:2px 0 10px}
+.airArc svg{width:100%;height:100%;overflow:visible}
+.airPlane{offset-path:path("M 18 28 Q 160 -6 302 24");animation:flyArc 4.8s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes flyArc{0%{offset-distance:0%;opacity:.2}15%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:.2}}
+.airTitle{font-size:1.12rem;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px}
+.airBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.airBtn{height:38px;border-radius:14px;background:rgb(255 255 255/.18);border:.5px solid rgb(255 255 255/.28);color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;backdrop-filter:blur(10px);transition:transform 160ms var(--out),background 160ms ease}
+.airBtn:active{transform:scale(.94);background:rgb(255 255 255/.3)}
+.airBtn.hi{background:#fff;color:#0f172a;border-color:transparent}
+
+/* Apple Stocks-Style Animated Currency Chart Card */
+.fxCard{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:152px;padding:15px 15px 12px;border-radius:24px;background:linear-gradient(155deg,#062c2b 0%,#0f766e 58%,#14b8a6 100%);color:#fff;text-align:left;box-shadow:0 14px 32px rgb(15 118 110/.26),inset 0 1px 0 rgb(255 255 255/.28);transition:transform 200ms var(--out)}
+.fxCard:active{transform:scale(.965)}
+.fxTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fxTag{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;opacity:.92}
+.fxDelta{font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:999px;background:rgb(255 255 255/.2)}
+.fxVal{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.fxSub{font-size:.73rem;opacity:.88;font-weight:600;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.fxSvg{width:100%;height:42px;display:block;overflow:visible}
+.fxLine{stroke-dasharray:260;stroke-dashoffset:260;animation:drawLine 1.4s cubic-bezier(.22,1,.36,1) .25s forwards}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.fxDot{animation:pulseRing 2s ease-out infinite}
+@keyframes pulseRing{0%{r:3.5;opacity:1}100%{r:10;opacity:0}}
+
+/* Visual Step-by-Step Airport Guide Modal */
+.apSwitch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px;border-radius:18px;background:var(--cell2);margin-bottom:14px}
+.apSwitch button{height:42px;border-radius:14px;font-size:.86rem;font-weight:700;color:var(--label2);transition:background 180ms ease,color 180ms ease}
+.apSwitch button.on{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgb(0 122 255/.28)}
+.apModes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.apMode{padding:11px 6px;border-radius:18px;background:var(--cell);text-align:center;box-shadow:0 4px 12px rgb(15 23 42/.05);transition:transform 160ms var(--out),background 180ms ease}
+.apMode:active{transform:scale(.95)}
+.apMode.on{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgb(0 122 255/.28)}
+.apMode i{font-size:1.35rem;display:block;margin-bottom:3px}
+.apMode b{display:block;font-size:.78rem;font-weight:700}
+.apMode small{display:block;font-size:.66rem;opacity:.8;margin-top:2px}
+.apTimeline{display:grid;gap:10px;margin-bottom:18px}
+.apStep{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:13px 14px;border-radius:20px;background:var(--cell);box-shadow:0 6px 18px rgb(15 23 42/.05)}
+.apStep .aic2{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.3rem}
+.apStep b{display:block;font-size:.9rem;font-weight:700;margin-bottom:2px}
+.apStep small{display:block;font-size:.78rem;color:var(--label2);line-height:1.32}
+
+/* Bento Widgets Row (Animated Currency Chart + Live Ring & Quick Jump) */
+.bento2{display:grid;grid-template-columns:1.2fr 1fr;gap:11px;margin-bottom:14px}
+.pcard{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:146px;padding:15px 16px;border-radius:24px;margin:0;background:linear-gradient(145deg,#0f2a5e 0%,#1652c8 55%,#0ea5e9 100%);color:#fff;text-align:left;box-shadow:0 14px 32px rgb(10 132 255/.26),inset 0 1px 0 rgb(255 255 255/.28);transition:transform 200ms var(--out)}
+.pcard:active{transform:scale(.965)}
+.pcard:before{content:"";position:absolute;width:130px;height:130px;right:-32px;top:-36px;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255/.22),transparent 70%);pointer-events:none}
+.pcard .ptop{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.pcard .pbadge{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;opacity:.92}
+.pcard .pleft{font-size:.72rem;font-weight:600;padding:3px 8px;border-radius:999px;background:rgb(255 255 255/.18);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.pcard .pmid{margin:8px 0 6px}
+.pcard b{display:block;font-size:.95rem;font-weight:600;opacity:.92}
+.pcard strong{display:block;font-size:2.05rem;line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:2px}
+.pbar{width:100%;height:4px;border-radius:999px;background:rgb(255 255 255/.22);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:999px;background:#fff;transition:width 600ms var(--out)}
+
+.bstack{display:grid;gap:11px}
+.miniw{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;border-radius:22px;background:var(--cell);box-shadow:0 6px 20px rgb(15 23 42/.06),inset 0 .5px 0 var(--glass-edge);text-align:left;transition:transform 180ms var(--out)}
+.miniw:active{transform:scale(.96)}
+.miniw .mtx{min-width:0}
+.miniw small{display:block;font-size:.72rem;font-weight:600;color:var(--label2);letter-spacing:-.005em}
+.miniw b{display:block;font-size:1.02rem;font-weight:700;letter-spacing:-.02em;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miniw .msub2{display:block;font-size:.72rem;color:var(--blue-text);font-weight:600;margin-top:1px}
+.ringw{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center}
+.ringw svg{transform:rotate(-90deg)}
+.ringw span{position:absolute;font-size:.68rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Alert pill */
+.alertpill{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:18px;margin:0 0 16px;background:linear-gradient(135deg,rgb(255 159 10/.16),rgb(255 69 58/.1));border:.5px solid rgb(255 159 10/.32);font-size:.86rem;line-height:1.32}
+.alertpill .aic{flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#ff9f0a,#ff6b00);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgb(255 149 0/.3)}
+.alertpill b{display:block;font-size:.76rem;color:#c93400;text-transform:uppercase;letter-spacing:.02em}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .alertpill b{color:#ffb340}}
+:root[data-theme=dark] .alertpill b{color:#ffb340}
+
+/* Bespoke Apple Squircle Icon Dock */
+.sechead{display:flex;align-items:baseline;justify-content:space-between;margin:18px 4px 10px}
+.sechead h3{font-size:1.12rem;font-weight:700;letter-spacing:-.022em}
+.sechead button{font-size:.82rem;font-weight:600;color:var(--blue-text)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:15px 6px 13px;border-radius:22px;background:var(--cell);box-shadow:0 6px 20px rgb(15 23 42/.055),inset 0 .5px 0 var(--glass-edge);font-size:.8rem;font-weight:600;letter-spacing:-.01em;transition:transform 200ms cubic-bezier(.34,1.56,.64,1),box-shadow 200ms ease}
+.tile:active{transform:scale(.93)}
+.tile .squircle{position:relative;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px var(--glow,rgb(0 122 255/.28)),inset 0 1px 1px rgb(255 255 255/.42);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+.tile:active .squircle{transform:scale(1.08) rotate(-3deg)}
+.tile .squircle svg{width:25px;height:25px;filter:drop-shadow(0 2px 4px rgb(0 0 0/.18))}
+
+/* Horizontal Editorial Places Strip */
+.hstrip{display:flex;gap:11px;overflow-x:auto;margin:0 -16px 8px;padding:2px 16px 10px;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none}
+.hstrip::-webkit-scrollbar{display:none}
+.pmini{position:relative;flex:none;width:162px;height:196px;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:#0f172a;text-align:left;box-shadow:0 10px 26px rgb(15 23 42/.14);transition:transform 200ms var(--out)}
+.pmini:active{transform:scale(.95)}
+.pmini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 450ms var(--out)}
+.pmini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.18) 0%,transparent 42%,rgb(0 0 0/.78) 100%)}
+.pmini .ptag{position:absolute;z-index:2;top:10px;left:10px;padding:4px 8px;border-radius:999px;background:rgb(15 23 42/.48);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:.68rem;font-weight:600;border:.5px solid rgb(255 255 255/.22)}
+.pmini .pinfo{position:absolute;z-index:2;left:11px;right:11px;bottom:11px;color:#fff}
+.pmini b{display:block;font-size:.9rem;line-height:1.18;font-weight:700;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmini small{display:block;margin-top:3px;font-size:.72rem;color:rgb(255 255 255/.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Route Timeline & Radar Cards */
+.rcard{position:relative;display:block;width:100%;padding:16px;border-radius:24px;background:var(--cell);box-shadow:0 8px 24px rgb(15 23 42/.06),inset 0 .5px 0 var(--glass-edge);text-align:left;margin-bottom:12px;transition:transform 180ms var(--out)}
+.rcard:active{transform:scale(.975)}
+.rcard-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.rcard-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(52,199,89,.14);color:var(--green);font-size:.74rem;font-weight:700}
+.rcard-title{font-size:1.05rem;font-weight:700;letter-spacing:-.02em;margin-bottom:3px}
+.rcard-sub{font-size:.82rem;color:var(--label2);margin-bottom:12px}
+.rsteps{display:flex;flex-direction:column;gap:7px;padding-left:14px;border-left:2px solid rgba(52,199,89,.3)}
+.rsteps span{position:relative;font-size:.82rem;color:var(--label);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsteps span:before{content:"";position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--cell)}
+
+.radarCard{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;border-radius:24px;background:var(--cell);box-shadow:0 8px 24px rgb(15 23 42/.06),inset 0 .5px 0 var(--glass-edge);text-align:left;margin-bottom:18px;transition:transform 180ms var(--out)}
+.radarCard:active{transform:scale(.97)}
+.radarOrb{position:relative;width:48px;height:48px;flex:none;display:grid;place-items:center}
+.radarOrb i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--blue);opacity:0;animation:radarWave 2.8s cubic-bezier(.2,0,.2,1) infinite}
+.radarOrb i:nth-child(2){animation-delay:1.4s}
+@keyframes radarWave{0%{transform:scale(.45);opacity:.65}100%{transform:scale(1.25);opacity:0}}
+.radarCore{position:relative;z-index:1;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#38bdf8,#007aff);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgb(0 122 255/.32)}
+.radarCard .tx{flex:1;min-width:0}
+.radarCard b{display:block;font-size:.98rem;font-weight:700;letter-spacing:-.015em}
+.radarCard small{display:block;font-size:.8rem;color:var(--label2);margin-top:2px}
+
 .call.warn{background:rgba(255,149,0,.16)}.call.warn b{color:#c93400}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}.tile{display:grid;justify-items:center;gap:7px;padding:14px 4px 12px;border-radius:18px;background:var(--cell);font-size:.8rem;font-weight:500;transition:transform 140ms var(--out)}.tile span{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:1.5rem}
 .listen{display:grid;grid-template-columns:34px 1fr;width:100%;padding:11px 14px;margin:0 0 12px;border-radius:14px;background:var(--tint);color:var(--blue-text);text-align:left;align-items:center;column-gap:8px}.listen i{grid-row:span 2;font-size:2rem}.listen span{font-weight:600;line-height:1.15}.listen small{color:var(--label2);font-size:.78rem}.listen.on{background:var(--blue);color:#fff}.listen.on small{color:rgb(255 255 255/.85)}
 .phr i{color:var(--blue-text);font-size:1.7rem}.phr.on{background:var(--tint)}.phr b{font-weight:600}
 .steps.tl li:not(:last-child):after{content:"";position:absolute;left:11px;top:25px;bottom:-12px;width:1.5px;background:var(--sep)}
 .onb{min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 26px}.onb>span{width:88px;height:88px;border-radius:24px;display:grid;place-items:center;color:#fff;font-size:2.8rem;margin-bottom:20px}.onb .msub{margin:10px 0 22px;line-height:1.42}.dots2{display:flex;gap:7px;margin-bottom:24px}.dots2 i{width:7px;height:7px;border-radius:50%;background:var(--label3)}.dots2 i.on{background:var(--blue)}
 /* tab bar */
-.tabs{position:fixed;z-index:20;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);width:min(92vw,440px);height:62px;border-radius:31px;display:grid;grid-template-columns:repeat(5,1fr);padding:4px;transition:transform 240ms var(--drawer),opacity 160ms ease}
+.tabs{position:fixed;z-index:20;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);width:min(92vw,440px);height:64px;border-radius:32px;display:grid;grid-template-columns:repeat(5,1fr);padding:4px;border:.5px solid var(--glass-edge);transition:transform 260ms var(--drawer),opacity 160ms ease}
 .tabs.hide{transform:translate(-50%,120px);opacity:0;pointer-events:none}
-.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:27px;background:var(--tint);transition:transform 300ms var(--drawer)}
-.tabs button{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:1px;color:var(--label2);font-size:.68rem;font-weight:500;letter-spacing:0}.tabs button i{font-size:1.45rem}.tabs button.on{color:var(--blue-text)}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:28px;background:var(--tint);box-shadow:inset 0 .5px 0 rgb(255 255 255/.5);transition:transform 360ms cubic-bezier(.34,1.25,.64,1)}
+.tabs button{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--label2);font-size:.67rem;font-weight:600;letter-spacing:-.01em;transition:color 180ms ease,transform 180ms var(--out)}.tabs button i{font-size:1.42rem;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}.tabs button.on{color:var(--blue-text)}.tabs button.on i{transform:translateY(-1px) scale(1.08)}.tabs button:active{transform:scale(.92)}
 /* modal sheet */
 .scrim{position:fixed;inset:0;z-index:30;background:#000;opacity:0;visibility:hidden}
 .modal{position:fixed;z-index:31;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 26px);max-width:480px;margin:auto;background:var(--bg);border-radius:16px 16px 0 0;overflow:hidden;visibility:hidden;will-change:transform;display:flex;flex-direction:column;touch-action:none}
@@ -110,90 +545,142 @@ details{position:relative}details[open] .chev{transform:rotate(90deg)}.chev{tran
 body.kbd .ask{bottom:10px}#v-chat{padding-bottom:calc(90px + env(safe-area-inset-bottom))}body.kbd #v-chat{padding-bottom:10px}
 .toast{position:fixed;z-index:60;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-90px);padding:10px 16px;border-radius:999px;font-size:.9rem;font-weight:500;transition:transform 300ms var(--drawer);max-width:88vw;text-align:center}.toast.on{transform:translate(-50%,0)}
 .tbl .row{padding-top:9px;padding-bottom:9px;font-size:.9rem;align-items:flex-start}.tbl .val{max-width:52%;font-size:.85rem}
-@media (prefers-reduced-motion:reduce){.rise>*,.gtrack img:first-child{animation:none}.msg{animation:none}.seg i,.tabs .ind,.switch span:after{transition:none}}
+@media (prefers-reduced-motion:reduce){.rise>*,.gtrack img:first-child,.amb i,.heroCard img,.m-in,.livepill .dot,.radarOrb i{animation:none!important;opacity:1!important;transform:none!important}.msg{animation:none}.seg i,.tabs .ind,.switch span:after{transition:none}}
 </style>
 </head>
 <body>
 <div class="load" id="load"><b>Istanbul VIP Gid</b><span id="loadTxt">Gid yuklanmoqda...</span></div>
 
 <section class="view on" id="v-today">
-  <div class="nav">Bugun</div>
+  <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="nav">Istanbul</div>
   <div class="page">
-    <div class="thead"><h1 class="large">Bugun</h1><button class="chip" id="langBtn">Кирил</button></div>
-    <p class="lead" id="todayDate"></p>
+    <div class="topbar">
+      <div class="livepill"><span class="dot"></span><span>Istanbul</span><span id="istClock" style="opacity:.65;font-variant-numeric:tabular-nums"></span></div>
+      <div class="topacts">
+        <button class="gbtn ico" id="helpOnbBtn" aria-label="Qo'llanma" title="Qo'llanma"><i class="ph-fill ph-question"></i></button>
+        <button class="gbtn ico" id="quickSearch" aria-label="Qidirish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button class="gbtn" id="langBtn">UZ ▾</button>
+      </div>
+    </div>
+    <div class="hhead">
+      <h1 class="large" id="greetTitle">Bugun</h1>
+      <p class="subdate" id="todayDate"></p>
+    </div>
     <div id="todayBody"></div>
   </div>
 </section>
 
 <section class="view" id="v-map">
   <div id="map" role="application" aria-label="Istanbul xaritasi"></div>
-  <div class="fab glass">
-    <button id="planBtn" aria-label="Rejam"><i class="ph-fill ph-bookmark-simple"></i><span class="badge" id="planN">0</span></button>
-    <button id="layerBtn" aria-label="Transport chiziqlari"><i class="ph-fill ph-stack"></i></button>
-    <button id="meBtn" aria-label="Joylashuvim"><i class="ph-fill ph-navigation-arrow"></i></button>
-  </div>
-  <div class="left glass" id="left"><i class="ph-fill ph-clock"></i><span></span></div>
-  <div class="dsheet glass" id="ds">
-    <div class="grab"></div>
-    <div class="dhead">
-      <div class="search"><i class="ph ph-magnifying-glass"></i><input id="q" type="search" placeholder="18 ta joydan qidiring" aria-label="Joy qidirish" autocomplete="off"></div>
-      <div class="chips" id="cats"></div>
+  <div class="mtop">
+    <div class="msearchRow">
+      <div class="msearch glass">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="252 ta joydan qidiring..." aria-label="Joy qidirish" autocomplete="off">
+        <span class="mcount" id="mcount">252</span>
+      </div>
+      <button class="mviewBtn glass" id="gridBtn" aria-label="Foto galereya"><i class="ph-fill ph-squares-four"></i></button>
     </div>
-    <div class="dlist" id="list"></div>
+    <div class="mvibes" id="cats"></div>
   </div>
+  <button class="mapStyleBadge glass" id="styleBtn" aria-label="Xarita turi"><i class="ph-fill ph-globe-hemisphere-west"></i><span>Google</span></button>
+  <button class="mapVbar glass" data-vhelp="map" aria-label="Голосовой помощник"><i class="ph-fill ph-speaker-high"></i><span data-i="vShort">Аудиогид</span></button>
+  <div class="fab">
+    <button class="dice" id="diceBtn" aria-label="Tasodifiy yashirin joy" title="Tasodifiy joy"><i class="ph-fill ph-sparkle"></i></button>
+    <button class="glass" id="distBtn" aria-label="Tumanlar" title="Tumanlar"><i class="ph-fill ph-map-pin-area"></i></button>
+    <button class="glass" id="planBtn" aria-label="Rejam"><i class="ph-fill ph-bookmark-simple"></i><span class="badge" id="planN">0</span></button>
+    <button class="glass" id="layerBtn" aria-label="Transport chiziqlari"><i class="ph-fill ph-train"></i></button>
+    <button class="glass" id="meBtn" aria-label="Joylashuvim"><i class="ph-fill ph-navigation-arrow"></i></button>
+  </div>
+  <div class="mdeck" id="mdeck"></div>
+  <div class="mgridWrap" id="mgridWrap"><div class="mgrid" id="mgrid"></div></div>
 </section>
 
 <section class="view" id="v-go">
+  <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="nav">Yo'l</div>
-  <div class="page">
-    <h1 class="large">Yo'l</h1>
-    <p class="lead">Transport, kemalar va tayyor rejalar.</p>
-    <div class="seg" id="seg"><i></i><button data-p="0">Hisoblagich</button><button data-p="1">Kemalar</button><button data-p="2">Marshrutlar</button></div>
+  <div class="page" style="position:relative;z-index:1">
+    <div class="hhead" style="margin-bottom:14px">
+      <h1 class="large" data-i="goTitle">Yo'l va Kemalar</h1>
+      <p class="subdate" data-i="goSub">Istanbulkart 46.20 ₺ · Taksidan 5× arzon</p>
+    </div>
+    <button class="vbar" data-vhelp="go"><span class="vic"><i class="ph-fill ph-speaker-high"></i></span><span class="vtx"><b data-i="vTitle">Ovozli yordamchi</b><small data-i="vGo">Yo'l va kemalardan qanday foydalanish</small></span><span class="veq"><i></i><i></i><i></i><i></i></span></button>
+    <div class="go-seg glass" id="seg"><i class="pill"></i><button class="on" data-p="0"><i class="ph-fill ph-ticket"></i><span data-i="segCalc">Hisob</span></button><button data-p="1"><i class="ph-fill ph-boat"></i><span data-i="segShip">Kemalar</span></button><button data-p="2"><i class="ph-fill ph-path"></i><span data-i="segPlan">Rejalar</span></button></div>
     <div class="pane on" data-pane="0">
-      <div class="group">
-        <div class="row pick"><label for="from">Hozir qayerdasiz?</label><select id="from"></select></div>
-        <div class="row pick"><label for="to">Qayerga borasiz?</label><select id="to"></select></div>
-        <div class="row"><span class="tx">Necha kishi</span><span class="step"><button data-s="-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button><output id="pax">2</output><button data-s="1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button></span></div>
-      </div>
+      <div class="glabel"><span data-i="step1From">1. Hozir qayerdasiz?</span></div>
+      <div class="opills" id="fromPills"></div>
+      <div class="glabel"><span data-i="step2To">2. Qayerga borasiz?</span><select id="to" style="width:auto;min-height:26px;padding:0 8px;border-radius:999px;font-size:.74rem;font-weight:700;color:var(--blue-text);background:var(--tint)"></select></div>
+      <div class="dpicks" id="toPicks"></div>
       <div id="goOut"></div>
     </div>
     <div class="pane" data-pane="1">
-      <p class="call"><b>Bosfor sirri</b>Turistlar $40-50 to'laydigan Bosfor sayohatini davlat kemasida 46-65 TL ga qiling. Barcha shahar kemalariga oddiy Istanbulkart bosiladi.</p>
-      <div class="group" id="ships"></div>
+      <div class="alertpill" style="background:linear-gradient(135deg,rgb(14 165 233/.16),rgb(0 122 255/.1));border-color:rgb(14 165 233/.32)"><span class="aic" style="background:linear-gradient(135deg,#38bdf8,#007aff);box-shadow:0 4px 12px rgb(0 122 255/.3)"><i class="ph-fill ph-boat"></i></span><div><b style="color:var(--blue-text)">Bosfor siri</b>$40–50 turist kemasi o'rniga oddiy Istanbulkart bilan 46–65 ₺ ga davlat kemasida suzing!</div></div>
+      <div id="ships"></div>
     </div>
-    <div class="pane" data-pane="2"><div class="group" id="routes"></div></div>
+    <div class="pane" data-pane="2"><div id="routes"></div></div>
   </div>
 </section>
 
 <section class="view" id="v-chat">
+  <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="nav">Sardor Agha</div>
-  <div class="page">
-    <h1 class="large">Sardor Agha</h1>
-    <p class="lead">Shaxsiy gidingiz. Savolni tanlang yoki yozing.</p>
-    <div class="group"><a class="row tap" data-tg href="https://t.me/istanbulda_ish_bot"><span class="ic" style="background:#007aff"><i class="ph-fill ph-robot"></i></span><span class="tx">Jonli savol berish<small>Sun'iy intellekt botda javob beradi</small></span><i class="ph ph-caret-right chev"></i></a></div>
-    <div class="qs" id="qs"></div>
+  <div class="page" style="position:relative;z-index:1">
+    <div class="hhead" style="margin-bottom:14px">
+      <h1 class="large" id="gidTitle">Gid yordamchi</h1>
+      <p class="subdate" id="gidSub">1 tugmada tezkor javoblar · 24/7</p>
+    </div>
+    <button class="vbar" data-vhelp="chat"><span class="vic"><i class="ph-fill ph-speaker-high"></i></span><span class="vtx"><b data-i="vTitle">Ovozli yordamchi</b><small data-i="vChat">Gid yordamchidan qanday foydalanish</small></span><span class="veq"><i></i><i></i><i></i><i></i></span></button>
+    <div class="gidHero">
+      <div class="gidAv"><i class="ph-fill ph-compass"></i></div>
+      <div style="flex:1;min-width:0"><b>Sardor Agha · Istanbul Gid</b><small id="gidHeroSub">Mavzuni bosing yoki savol yozing</small></div>
+      <a class="gbtn" data-tg href="https://t.me/istanbulda_ish_bot" style="background:var(--tint);color:var(--blue-text)"><i class="ph-fill ph-telegram-logo"></i>Bot</a>
+    </div>
+    <div class="qgrid" id="qs"></div>
     <div class="chat" id="chat" aria-live="polite"></div>
     <form class="ask glass" id="ask"><input id="askIn" aria-label="Savolingiz" placeholder="Savolingiz..." autocomplete="off"><button aria-label="Yuborish"><i class="ph-fill ph-arrow-up"></i></button></form>
   </div>
 </section>
 
 <section class="view" id="v-money">
+  <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="nav">Byudjet</div>
-  <div class="page">
-    <h1 class="large">Byudjet</h1>
-    <p class="lead">Sayohat qancha turishini hisoblang.</p>
-    <div class="total"><small id="tNote"></small><strong id="tTL">0 TL</strong><small id="tFx"></small>
-      <dl><div><dt>Transport</dt><dd id="tTr"></dd></div><div><dt>Chiptalar</dt><dd id="tTi"></dd></div><div><dt>Ovqat</dt><dd id="tFo"></dd></div></dl></div>
-    <div class="group">
-      <div class="row"><span class="tx">Necha kishi</span><span class="step"><button data-b="people:-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button><output id="bP">2</output><button data-b="people:1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button></span></div>
-      <div class="row"><span class="tx">Necha kun</span><span class="step"><button data-b="days:-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button><output id="bD">4</output><button data-b="days:1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button></span></div>
-      <div class="row pick"><label for="rides">Kuniga transportga chiqish</label><select id="rides"><option value="2">2 marta: asosan piyoda (92.40 TL/kun)</option><option value="4" selected>4 marta: tramvay, metro, kema (184.80 TL/kun)</option><option value="6">6 marta: Osiyo va orollar (277.20 TL/kun)</option></select></div>
-      <div class="row pick"><label for="food">Ovqat (1 kishi, kuniga)</label><select id="food"><option value="550">Tejamkor: simit, döner, lokanta (~550 TL)</option><option value="1250" selected>O'rtacha: kafe, kabob, paxlava (~1,250 TL)</option><option value="2800">VIP: panoramali restoranlar (~2,800 TL)</option></select></div>
+  <div class="page" style="position:relative;z-index:1">
+    <div class="hhead" style="margin-bottom:14px">
+      <h1 class="large" id="budTitle">Byudjet</h1>
+      <p class="subdate" id="budSub">Tez va aniq sayohat hisoblagichi</p>
     </div>
-    <p class="head">Chiptalar, 1 kishi uchun</p>
-    <div class="group" id="tix"></div>
-    <div class="group"><details><summary class="row tap"><span class="tx">2026 narxlar jadvali<small>Yashirin joylarning ko'piga kirish bepul</small></span><i class="ph ph-caret-right chev"></i></summary><div class="tbl" id="prices"></div></details></div>
-    <p class="foot">Narxlar 2026-yil noyabrdagi ochiq manbalardan olingan, joyida farq qilishi mumkin. Kurs internetdan avtomatik yangilanadi.</p>
+    <button class="vbar" data-vhelp="money"><span class="vic"><i class="ph-fill ph-speaker-high"></i></span><span class="vtx"><b data-i="vTitle">Ovozli yordamchi</b><small data-i="vMoney">Byudjetni qanday hisoblash</small></span><span class="veq"><i></i><i></i><i></i><i></i></span></button>
+    <div class="bcard">
+      <div class="btop"><span id="tNote">2 kishi · 4 kun</span><span id="tPer"></span></div>
+      <strong id="tTL">0 ₺</strong>
+      <div class="bfx" id="tFx"></div>
+      <div class="bbar"><span id="barTr" style="background:#38bdf8;width:20%"></span><span id="barTi" style="background:#c084fc;width:30%"></span><span id="barFo" style="background:#fbbf24;width:50%"></span></div>
+      <div class="bleg">
+        <div><small><i style="background:#38bdf8"></i><span data-i="tr">Transport</span></small><b id="tTr">0 ₺</b></div>
+        <div><small><i style="background:#c084fc"></i><span data-i="ti">Chiptalar</span></small><b id="tTi">0 ₺</b></div>
+        <div><small><i style="background:#fbbf24"></i><span data-i="fo">Ovqat</span></small><b id="tFo">0 ₺</b></div>
+      </div>
+    </div>
+    <div class="bgrid2">
+      <div class="bstepCard"><small id="lblPeople">Necha kishi</small><div class="bstepRow"><button data-b="people:-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button><output id="bP">2</output><button data-b="people:1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button></div></div>
+      <div class="bstepCard"><small id="lblDays">Necha kun</small><div class="bstepRow"><button data-b="days:-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button><output id="bD">4</output><button data-b="days:1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button></div></div>
+    </div>
+    <div class="glabel"><span id="lblFood">Ovqatlanish uslubi (kuniga)</span></div>
+    <div class="bpillRow" id="foodPills">
+      <button class="bpillBtn" data-food="550"><i class="ph-fill ph-coffee" style="font-size:1.2rem"></i><b>Tejamkor</b><small>~550 ₺</small></button>
+      <button class="bpillBtn on" data-food="1250"><i class="ph-fill ph-fork-knife" style="font-size:1.2rem"></i><b>O'rtacha</b><small>~1,250 ₺</small></button>
+      <button class="bpillBtn" data-food="2800"><i class="ph-fill ph-crown" style="font-size:1.2rem"></i><b>VIP</b><small>~2,800 ₺</small></button>
+    </div>
+    <div class="glabel"><span id="lblRides">Kunlik transport</span></div>
+    <div class="bpillRow" id="ridePills">
+      <button class="bpillBtn" data-rides="2"><i class="ph-fill ph-person-simple-walk" style="font-size:1.2rem"></i><b>Piyoda</b><small>2 marta</small></button>
+      <button class="bpillBtn on" data-rides="4"><i class="ph-fill ph-train-simple" style="font-size:1.2rem"></i><b>O'rtacha</b><small>4 marta</small></button>
+      <button class="bpillBtn" data-rides="6"><i class="ph-fill ph-boat" style="font-size:1.2rem"></i><b>Faol</b><small>6 marta</small></button>
+    </div>
+    <div class="glabel"><span id="lblTix">Muzey va kema chiptalari</span></div>
+    <div class="group" id="tix" style="border-radius:22px"></div>
+    <div class="group" style="border-radius:22px"><details><summary class="row tap"><span class="ic" style="background:#0ea5e9"><i class="ph-fill ph-list-numbers"></i></span><span class="tx">2026 narxlar jadvali<small>Ko'p joylarga kirish bepul</small></span><i class="ph ph-caret-right chev"></i></summary><div class="tbl" id="prices"></div></details></div>
   </div>
 </section>
 
@@ -225,7 +712,7 @@ function velocity(hist){const n=hist.length;if(n<2)return 0;const a=hist[Math.ma
 
 function start(){
 const $=s=>document.querySelector(s),P=G.places,byId=id=>P.find(p=>p.id===id),fmt=n=>Math.round(n).toLocaleString('en-US');
-const FARE=46.2;let FX={usd:50,eur:56,uzs:238};
+const FARE=46.2;let FX={usd:50,eur:56,uzs:238,rub:1.95,kzt:10.2};
 const gUrl=p=>`https://www.google.com/maps/search/?api=1&query=${p.coords[0]},${p.coords[1]}`;
 const yUrl=p=>`https://yandex.com/maps/?pt=${p.coords[1]},${p.coords[0]}&z=16&l=map`;
 const CAT={history:['bank','#f59e0b','Tarix'],secret:['diamond','#8e44ec','Yashirin'],food:['fork-knife','#ef4444','Ovqat'],photo:['camera','#0ea5a4','Foto'],bazaar:['shopping-bag','#e0701a','Bozor']};
@@ -245,13 +732,7 @@ function tab(id){const n=TABS.findIndex(t=>t[0]===id);
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 document.querySelectorAll('.view').forEach(v=>{const nav=v.querySelector('.nav'),t=v.querySelector('.large');if(nav&&t)new IntersectionObserver(([e])=>nav.classList.toggle('show',!e.isIntersecting),{root:v,rootMargin:'-44px 0px 0px 0px'}).observe(t)});
 
-// detent sheet on the map
-const ds=$('#ds'),dl=$('#list');const D={y:0,raf:0,apply(y){ds.style.transform=`translate3d(0,${y}px,0)`}};
-let det=[];
-function detents(){const H=innerHeight;det=[58,Math.round(H*.5),H-196]}
-function snap(y,v){const t=det.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);if(t!==snap.last){tick();snap.last=t}
-  ds.classList.toggle('full',t===det[0]);if(t!==det[0])dl.scrollTop=0;springTo(D,t,v,null,.44,v&&Math.abs(v)>700?.82:1)}
-detents();D.y=det[1];D.apply(det[1]);snap.last=det[1];
+// === Visual-First Map Engine (Photo Pins + 2-Way Synced Carousel + Surprise + Live Route) ===
 function bindDrag(el,scroller,canDrag,move,end){
   let s=null;
   el.addEventListener('touchstart',e=>{if(e.touches.length>1)return;const t=e.touches[0];s={y0:t.clientY,x0:t.clientX,on:false,in:scroller&&scroller.contains(e.target),h:[{y:t.clientY,t:e.timeStamp}]}},{passive:true});
@@ -262,38 +743,273 @@ function bindDrag(el,scroller,canDrag,move,end){
   el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('input,button,.dlist,.mbody'))return;el.setPointerCapture(e.pointerId);s={y0:e.clientY,h:[],on:true,base:move(null)}});
   el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!s||!s.on)return;s.h.push({y:e.clientY,t:e.timeStamp});if(s.h.length>8)s.h.shift();move(e.clientY-s.y0,s.base)});
   el.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')fin()})}
-bindDrag(ds,dl,(dy,inList)=>{if(!inList)return true;if(!ds.classList.contains('full'))return true;return dl.scrollTop<=0&&dy>0},
-  (d,base)=>{if(d===null){cancelAnimationFrame(D.raf);return D.y}let y=base+d;if(y<det[0])y=det[0]-rubber(det[0]-y,300);if(y>det[2])y=det[2]+rubber(y-det[2],300);D.y=y;D.apply(y)},
-  v=>snap(D.y+project(v),v));
-ds.querySelector('.grab').addEventListener('click',()=>snap(D.y===det[0]?det[1]:det[0],0));
 
-// map
-let map=null,markers={},layers={},cat='all',query='',meDot=null;
-addEventListener('resize',()=>{detents();snap(D.y,0);map&&map.invalidateSize()});
+let map=null,markers={},layers={},cat='all',query='',meDot=null,activeId=null,filtered=[],gridMode=false,planLine=null,baseLayer=null,styleIdx=0,gridLimit=40;
+const pImg=(p,t)=>p.img||(t?`photos/${p.id}-t.jpg`:`photos/${p.id}-1.jpg`);
+const isFree=p=>/bepul|0\s*tl/i.test(p.entryPrice);
+const isUzbek=p=>/o'zbek|ozbek|buxoro|samarqand|ali qushchi|kumkap|aksaray|laleli/i.test(p.name+' '+p.turkishName+' '+p.guideTipUz);
+const FLAGSHIP=new Set(['ayasofya','kuzguncuk','buyukada','pierre_loti','anadolu_kavagi','valide_han','camlica','topkapi','galata','eminonu','suleymaniye','kapalicarsi','balat','dolmabahce','ortakoy','uskudar','ozbekler_tekkesi','otagtepe','kanlica','moda','kadikoy_bazaar','camondo']);
+const MAP_STYLES=[
+  {name:'Google',sat:false,url:'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ru',attr:'&copy; Google Maps'},
+  {name:'Sputnik',sat:true,url:'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=ru',attr:'&copy; Google Satellite'},
+  {name:'Relief',sat:false,url:'https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}&hl=ru',attr:'&copy; Google Terrain'}
+];
+const DISTRICTS=[
+  ['Sultonahmet','Tarixiy markaz, Ayasofya, To\'pqopi',[41.0082,28.9784],15,'#f59e0b'],
+  ['Beyoğlu & Galata','Istiqlol, Galata, Karaköy, Taksim',[41.0295,28.9768],15,'#0ea5a4'],
+  ['Üsküdar & Kuzguncuk','Osiyo qirg\'og\'i, O\'zbeklar Tekkesi, Salacak',[41.0310,29.0245],14,'#8e44ec'],
+  ['Kadıköy & Moda','Bozor, Moda sohili, Bağdat Caddesi',[40.9865,29.0275],14,'#ef4444'],
+  ['Beşiktaş & Ortaköy','Dolmabahçe, Ortaköy, Bebek, Arnavutköy',[41.0525,29.0225],14,'#007aff'],
+  ['Fotih & Balat','Balat, Fener, Sulaymoniya, Eyüp, Kariye',[41.0245,28.9495],14,'#e0701a'],
+  ['Sarıyer & Bosfor','Emirgan, Rumeli Hisari, Kanlıca, Otağtepe',[41.0980,29.0620],13,'#10b981'],
+  ['Adalar (Orollar)','Büyükada, Heybeliada, Burgazada',[40.8740,29.0980],13,'#6366f1']
+];
+const mdeck=$('#mdeck'),mgrid=$('#mgrid'),mgridWrap=$('#mgridWrap'),gridBtn=$('#gridBtn');
+addEventListener('resize',()=>{map&&map.invalidateSize()});
+
+function makeIcon(p,photoMode,isAct){
+  const [ic,col]=CAT[p.category]||CAT.history;
+  if(!photoMode&&!isAct){
+    return L.divIcon({className:'',html:`<div class="mpin" style="--pc:${col}"></div>`,iconSize:[14,14],iconAnchor:[7,7]});
+  }
+  const badge=p.category==='secret'?'<span class="pdot sec">✦</span>':(isFree(p)?'<span class="pdot">0₺</span>':'');
+  return L.divIcon({className:'',html:`<div class="ppin ${isAct?'active':''}" style="--pc:${col}"><img src="${pImg(p,true)}" alt="" loading="lazy">${badge}</div>`,iconSize:[44,44],iconAnchor:[22,48]});
+}
+
+function updatePinModes(){
+  if(!map)return;
+  const z=map.getZoom(),b=map.getBounds().pad(.15);
+  const showAllPhotos=filtered.length<=32;
+  filtered.forEach(p=>{
+    const m=markers[p.id];if(!m)return;
+    const isAct=p.id===activeId;
+    const wantPhoto=isAct||showAllPhotos||FLAGSHIP.has(p.id)||(z>=13&&b.contains(p.coords));
+    if(m._photo!==wantPhoto||m._act!==isAct){
+      m._photo=wantPhoto;m._act=isAct;
+      m.setIcon(makeIcon(p,wantPhoto,isAct));
+      m.setZIndexOffset(isAct?950:(wantPhoto?200:0));
+    }
+  });
+}
+
+const FREE_IDS=new Set(['ayasofya','kuzguncuk','ortakoy','galata','uskudar']);
+let isVip=false;try{isVip=!!localStorage.getItem('gid_vip')||!!localStorage.getItem('gid_auth')}catch(e){}
+const isLocked=id=>!isVip&&!FREE_IDS.has(id);
+const ADMIN_TG='Muslim_Ostanov';
+
+function openPaywall(itemName=''){
+  haptic('medium');
+  const msg=encodeURIComponent(Lstr('payTgMsg')+(itemName?` (${itemName})`:''));
+  const tgUrl=`https://t.me/${ADMIN_TG}?text=${msg}`;
+  open(`<div class="pad plain rise">
+    <div class="payHero">
+      <div class="pic"><i class="ph-fill ph-crown"></i></div>
+      <h2 class="mtitle">${Lstr('payTitle')}</h2>
+      <p class="msub" style="margin-bottom:0">${itemName?`<b>${esc(itemName)}</b> — `:''}${Lstr('paySub')}</p>
+    </div>
+    <div class="payPerks">
+      <div class="payPerk"><i class="ph-fill ph-map-pin-area"></i><span>${Lstr('payP1')}</span></div>
+      <div class="payPerk"><i class="ph-fill ph-magnifying-glass"></i><span>${Lstr('payP2')}</span></div>
+      <div class="payPerk"><i class="ph-fill ph-speaker-high"></i><span>${Lstr('payP3')}</span></div>
+    </div>
+    <a class="btn wide press" data-ext href="${tgUrl}" style="background:linear-gradient(135deg,#007aff,#0ea5e9);box-shadow:0 12px 26px rgb(0 122 255/.32)"><i class="ph-fill ph-telegram-logo"></i>${Lstr('payCta')}</a>
+    <div class="payCodeBox">
+      <small style="display:block;font-weight:700;color:var(--label2);font-size:.76rem">${Lstr('payHaveCode')}</small>
+      <div class="payCodeRow">
+        <input id="vipCodeIn" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off">
+        <button type="button" id="vipCodeGo">${Lstr('openBtn')}</button>
+      </div>
+      <p class="err" id="vipCodeErr" style="margin:6px 2px 0"></p>
+    </div>
+    <div style="height:24px"></div>
+  </div>`);
+}
+
+function renderCardHtml(p){
+  const c=CAT[p.category]||CAT.history,sv=saved.includes(p.id),fr=isFree(p),lk=isLocked(p.id);
+  return `<div class="mcard glass ${p.id===activeId?'active':''}" data-cid="${p.id}">
+    <div class="mcard-img" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${esc(p.name)}" loading="lazy"><span class="mcard-tag">${lk?'🔒 VIP':c[2]}</span></div>
+    <div class="mcard-body">
+      <div>
+        <div class="mcard-title" data-p="${p.id}">${esc(p.name)}</div>
+        <div class="mcard-meta">${lk?'<span class="vipTag">🔒 VIP</span>':(fr?`<span class="mcard-free">${Lstr('freeTag')}</span>`:'')}<span>${esc(p.district.split('(')[0].trim())}</span></div>
+      </div>
+      <div class="mcard-acts">
+        ${lk?`<button class="mcard-go" data-p="${p.id}" style="background:linear-gradient(135deg,#f59e0b,#ea580c)"><i class="ph-fill ph-lock-key-open"></i>${Lstr('unlockBtn')}</button>`:`<a class="mcard-go" data-ext href="${gUrl(p)}"><i class="ph-fill ph-navigation-arrow"></i>${Lstr('goBtn')}</a><button class="mcard-open" data-p="${p.id}">${Lstr('openBtn')}</button>`}
+        <button class="mcard-save ${sv?'on':''}" data-qsave="${p.id}" aria-label="Rejaga"><i class="${sv?'ph-fill':'ph'} ph-bookmark-simple"></i></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function focusPlace(id,fromDeck){
+  const p=byId(id);if(!p||!map)return;
+  activeId=id;
+  updatePinModes();
+  let card=mdeck.querySelector(`.mcard[data-cid="${id}"]`);
+  if(!card){
+    mdeck.insertAdjacentHTML('afterbegin',renderCardHtml(p));
+    card=mdeck.querySelector(`.mcard[data-cid="${id}"]`);
+  }
+  mdeck.querySelectorAll('.mcard').forEach(c=>c.classList.toggle('active',c.dataset.cid===id));
+  if(!fromDeck&&card){
+    card.scrollIntoView({behavior:REDUCE?'auto':'smooth',inline:'center',block:'nearest'});
+  }
+  map.flyTo(p.coords,Math.max(map.getZoom(),14),{duration:REDUCE?0:.6,easeLinearity:.25});
+}
+
+function drawPlanRoute(){
+  if(!map)return;
+  if(planLine){planLine.remove();planLine=null}
+  const pts=saved.map(byId).filter(Boolean);
+  if(pts.length>=2){
+    planLine=L.polyline(pts.map(p=>p.coords),{color:'#007aff',weight:4,opacity:.88,dashArray:'8 8'}).addTo(map);
+  }
+}
+
+function setMapStyle(idx){
+  styleIdx=(idx+MAP_STYLES.length)%MAP_STYLES.length;
+  const st=MAP_STYLES[styleIdx];
+  if(baseLayer)baseLayer.remove();
+  baseLayer=L.tileLayer(st.url,{maxZoom:20,attribution:st.attr}).addTo(map);
+  $('#map').classList.toggle('sat',st.sat);
+  const sb=$('#styleBtn');
+  if(sb)sb.innerHTML=`<i class="ph-fill ph-${st.sat?'planet':'globe-hemisphere-west'}"></i><span>${st.name}</span>`;
+}
+
 function initMap(){
   if(!window.L){$('#map').innerHTML='<p class="empty">Xarita yuklanmadi. Internetni tekshiring.</p>';return}
-  map=L.map('map',{zoomControl:false,attributionControl:true}).setView([41.03,29.0],11);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
-  P.forEach(p=>{const [ic,col]=CAT[p.category];const icon=L.divIcon({className:'',html:`<div class="pin" style="background:${col}"><i class="ph-fill ph-${ic}"></i></div>`,iconSize:[32,32],iconAnchor:[16,16]});
-    markers[p.id]=L.marker(p.coords,{icon,title:p.name}).on('click',()=>place(p.id)).addTo(map)});
+  map=L.map('map',{zoomControl:false,attributionControl:true}).setView([41.028,28.995],12);
+  setMapStyle(0);
+  P.forEach(p=>{
+    const wantPhoto=FLAGSHIP.has(p.id);
+    const m=L.marker(p.coords,{icon:makeIcon(p,wantPhoto,false),title:p.name}).on('click',()=>{
+      haptic();
+      if(activeId===p.id)place(p.id);
+      else focusPlace(p.id,false);
+    }).addTo(map);
+    m._photo=wantPhoto;m._act=false;
+    markers[p.id]=m;
+  });
   Object.entries(G.lines).forEach(([k,l])=>{layers[k]=L.polyline(l.coords,{color:l.color||'#007aff',weight:4,opacity:.85,dashArray:l.dashArray||null})});
-  map.fitBounds(L.latLngBounds(P.map(p=>p.coords)),{paddingTopLeft:[24,70],paddingBottomRight:[24,innerHeight*.5+10]});
+  drawPlanRoute();
+  map.on('zoomend moveend',updatePinModes);
+  map.setView([41.025,28.995],12);
+  setTimeout(updatePinModes,120);
 }
+
+$('#styleBtn').onclick=()=>{haptic();setMapStyle(styleIdx+1);toast('🗺 '+MAP_STYLES[styleIdx].name+' xaritasi')};
+$('#distBtn').onclick=()=>{
+  haptic();
+  open(`<div class="pad plain rise"><h2 class="mtitle">Tumanlar bo'yicha</h2><p class="msub">Kerakli tumanni bosing — xarita darhol uchib boradi.</p><div class="group">${DISTRICTS.map(([n,sub,c,z,col],i)=>`<button class="row tap" data-dist="${i}"><span class="ic" style="background:${col}"><i class="ph-fill ph-map-pin"></i></span><span class="tx"><b>${n}</b><small>${sub}</small></span><i class="ph ph-caret-right chev"></i></button>`).join('')}</div></div>`);
+};
+
+// 2-way sync: swiping the bottom photo carousel smoothly pans the map to that pin
+let deckScrollT=null;
+mdeck.addEventListener('scroll',()=>{
+  clearTimeout(deckScrollT);
+  deckScrollT=setTimeout(()=>{
+    const cards=[...mdeck.querySelectorAll('.mcard')];
+    if(!cards.length)return;
+    const mid=mdeck.scrollLeft+mdeck.clientWidth/2;
+    let best=cards[0],bestD=Infinity;
+    for(const c of cards){const d=Math.abs((c.offsetLeft+c.offsetWidth/2)-mid);if(d<bestD){bestD=d;best=c}}
+    if(best&&best.dataset.cid&&best.dataset.cid!==activeId)focusPlace(best.dataset.cid,true);
+  },120);
+},{passive:true});
+
+// Toggle Grid / Map view
+gridBtn.onclick=()=>{
+  haptic();
+  gridMode=!gridMode;
+  gridBtn.classList.toggle('on',gridMode);
+  gridBtn.innerHTML=gridMode?'<i class="ph-fill ph-map-trifold"></i>':'<i class="ph-fill ph-squares-four"></i>';
+  mgridWrap.classList.toggle('on',gridMode);
+  mdeck.classList.toggle('hide',gridMode);
+};
+
+// Surprise Me! (Tasodifiy yashirin joy)
+$('#diceBtn').onclick=()=>{
+  haptic('medium');
+  const pool=filtered.filter(p=>p.id!==activeId);
+  const secrets=pool.filter(p=>p.category==='secret');
+  const pickList=secrets.length?secrets:pool;
+  if(!pickList.length)return;
+  const pick=pickList[Math.floor(Math.random()*pickList.length)];
+  if(gridMode)gridBtn.click();
+  focusPlace(pick.id,false);
+  toast('✨ '+pick.name);
+};
+
 const layerOn={};
 $('#layerBtn').onclick=()=>{haptic();open(`<div class="pad plain"><h2 class="mtitle">Transport chiziqlari</h2><p class="msub">Xaritada ko'rsatish uchun yoqing.</p><div class="group">${Object.entries(G.lines).map(([k,l])=>`<label class="row" style="margin:0;font-size:1rem;color:var(--label);font-weight:400"><span class="tx">${l.name}</span><span class="switch"><input type="checkbox" data-l="${k}" ${layerOn[k]?'checked':''}><span></span></span></label>`).join('')}</div></div>`)};
-$('#mbody').addEventListener('change',e=>{const k=e.target.dataset.l;if(!k||!map)return;tick();layerOn[k]=e.target.checked;if(e.target.checked){layers[k].addTo(map);map.fitBounds(layers[k].getBounds(),{paddingTopLeft:[24,70],paddingBottomRight:[24,innerHeight*.5]})}else layers[k].remove()});
-$('#meBtn').onclick=()=>{haptic();if(!navigator.geolocation)return toast('Joylashuv mavjud emas');navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];if(meDot)meDot.remove();meDot=L.marker(c,{icon:L.divIcon({className:'',html:'<div class="medot"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map);map.setView(c,14)},()=>toast("Joylashuvga ruxsat berilmadi"),{timeout:9000})};
+$('#mbody').addEventListener('change',e=>{const k=e.target.dataset.l;if(!k||!map)return;tick();layerOn[k]=e.target.checked;if(e.target.checked){layers[k].addTo(map);map.fitBounds(layers[k].getBounds(),{paddingTopLeft:[24,120],paddingBottomRight:[24,210]})}else layers[k].remove()});
+$('#meBtn').onclick=()=>{haptic();if(!navigator.geolocation)return toast('Joylashuv mavjud emas');navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];if(meDot)meDot.remove();meDot=L.marker(c,{icon:L.divIcon({className:'',html:'<div class="medot"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map);map.flyTo(c,14,{duration:.7})},()=>toast("Joylashuvga ruxsat berilmadi"),{timeout:9000})};
 
-// list
-const CATS=[['all','Barchasi']].concat(['secret','history','food','photo','bazaar'].map(k=>[k,CAT[k][2]]));
-$('#cats').innerHTML=CATS.map(([k,t],i)=>`<button class="chip ${i?'':'on'}" data-c="${k}">${t}</button>`).join('');
-$('#cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tick();cat=b.dataset.c;document.querySelectorAll('#cats .chip').forEach(x=>x.classList.toggle('on',x===b));list();if(D.y>det[1])snap(det[1],0)};
-$('#q').oninput=e=>{query=e.target.value.toLowerCase().trim();list()};
-$('#q').onfocus=()=>snap(det[0],0);
+// Vibe Filters + 60fps Photo Carousel & Grid Renderer
+const VIBES=[['all','Hammasi','compass'],['secret','Yashirin','sparkle'],['free','Bepul','tag'],['uzbek',"O'zbek izi",'flag'],['photo','Foto','camera'],['food','Ovqat','fork-knife'],['history','Tarix','bank'],['bazaar','Bozor','shopping-bag']];
+$('#cats').innerHTML=VIBES.map(([k,t,ic],i)=>`<button class="vchip glass ${i?'':'on'}" data-c="${k}"><i class="ph-fill ph-${ic}"></i>${t}</button>`).join('');
+$('#cats').onclick=e=>{
+  const b=e.target.closest('.vchip');if(!b)return;
+  tick();cat=b.dataset.c;gridLimit=40;
+  document.querySelectorAll('#cats .vchip').forEach(x=>x.classList.toggle('on',x===b));
+  list();
+  if(map&&filtered.length&&cat!=='all'){
+    map.fitBounds(L.latLngBounds(filtered.map(p=>p.coords)),{paddingTopLeft:[24,120],paddingBottomRight:[24,210],maxZoom:14});
+  }
+};
+$('#q').oninput=e=>{
+  if(!isVip&&e.target.value.trim().length>0){e.target.value='';e.target.blur();openPaywall();return}
+  query=e.target.value.toLowerCase().trim();gridLimit=40;list();
+};
+
+function renderGrid(){
+  const slice=filtered.slice(0,gridLimit);
+  mgrid.innerHTML=slice.length?slice.map(p=>{
+    const c=CAT[p.category]||CAT.history,fr=isFree(p),lk=isLocked(p.id);
+    return `<button class="gcard" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${esc(p.name)}" loading="lazy"><div class="gt"><span class="gpill">${c[2]}</span>${lk?'<span class="gpill" style="background:linear-gradient(135deg,#f59e0b,#ea580c)">🔒 VIP</span>':(fr?`<span class="gpill" style="background:rgba(16,185,129,.78)">${Lstr('freeTag')}</span>`:'')}</div><div class="gb"><b>${esc(p.name)}</b><small>${esc(p.district.split('(')[0].trim())}</small></div></button>`;
+  }).join('')+(filtered.length>gridLimit?`<button class="btn tinted wide" id="moreGrid" style="grid-column:span 2;margin-top:6px">Yana ko'rsatish (${filtered.length-gridLimit})</button>`:''):`<p class="empty" style="grid-column:span 2">—</p>`;
+}
+
 function list(){
-  const r=P.filter(p=>(cat==='all'||p.category===cat)&&(!query||(p.name+' '+p.turkishName+' '+p.district).toLowerCase().includes(query)));
-  dl.innerHTML=r.length?r.map(p=>`<button class="item" data-p="${p.id}"><img src="photos/${p.id}-t.jpg" alt="" loading="lazy"><span class="tx"><b>${p.name}</b><small>${p.district}</small><small>${p.entryPrice}</small></span></button>`).join(''):`<p class="empty">Hech narsa topilmadi.<br>Boshqa so'z bilan qidiring.</p>`;
-  if(map)P.forEach(p=>{const m=markers[p.id];r.includes(p)?m.addTo(map):m.remove()})}
+  filtered=P.filter(p=>{
+    const catOk=cat==='all'||(cat==='free'?isFree(p):cat==='uzbek'?isUzbek(p):p.category===cat);
+    const qOk=!query||(p.name+' '+p.turkishName+' '+p.district+' '+p.categoryLabel).toLowerCase().includes(query);
+    return catOk&&qOk;
+  });
+  const mc=$('#mcount');if(mc)mc.textContent=filtered.length;
+  const qEl=$('#q');if(qEl&&!query)qEl.placeholder=`${P.length} ta joydan qidiring...`;
+  const deckSlice=filtered.slice(0,36);
+  mdeck.innerHTML=deckSlice.length?deckSlice.map(renderCardHtml).join(''):`<div class="mcard glass" style="grid-template-columns:1fr;padding:18px;text-align:center"><span style="color:var(--label2)">Hech narsa topilmadi. Boshqa filtrni bosing.</span></div>`;
+  renderGrid();
+  if(map){
+    P.forEach(p=>{const m=markers[p.id];if(m)filtered.includes(p)?m.addTo(map):m.remove()});
+    updatePinModes();
+  }
+  if(filtered.length&&!filtered.some(p=>p.id===activeId)){
+    activeId=filtered[0].id;
+    const firstCard=mdeck.querySelector('.mcard');if(firstCard)firstCard.classList.add('active');
+  }
+}
+
+mgrid.addEventListener('click',e=>{
+  if(e.target.closest('#moreGrid')){gridLimit+=40;renderGrid();haptic()}
+});
+
+mdeck.addEventListener('click',e=>{
+  const qs=e.target.closest('[data-qsave]');
+  if(qs){
+    e.stopPropagation();
+    const id=qs.dataset.qsave;
+    saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+    persist();drawPlanRoute();haptic('medium');
+    const on=saved.includes(id);
+    qs.classList.toggle('on',on);
+    qs.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i>`;
+    toast(on?"Rejangizga qo'shildi":"Rejadan olib tashlandi");
+    return;
+  }
+});
 
 // modal sheet
 const M=$('#modal'),mb=$('#mbody'),scrim=$('#scrim');const hM=()=>M.offsetHeight||innerHeight;
@@ -301,63 +1017,240 @@ const S={y:0,raf:0,apply(y){M.style.transform=`translate3d(0,${y}px,0)`;scrim.st
 function open(html){mb.innerHTML=html;mb.scrollTop=0;
   if(!isOpen){isOpen=true;M.style.visibility=scrim.style.visibility='visible';S.y=hM();S.apply(S.y);$('#tabs').classList.add('hide');if(tg)tg.BackButton.show()}
   springTo(S,0,0,null,.4,1);M.querySelector('.mclose').focus({preventScroll:true})}
-function close(v){isOpen=false;stopAudio();if(tg)tg.BackButton.hide();$('#tabs').classList.remove('hide');springTo(S,hM(),v||0,()=>{if(!isOpen){M.style.visibility=scrim.style.visibility='hidden';mb.innerHTML=''}},.34,1)}
+let galTimer=null;
+function close(v){isOpen=false;clearInterval(galTimer);stopAudio();if(tg)tg.BackButton.hide();$('#tabs').classList.remove('hide');springTo(S,hM(),v||0,()=>{if(!isOpen){M.style.visibility=scrim.style.visibility='hidden';mb.innerHTML=''}},.34,1)}
 if(tg)tg.BackButton.onClick(()=>close());
 scrim.onclick=()=>close();M.querySelector('.mclose').onclick=()=>close();addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close()});
 bindDrag(M,mb,(dy,inB)=>dy>0&&(!inB||mb.scrollTop<=0),
   (d,base)=>{if(d===null){cancelAnimationFrame(S.raf);return S.y}let y=base+d;if(y<0)y=-rubber(-y,200);S.y=y;S.apply(y)},
   v=>{if(S.y+project(v)*.5>hM()*.45||v>900){haptic();close(v)}else springTo(S,0,v,null,.4,1)});
 
-// place card
+// Visual-First Place Card (Scan in 1 second, tap buttons, zero wall of text)
 let saved=[];try{saved=JSON.parse(localStorage.getItem('gid_saved')||'[]')}catch(e){}
 function persist(){try{localStorage.setItem('gid_saved',JSON.stringify(saved))}catch(e){}const b=$('#planN');b.textContent=saved.length;b.classList.toggle('on',saved.length>0)}
 persist();
 const R=(ic,col,a,b)=>`<div class="row"><span class="ic" style="background:${col}"><i class="ph-fill ph-${ic}"></i></span><span class="tx">${a}${b?`<small>${b}</small>`:''}</span></div>`;
-function place(id){const p=byId(id),on=saved.includes(id);haptic();
+function place(id){const p=byId(id);if(!p)return;if(isLocked(id))return openPaywall(p.name);const on=saved.includes(id);haptic();clearInterval(galTimer);
   const seenBtn=`<button class="act" data-seen="${id}"><i class="${seen.includes(id)?'ph-fill':'ph'} ph-check-circle"></i>${seen.includes(id)?"Bo'ldim":'Bordim'}</button>`;
   const saveBtn=`<button class="act" data-save="${id}"><i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i>${on?'Rejada':'Rejaga'}</button>`;
-  const ph=p.photos;
-  open(`<div class="gal"><div class="gtrack" id="gt">${ph.map((f,i)=>`<img src="photos/${p.id}-${i+1}.jpg" alt="${p.name}" ${i?'loading="lazy"':''}>`).join('')}</div><div class="gcap"><h2>${p.name}</h2><span>${p.turkishName}</span></div>${ph.length>1?`<div class="dots">${ph.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
-  <div class="pad rise"><p class="msub" style="margin-top:0">${p.district}</p>
-  ${listen(p.id,'Audiogidni tinglash')}${mapActs(gUrl(p),yUrl(p),saveBtn+seenBtn)}<div style="height:16px"></div>
-  <div class="group">${R('ticket','#34c759',p.entryPrice,p.exitPrice)}${R('clock','#ff9500',p.hours)}${R('train-simple','#007aff',p.routeLine,p.routeStation+', '+p.routeCost)}</div>
-  <p class="call"><b>Gid maslahati</b>${p.guideTipUz}</p>
-  <p class="head">Haqida</p><div class="group"><div class="prose"><p>${p.about}</p><p>${p.historyUz}</p></div></div>
-  <p class="head">Nimani ko'rish kerak</p><div class="group seelist">${p.see.map(x=>`<div class="row"><span class="ic"><i class="ph-fill ph-check-circle"></i></span><span class="tx">${x}</span></div>`).join('')}</div>
-  <div class="group">${R('person-simple-walk','#5856d6',p.walkWhere,"Qayerda yurish")}${R('coffee','#a2845e',p.sitWhere,"Qayerda o'tirish")}${R('camera','#ff2d55',p.photoSpot,'Eng yaxshi surat joyi')}</div>
-  <p class="credit">${p.categoryLabel}. Fotosuratlar: ${ph.map(f=>`<a data-ext href="${f.u}">${esc(f.a)}, ${esc(f.l)}</a>`).join('; ')}, Wikimedia Commons.</p></div>`);
-  const gt=$('#gt'),ds2=mb.querySelectorAll('.dots i');if(gt&&ds2.length)gt.addEventListener('scroll',()=>{const n=Math.round(gt.scrollLeft/gt.clientWidth);ds2.forEach((d,i)=>d.classList.toggle('on',i===n))},{passive:true})}
-document.addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c&&!c.closest('#seg'))place(c.dataset.p)});
-mb.addEventListener('click',e=>{const v=e.target.closest('[data-seen]');if(v){const id=v.dataset.seen;seen=seen.includes(id)?seen.filter(x=>x!==id):[...seen,id];try{localStorage.setItem('gid_seen',JSON.stringify(seen))}catch(_){}haptic('medium');const on=seen.includes(id);v.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-check-circle"></i>${on?"Bo'ldim":'Bordim'}`;today();return}const s=e.target.closest('[data-save]');if(!s)return;const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();haptic('medium');const on=saved.includes(id);s.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i>${on?'Rejada':'Rejaga'}`});
-$('#planBtn').onclick=()=>{haptic();open(`<div class="pad plain"><h2 class="mtitle">Rejam</h2><p class="msub">Saqlangan joylar shu telefonda turadi.</p>${saved.length?`<div class="group">${saved.map(id=>{const p=byId(id);return `<button class="row tap" data-p="${id}"><span class="ic" style="background:${CAT[p.category][1]}"><i class="ph-fill ph-${CAT[p.category][0]}"></i></span><span class="tx">${p.name}<small>${p.entryPrice}</small></span><i class="ph ph-caret-right chev"></i></button>`}).join('')}</div>`:`<p class="empty">Hali joy qo'shilmagan.<br>Joyni ochib, "Rejaga"ni bosing.</p>`}</div>`)};
+  const ph=p.photos&&p.photos.length?p.photos:[{a:'Istanbul',l:'',u:'#'}];
+  const imgs=p.img?[p.img]:ph.map((_,i)=>`photos/${p.id}-${i+1}.jpg`);
+  const cat=CAT[p.category]||CAT.history;
+  const shortPrice=isFree(p)?'BEPUL (0 ₺)':p.entryPrice.split('•')[0].trim();
+  const shortHours=p.hours.split('(')[0].trim();
+  const shortLine=p.routeLine.split('→')[0].trim();
+  open(`<div class="gal"><span class="p-hero-badge"><i class="ph-fill ph-${cat[0]}" style="color:${cat[1]};margin-right:5px"></i>${esc(cat[2])}${isFree(p)?' · BEPUL':''}</span><div class="gtrack" id="gt">${imgs.map((src,i)=>`<img src="${src}" alt="${esc(p.name)}" ${i?'loading="lazy"':''}>`).join('')}</div><div class="gcap"><h2>${esc(p.name)}</h2><span>${esc(p.district)}</span></div>${imgs.length>1?`<div class="dots">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+  <div class="pad rise">
+  <div class="qfacts">
+    <div class="qfact"><i class="ph-fill ph-ticket" style="color:#34c759"></i><b>${esc(shortPrice)}</b><small>Kirish</small></div>
+    <div class="qfact"><i class="ph-fill ph-clock" style="color:#ff9500"></i><b>${esc(shortHours)}</b><small>Vaqt</small></div>
+    <div class="qfact"><i class="ph-fill ph-train-simple" style="color:#007aff"></i><b>${esc(shortLine)}</b><small>${esc(p.routeCost.split('=')[0].trim())}</small></div>
+  </div>
+  ${mapActs(gUrl(p),yUrl(p),saveBtn+seenBtn)}<div style="height:20px"></div>
+  <div class="alertpill" style="margin-bottom:20px;background:var(--tint);border:.5px solid rgb(0 122 255/.24)"><span class="aic" style="background:linear-gradient(135deg,#38bdf8,#007aff);box-shadow:0 4px 12px rgb(0 122 255/.28)"><i class="ph-fill ph-lightbulb"></i></span><div><b style="color:var(--blue-text)">Gid layfxaki</b>${esc(p.guideTipUz)}</div></div>
+  <div class="sechead" style="margin-top:0"><h3>Nimani ko'rish kerak</h3></div>
+  <div class="chips-see">${p.see.map(x=>`<span><i class="ph-fill ph-check-circle"></i>${esc(x)}</span>`).join('')}</div>
+  <div class="group" style="border-radius:22px;margin-bottom:18px">${R('train-simple','#007aff',p.routeLine,p.routeStation+' · '+p.routeCost)}${R('camera','#ff2d55',p.photoSpot,'Eng zo\'r kadr')}${R('coffee','#a2845e',p.sitWhere,"Qayerda o'tirish")}</div>
+  <div class="group" style="border-radius:22px;margin-bottom:26px"><details><summary class="row tap"><span class="ic" style="background:#5856d6"><i class="ph-fill ph-book-open"></i></span><span class="tx">Tarixi va batafsil<small>Qisqa ma'lumotni ochish</small></span><i class="ph ph-caret-right chev"></i></summary><div class="prose" style="padding-top:4px"><p>${esc(p.about)}</p><p>${esc(p.historyUz)}</p></div></details></div>
+  </div>`);
+  const gt=$('#gt'),ds2=mb.querySelectorAll('.dots i');
+  if(gt&&ds2.length>1){
+    let gi=0;
+    gt.addEventListener('scroll',()=>{gi=Math.round(gt.scrollLeft/gt.clientWidth);ds2.forEach((d,i)=>d.classList.toggle('on',i===gi))},{passive:true});
+    gt.addEventListener('touchstart',()=>clearInterval(galTimer),{passive:true});
+    if(!REDUCE)galTimer=setInterval(()=>{if(!isOpen||!gt.clientWidth)return;gi=(gi+1)%ds2.length;gt.scrollTo({left:gi*gt.clientWidth,behavior:'smooth'})},4200);
+  }}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c&&!c.closest('#seg')&&!e.target.closest('[data-qsave]')&&!e.target.closest('[data-ext]'))place(c.dataset.p)});
+mb.addEventListener('click',e=>{
+  const v=e.target.closest('[data-seen]');if(v){const id=v.dataset.seen;seen=seen.includes(id)?seen.filter(x=>x!==id):[...seen,id];try{localStorage.setItem('gid_seen',JSON.stringify(seen))}catch(_){}haptic('medium');const on=seen.includes(id);v.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-check-circle"></i>${on?"Bo'ldim":'Bordim'}`;today();return}
+  const s=e.target.closest('[data-save]');if(s){const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();drawPlanRoute();list();haptic('medium');const on=saved.includes(id);s.innerHTML=`<i class="${on?'ph-fill':'ph'} ph-bookmark-simple"></i>${on?'Rejada':'Rejaga'}`;return}
+  if(e.target.closest('#showPlanOnMap')){close();tab('map');if(gridMode)gridBtn.click();drawPlanRoute();const pts=saved.map(byId).filter(Boolean);if(pts.length&&map)map.fitBounds(L.latLngBounds(pts.map(p=>p.coords)),{paddingTopLeft:[30,120],paddingBottomRight:[30,210],maxZoom:14});return}
+  const db=e.target.closest('[data-dist]');if(db){const [n,sub,c,z]=DISTRICTS[+db.dataset.dist];close();if(gridMode)gridBtn.click();if(map)map.flyTo(c,z,{duration:.8});toast('📍 '+n);return}
+  const goBtn=e.target.closest('#vipCodeGo');if(goBtn){
+    const inp=$('#vipCodeIn'),err=$('#vipCodeErr');if(!inp)return;
+    const raw=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+    const code=raw.length>4?raw.slice(0,4)+'-'+raw.slice(4):raw;
+    if(code.length<9){err.textContent=Lstr('payBadCode');return}
+    goBtn.disabled=true;err.textContent='...';
+    let dev='';try{dev=localStorage.getItem('gid_device')||''}catch(_){}
+    if(!dev){dev=String(Date.now())+'web';try{localStorage.setItem('gid_device',dev)}catch(_){}}
+    fetch('https://yeoursdadumvobnlaqwq.supabase.co/rest/v1/rpc/gid_open',{method:'POST',headers:{'content-type':'application/json',apikey:'sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ',authorization:'Bearer sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ'},body:JSON.stringify({p_code:code,p_device:dev})})
+      .then(r=>r.json().catch(()=>({}))).then(j=>{
+        if(j&&j.data){isVip=true;try{localStorage.setItem('gid_vip','1');localStorage.setItem('gid_auth',JSON.stringify({code,device:dev}))}catch(_){}close();list();toast('👑 VIP OK!');}
+        else{err.textContent=Lstr('payBadCode');goBtn.disabled=false}
+      }).catch(()=>{err.textContent=Lstr('payBadCode');goBtn.disabled=false});
+    return;
+  }
+});
+$('#planBtn').onclick=()=>{
+  haptic();
+  const pts=saved.map(byId).filter(Boolean);
+  let totalKm=0;for(let i=1;i<pts.length;i++)totalKm+=km(pts[i-1].coords,pts[i].coords);
+  const gMulti=pts.length>=2?`https://www.google.com/maps/dir/${pts.map(p=>p.coords[0]+','+p.coords[1]).join('/')}`:'';
+  open(`<div class="pad plain rise"><h2 class="mtitle">Rejam (${pts.length})</h2><p class="msub">${pts.length>=2?`Taxminiy masofa: ${totalKm.toFixed(1)} km · Xaritada chiziq bilan bog'langan.`:'Yoqqan joylarni saqlang — xaritada tayyor marshrut chiziladi.'}</p>
+  ${pts.length?`<div class="acts" style="margin-bottom:14px"><button class="act main" id="showPlanOnMap"><i class="ph-fill ph-map-trifold"></i>Xaritada</button>${gMulti?`<a class="act" data-ext href="${gMulti}"><i class="ph-fill ph-google-logo"></i>Marshrut</a>`:`<button class="act" onclick="location.reload()"><i class="ph-fill ph-sparkle"></i>Tayyor</button>`}</div>
+  <div class="group">${pts.map((p,idx)=>`<button class="row tap" data-p="${p.id}"><span class="ic" style="background:${(CAT[p.category]||CAT.history)[1]}">${idx+1}</span><span class="tx">${esc(p.name)}<small>${esc(p.entryPrice)}</small></span><i class="ph ph-caret-right chev"></i></button>`).join('')}</div>`:`<p class="empty">Hali joy qo'shilmagan.<br>Kartochkadagi 🔖 belgisini bosing.</p>`}</div>`);
+};
 
-// segmented control
-$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;tick();const n=+b.dataset.p;$('#seg i').style.transform=`translateX(${n*100}%)`;document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.pane===n))};
+// === Apple Wallet Yo'l Engine (Visual Boarding Pass + Ferry Cards + Interactive Day Plans) ===
+$('#seg').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  tick();const n=+b.dataset.p;
+  $('#seg i.pill').style.transform=`translateX(${n*100}%)`;
+  $('#seg').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i===n));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.pane===n));
+};
 
-// point to point
-$('#from').innerHTML=Object.entries(G.origins).map(([k,o])=>`<option value="${k}">${o.name}</option>`).join('');
-$('#to').innerHTML=P.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');$('#to').value='kuzguncuk';
-let pax=2;
-function go(){const o=G.origins[$('#from').value],d=byId($('#to').value);
+const ORIG_IC={gps:'navigation-arrow',sultanahmet:'mosque',laleli:'bag',taksim:'buildings',eminonu:'boat',ist_airport:'airplane-landing',saw_airport:'airplane-landing'};
+let fromKey=Object.keys(G.origins)[0],toId='kuzguncuk',pax=2,gpsOrigin=null,passBuilt=false;
+const QUICK_DESTS=['kuzguncuk','buyukada','galata','ortakoy','ayasofya','balat','camlica','kanlica','pierre_loti','dolmabahce','kadikoy_bazaar','ozbekler_tekkesi','otagtepe','emirgan'];
+
+function renderOrigins(){
+  const gpsPill=`<button class="opill ${fromKey==='gps'?'on':''}" data-ok="gps"><i class="ph-fill ph-navigation-arrow"></i>${gpsOrigin?'Mening joyim ✓':'Mening joyim (GPS)'}</button>`;
+  $('#fromPills').innerHTML=gpsPill+Object.entries(G.origins).map(([k,o])=>`<button class="opill ${fromKey===k?'on':''}" data-ok="${k}"><i class="ph-fill ph-${ORIG_IC[k]||'map-pin'}"></i>${esc(o.name.split('/')[0].trim())}</button>`).join('');
+}
+renderOrigins();
+$('#fromPills').onclick=e=>{
+  const b=e.target.closest('[data-ok]');if(!b)return;
+  tick();
+  if(b.dataset.ok==='gps'){
+    if(!navigator.geolocation)return toast('GPS mavjud emas');
+    toast('📍 Joylashuvingiz aniqlanmoqda...');
+    navigator.geolocation.getCurrentPosition(pos=>{
+      gpsOrigin={name:'Mening joyim (GPS)',coords:[pos.coords.latitude,pos.coords.longitude],extraRides:1,airportFee:0,prefix:'Hozirgi GPS joylashuvingizdan'};
+      fromKey='gps';renderOrigins();go();toast('📍 GPS joylashuv ulandi!');
+    },()=>toast("GPS ruxsat berilmadi — tumanni tanlang"),{timeout:8000});
+    return;
+  }
+  fromKey=b.dataset.ok;renderOrigins();go();
+};
+
+$('#to').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+$('#to').value=toId;
+$('#toPicks').innerHTML=QUICK_DESTS.map(byId).filter(Boolean).map(p=>`<button class="dpick ${p.id===toId?'on':''}" data-dk="${p.id}"><img src="${pImg(p,true)}" alt="" loading="lazy"><span>${esc(p.name.split('—')[0].split('-')[0].trim())}</span></button>`).join('');
+$('#toPicks').onclick=e=>{
+  const b=e.target.closest('[data-dk]');if(!b)return;
+  tick();toId=b.dataset.dk;$('#to').value=toId;
+  $('#toPicks').querySelectorAll('.dpick').forEach(x=>x.classList.toggle('on',x===b));
+  go();
+};
+$('#to').onchange=()=>{
+  tick();toId=$('#to').value;
+  $('#toPicks').querySelectorAll('.dpick').forEach(x=>x.classList.toggle('on',x.dataset.dk===toId));
+  go();
+};
+
+function go(){
+  const o=(fromKey==='gps'&&gpsOrigin)?gpsOrigin:(G.origins[fromKey]||Object.values(G.origins)[0]),d=byId(toId)||P[0];
   const one=Math.round((d.ridesFromCenter+o.extraRides)*FARE+d.extraFareTL+o.airportFee),all=one*pax,rt=all*2;
   const [a,b]=o.coords,[c,e]=d.coords;
-  $('#goOut').innerHTML=`<div class="total"><small>Borish va qaytish, ${pax} kishi</small><strong>${fmt(rt)} TL</strong><small>~$${(rt/FX.usd).toFixed(1)} USD. Taksidan ancha arzon</small><dl><div><dt>1 kishi, bir tomon</dt><dd>${fmt(one)} TL</dd></div><div><dt>${pax} kishi, bir tomon</dt><dd>${fmt(all)} TL</dd></div></dl></div>
-  <p class="head">Qanday boriladi</p><div class="group"><div class="prose"><p>${o.prefix} <b>${d.routeLine}</b> orqali <b>${d.routeStation}</b>ga borasiz.</p><p style="color:var(--label2);font-size:.92rem">Kirish: ${d.entryPrice}</p></div></div>
-  ${mapActs(`https://www.google.com/maps/dir/?api=1&origin=${a},${b}&destination=${c},${e}&travelmode=transit`,`https://yandex.com/maps/?rtext=${a},${b}~${c},${e}&rtt=mt`)}<div style="height:24px"></div>`}
-$('#from').onchange=$('#to').onchange=()=>{tick();go()};
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{pax=Math.max(1,Math.min(20,pax+ +b.dataset.s));$('#pax').textContent=pax;tick();go()});
+  const distKm=Math.max(1.5,km([a,b],[c,e]));
+  const taxiEst=Math.round((70+distKm*32)*2);
+  const saveTL=Math.max(150,taxiEst-rt);
+  const gDir=`https://www.google.com/maps/dir/?api=1&origin=${a},${b}&destination=${c},${e}&travelmode=transit`;
+  const yDir=`https://yandex.com/maps/?rtext=${a},${b}~${c},${e}&rtt=mt`;
+  if(!passBuilt){
+    passBuilt=true;
+    $('#goOut').innerHTML=`
+    <div class="pass">
+      <div class="pass-top">
+        <span class="pass-tag"><i class="ph-fill ph-credit-card"></i>Istanbulkart · 2 tomon</span>
+        <div class="pass-pax">
+          <button type="button" data-s="-1" aria-label="Kamaytirish"><i class="ph ph-minus"></i></button>
+          <output id="pPax"></output>
+          <button type="button" data-s="1" aria-label="Ko'paytirish"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+      <div class="pass-route">
+        <div class="pass-node"><small>Qayerdan</small><b id="pFrom"></b></div>
+        <div class="pass-mid"><i class="ph-fill ph-train-simple"></i></div>
+        <div class="pass-node r"><small>Qayerga</small><b id="pTo"></b></div>
+      </div>
+      <div class="pass-price">
+        <div><strong id="pTotal"></strong><small id="pFx"></small></div>
+        <div class="pass-save"><del id="pTaxi"></del><span id="pSave"></span></div>
+      </div>
+      <div class="pass-steps" id="pSteps"></div>
+      <div class="pass-acts">
+        <a class="g" id="pG" data-ext href="#"><i class="ph-fill ph-google-logo"></i>Google Yo'l</a>
+        <a class="y" id="pY" data-ext href="#"><i class="ph-fill ph-compass"></i>Yandex</a>
+      </div>
+    </div>
+    <div class="alertpill" style="margin-bottom:22px;padding:14px 16px;background:var(--cell);border:.5px solid var(--glass-edge);border-radius:20px"><span class="aic" style="background:linear-gradient(135deg,#0ea5e9,#007aff)"><i class="ph-fill ph-signpost"></i></span><div><b style="color:var(--blue-text);margin-bottom:3px">Qanday boriladi</b><span id="pHow"></span></div></div>`;
+  }
+  $('#pPax').textContent=`${pax} kishi`;
+  $('#pFrom').textContent=o.name.split('/')[0].trim();
+  $('#pTo').textContent=d.name.split('—')[0].split('-')[0].trim();
+  const pt=$('#pTotal');pt.textContent=`${fmt(rt)} ₺`;pt.classList.remove('num-pop');void pt.offsetWidth;pt.classList.add('num-pop');
+  $('#pFx').textContent=`~$${(rt/FX.usd).toFixed(1)} · ≈ ${fmt(rt*FX.uzs)} so'm`;
+  $('#pTaxi').textContent=`Taksi: ~${fmt(taxiEst)} ₺`;
+  $('#pSave').textContent=`🔥 ${fmt(saveTL)} ₺ tejaysiz`;
+  $('#pSteps').innerHTML=`<span><i class="ph-fill ph-train"></i>${esc(d.routeLine.split('→')[0].trim())}</span><span><i class="ph-fill ph-ticket"></i>${isFree(d)?'BEPUL':esc(d.entryPrice.split('•')[0].trim())}</span><span><i class="ph-fill ph-ruler"></i>~${distKm.toFixed(1)} km</span>`;
+  $('#pG').href=gDir;$('#pY').href=yDir;
+  $('#pHow').textContent=`${o.prefix} ${d.routeLine} → ${d.routeStation}`;
+}
+$('#goOut').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;
+  pax=Math.max(1,Math.min(20,pax+ +b.dataset.s));tick();go();
+});
 
-// ships and routes
-const L1=(ic,a,b)=>`<div class="line"><i class="ph ph-${ic}"></i><div>${a}${b?`<small>${b}</small>`:''}</div></div>`;
-$('#ships').innerHTML=G.ships.map((s,i)=>`<details ${i?'':'open'}><summary class="row tap"><span class="ic" style="background:#0a84ff"><i class="ph-fill ph-boat"></i></span><span class="tx">${s.name}<small>${s.badge}</small></span><i class="ph ph-caret-right chev"></i></summary><div class="body"><div class="rows">${L1('anchor',s.pierWhere,'Pristan')}${L1('map-pin',s.WhereItGoes,'Qayerga boradi')}${L1('coins',s.price,'Narxi')}${L1('clock',s.duration,'Vaqti')}${L1('buildings',s.company)}</div><p class="call">${s.tipUz}</p>${mapActs(gUrl(s),yUrl(s))}</div></details>`).join('');
-$('#routes').innerHTML=G.routes.map((r,i)=>`<details ${i?'':'open'}><summary class="row tap"><span class="ic" style="background:#34c759"><i class="ph-fill ph-path"></i></span><span class="tx">${r.title}<small>${r.badge}</small></span><i class="ph ph-caret-right chev"></i></summary><div class="body"><div class="rows">${L1('clock',r.duration)}${L1('train-simple',r.transport,r.transportCost)}${L1('ticket',r.entryTotal)}</div><ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></details>`).join('');
+// Visual Maritime Ferry Cards (clean, scannable, action-first)
+const SHIP_IMGS=['photos/ortakoy-1.jpg','photos/buyukada-1.jpg','photos/anadolu_kavagi-1.jpg','photos/uskudar-1.jpg','photos/loc/37.jpg','photos/loc/52.jpg'];
+$('#ships').innerHTML=G.ships.map((s,i)=>`
+<article class="shipCard">
+  <div class="shipHead">
+    <img src="${SHIP_IMGS[i%SHIP_IMGS.length]}" alt="${esc(s.name)}" loading="lazy">
+    <div class="shipBadges"><span class="sbadge">${esc(s.duration)}</span><span class="sbadge pr">${esc(s.price.split('(')[0].trim())}</span></div>
+    <div class="shipTitle"><b>${esc(s.name)}</b><small>${esc(s.company)}</small></div>
+  </div>
+  <div class="shipBody">
+    <div class="shipFlow"><i class="ph-fill ph-anchor"></i><span>${esc(s.pierWhere)} → ${esc(s.WhereItGoes)}</span></div>
+    ${mapActs(gUrl(s),yUrl(s))}
+  </div>
+</article>`).join('');
 
-// chat
+// Interactive Visual Day-Plan Cards (checkable steps!)
+const ROUTE_IMGS=['photos/ayasofya-1.jpg','photos/kuzguncuk-1.jpg','photos/balat-1.jpg','photos/buyukada-1.jpg'];
+let doneSteps={};try{doneSteps=JSON.parse(localStorage.getItem('gid_rsteps')||'{}')}catch(e){}
+function renderRoutes(){
+  $('#routes').innerHTML=G.routes.map((r,ri)=>{
+    const doneCnt=r.steps.filter((_,si)=>doneSteps[`${ri}_${si}`]).length;
+    const pct=Math.round((doneCnt/r.steps.length)*100);
+    return `<article class="planCard">
+      <div class="planHead">
+        <img src="${ROUTE_IMGS[ri%ROUTE_IMGS.length]}" alt="${esc(r.title)}" loading="lazy">
+        <div class="shipBadges"><span class="sbadge"><i class="ph-fill ph-clock"></i> ${esc(r.duration)}</span><span class="sbadge pr">${esc(r.transportCost.split('(')[0].trim())}</span></div>
+        <div class="shipTitle"><b>${esc(r.title)}</b><small>${esc(r.badge)} · ${esc(r.entryTotal)}</small></div>
+      </div>
+      <div class="planBody">
+        <div class="planProg"><span>${doneCnt}/${r.steps.length} bajarildi</span><div><i style="width:${pct}%"></i></div><span>${pct}%</span></div>
+        ${r.steps.map((s,si)=>{const d=!!doneSteps[`${ri}_${si}`];return `<button class="pstep ${d?'done':''}" data-rs="${ri}_${si}"><span class="num">${d?'✓':si+1}</span><span>${esc(s.replace(/<[^>]+>/g,''))}</span></button>`}).join('')}
+      </div>
+    </article>`;
+  }).join('');
+}
+renderRoutes();
+$('#routes').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rs]');if(!b)return;
+  const k=b.dataset.rs;doneSteps[k]=!doneSteps[k];
+  try{localStorage.setItem('gid_rsteps',JSON.stringify(doneSteps))}catch(_){}
+  haptic();renderRoutes();
+});
+
+// === Redesigned Gid (Visual Topic Cards + Chat) ===
 const A=G.answers,chat=$('#chat');
-function say(who,html,ids){const d=document.createElement('div');d.className='msg'+(who==='me'?' me':'');d.innerHTML=html+(ids&&ids.length?`<div class="links">${ids.filter(byId).map(i=>`<button data-p="${i}">${byId(i).name}</button>`).join('')}</div>`:'');chat.append(d);const v=$('#v-chat');v.scrollTo({top:v.scrollHeight,behavior:REDUCE?'auto':'smooth'})}
-say('bot',"<p>Salom! Men Sardor Agha. Qaysi kemaga chiqish, yashirin joylar va xarajatlar haqida so'rang.</p>");
-$('#qs').innerHTML=Object.entries(A).map(([k,a])=>`<button data-q="${k}">${a.question}</button>`).join('');
-$('#qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tick();const a=A[b.dataset.q];say('me',esc(a.question));setTimeout(()=>say('bot',a.answerHtml,a.relatedIds),260)};
+const Q_META={
+  which_ship:['boat','linear-gradient(145deg,#38bdf8,#007aff)','Kemalar','46 ₺ Bosfor siri'],
+  secret_gems:['sparkle','linear-gradient(145deg,#a855f7,#6366f1)','Yashirin joylar','Turistlarsiz 15+ joy'],
+  airport_to_center:['airplane-landing','linear-gradient(145deg,#0ea5e9,#0284c7)','Aeroportdan','IST & SAW yo\'li'],
+  halal_food:['fork-knife','linear-gradient(145deg,#fb923c,#ef4444)','Halol ovqat','Mahalliy oshxonalar'],
+  shopping_bazaar:['shopping-bag','linear-gradient(145deg,#e879f9,#9333ea)','Bozorlar','Arzon xarid joylari'],
+  budget_tip:['wallet','linear-gradient(145deg,#34d399,#059669)','Tejamkorlik','Pulingizni asrang']
+};
+function say(who,html,ids){const d=document.createElement('div');d.className='msg'+(who==='me'?' me':'');d.innerHTML=html+(ids&&ids.length?`<div class="links">${ids.filter(byId).map(i=>`<button data-p="${i}">${esc(byId(i).name)}</button>`).join('')}</div>`:'');chat.append(d);const v=$('#v-chat');v.scrollTo({top:v.scrollHeight,behavior:REDUCE?'auto':'smooth'})}
+say('bot',"<p>Salom! Men <b>Sardor Agha</b>. Yuqoridagi kartalardan birini bosing yoki savolingizni yozing 👇</p>");
+$('#qs').innerHTML=Object.entries(A).map(([k,a])=>{const [ic,bg,title,sub]=Q_META[k]||['chat-circle','var(--blue)',a.question,'Tezkor javob'];return `<button class="qcard" data-q="${k}"><span class="qic" style="background:${bg}"><i class="ph-fill ph-${ic}"></i></span><div><b>${title}</b><small>${sub}</small></div></button>`}).join('');
+$('#qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tick();const a=A[b.dataset.q];say('me',esc(a.question));setTimeout(()=>say('bot',a.answerHtml,a.relatedIds),240)};
 $('#askIn').onfocus=()=>{document.body.classList.add('kbd');$('#tabs').classList.add('hide')};
 $('#askIn').onblur=()=>{document.body.classList.remove('kbd');if(!isOpen)$('#tabs').classList.remove('hide')};
 $('#ask').onsubmit=e=>{e.preventDefault();const t=$('#askIn').value.trim();if(!t)return;$('#askIn').value='';say('me',esc(t));const q=t.toLowerCase(),has=(...w)=>w.some(x=>q.includes(x));
@@ -369,30 +1262,53 @@ $('#ask').onsubmit=e=>{e.preventDefault();const t=$('#askIn').value.trim();if(!t
  else if(has('bozor','suvenir','kiyim','shirinlik'))ans(A.shopping_bazaar.answerHtml,A.shopping_bazaar.relatedIds);
  else if(has('ayasofya','sulton','masjid'))ans("<p><b>Ayasofya va Sultonahmet maydoni</b>ga <b>T1 Tramvay</b>da boring va <b>Sultanahmet</b> bekatida tushing (46.20 TL).</p><p>Ko'k Masjidga kirish <b>BEPUL</b>, Ayasofya yuqori galereyasi <b>€25 (~960 TL)</b>.</p>",['ayasofya','seven_hills']);
  else if(has('galata','istiqlol','taksim'))ans("<p><b>Galata minorasi</b>ga <b>M2 Metro</b>da <b>Şişhane</b> bekatida tushing yoki Karaköydan <b>F2 Tünel</b> vagoniga chiqing (46.20 TL).</p>",['galata']);
- else ans("<p>Bu savolga tayyor javobim yo'q. Quyidagi joylardan birini oching: yo'l, narx va xarita shu yerda.</p>",['kuzguncuk','buyukada','pierre_loti','ayasofya','ortakoy'])};
+ else ans("<p>Quyidagi mashhur joylardan birini tanlang — narx, yo'l va xarita tayyor:</p>",['kuzguncuk','buyukada','pierre_loti','ayasofya','ortakoy','ozbekler_tekkesi'])};
 
-// budget
-const B={people:2,days:4};
-$('#tix').innerHTML=G.tickets.map(t=>`<label class="row" style="margin:0;font-size:1rem;font-weight:400;color:var(--label)"><span class="tx">${t.name}<small>${fmt(t.tl)} TL</small></span><span class="switch"><input type="checkbox" data-t="${t.tl}" ${t.on?'checked':''}><span></span></span></label>`).join('');
-function budget(){const {people:p,days:d}=B,tr=Math.round(Math.ceil(p/3)*165+p*d*+$('#rides').value*FARE);
-  const ti=[...document.querySelectorAll('#tix input:checked')].reduce((s,c)=>s+ +c.dataset.t,0)*p,fo=+$('#food').value*p*d,all=tr+ti+fo;
-  $('#tTL').textContent=fmt(all)+' TL';$('#tFx').textContent=`~$${fmt(all/FX.usd)} USD, ~€${fmt(all/FX.eur)} EUR`;$('#tNote').textContent=`${p} kishi, ${d} kun. 1 kishiga ${fmt(all/p)} TL`;
-  $('#tTr').textContent=fmt(tr)+' TL';$('#tTi').textContent=fmt(ti)+' TL';$('#tFo').textContent=fmt(fo)+' TL'}
+// === Redesigned Byudjet (Apple Card + Visual Breakdown Bar + 1-Tap Pills) ===
+const B={people:2,days:4,food:1250,rides:4};
+$('#tix').innerHTML=G.tickets.map(t=>`<label class="row" style="margin:0;padding:13px 16px;font-size:.96rem;font-weight:500;color:var(--label)"><span class="tx">${esc(t.name)}<small>${fmt(t.tl)} ₺</small></span><span class="switch"><input type="checkbox" data-t="${t.tl}" ${t.on?'checked':''}><span></span></span></label>`).join('');
+function budget(){
+  const {people:p,days:d,food,rides}=B;
+  const tr=Math.round(Math.ceil(p/3)*165+p*d*rides*FARE);
+  const ti=[...document.querySelectorAll('#tix input:checked')].reduce((s,c)=>s+ +c.dataset.t,0)*p;
+  const fo=food*p*d,all=tr+ti+fo;
+  const el=$('#tTL');el.textContent=fmt(all)+' ₺';el.classList.remove('num-pop');void el.offsetWidth;el.classList.add('num-pop');
+  $('#tFx').textContent=`~$${fmt(all/FX.usd)} USD · ~€${fmt(all/FX.eur)} · ≈ ${fmt(all*FX.uzs)} so'm`;
+  $('#tNote').textContent=`${p} kishi · ${d} kun`;
+  $('#tPer').textContent=`1 kishi: ${fmt(all/p)} ₺`;
+  $('#tTr').textContent=fmt(tr)+' ₺';$('#tTi').textContent=fmt(ti)+' ₺';$('#tFo').textContent=fmt(fo)+' ₺';
+  const tot=Math.max(1,all);
+  $('#barTr').style.width=Math.round(tr/tot*100)+'%';
+  $('#barTi').style.width=Math.round(ti/tot*100)+'%';
+  $('#barFo').style.width=Math.round(fo/tot*100)+'%';
+}
 document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.b.split(':');B[k]=Math.max(1,Math.min(k==='days'?30:20,B[k]+ +v));$('#bP').textContent=B.people;$('#bD').textContent=B.days;tick();budget()});
-$('#rides').onchange=$('#food').onchange=$('#tix').onchange=()=>{tick();budget()};
-$('#prices').innerHTML=[...P.map(p=>[p.name,p.entryPrice]),...G.ships.map(s=>[s.name,s.price])].map(([a,b])=>`<div class="row"><span class="tx">${a}</span><span class="val">${b}</span></div>`).join('');
+$('#foodPills').onclick=e=>{const b=e.target.closest('[data-food]');if(!b)return;B.food=+b.dataset.food;$('#foodPills').querySelectorAll('.bpillBtn').forEach(x=>x.classList.toggle('on',x===b));tick();budget()};
+$('#ridePills').onclick=e=>{const b=e.target.closest('[data-rides]');if(!b)return;B.rides=+b.dataset.rides;$('#ridePills').querySelectorAll('.bpillBtn').forEach(x=>x.classList.toggle('on',x===b));tick();budget()};
+$('#tix').onchange=()=>{tick();budget()};
+$('#prices').innerHTML=[...P.slice(0,30).map(p=>[p.name,p.entryPrice]),...G.ships.map(s=>[s.name,s.price])].map(([a,b])=>`<div class="row"><span class="tx">${esc(a)}</span><span class="val">${esc(b)}</span></div>`).join('');
 
 // ---- audio player: one voice at a time
 const player=new Audio();let playing=null;
-function stopAudio(){player.pause();if(playing){playing.classList.remove('on');const i=playing.querySelector('i');if(i)i.className='ph-fill ph-play-circle';playing=null}}
+function stopAudio(){player.pause();if(playing){playing.classList.remove('on');const i=playing.querySelector('i');if(i)i.className=playing.dataset.vhelp?'ph-fill ph-speaker-high':'ph-fill ph-play-circle';playing=null}}
 function play(src,btn){const same=playing===btn&&!player.paused;stopAudio();if(same)return;player.src='audio/'+src+'.mp3';player.play().catch(()=>toast('Audio ochilmadi'));if(btn){playing=btn;btn.classList.add('on');const i=btn.querySelector('i');if(i)i.className='ph-fill ph-pause-circle'}haptic()}
 player.onended=stopAudio;
-document.addEventListener('click',e=>{const a=e.target.closest('[data-audio]');if(a)play(a.dataset.audio,a)});
+document.addEventListener('click',e=>{
+  const vh=e.target.closest('[data-vhelp]');
+  if(vh){
+    e.stopPropagation();
+    const scr=vh.dataset.vhelp;
+    const vLang=['ru','uz','kk','ky'].includes(lang)?lang:(lang==='cyr'?'uz':'ru');
+    play('help/'+vLang+'_'+scr,vh);
+    return;
+  }
+  const a=e.target.closest('[data-audio]');if(a)play(a.dataset.audio,a);
+});
 const listen=(src,t="Tinglash")=>`<button class="listen" data-audio="${src}"><i class="ph-fill ph-play-circle"></i><span>${t}</span><small>Sardor ovozi</small></button>`;
 
 // ---- live exchange rate, with a saved value for offline use
-function loadFx(){try{const c=JSON.parse(localStorage.getItem('gid_fx')||'null');if(c)FX=c}catch(e){}
-  fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{const r=d.rates;if(!r||!r.TRY)return;FX={usd:r.TRY,eur:r.TRY/r.EUR,uzs:r.UZS/r.TRY,at:Date.now()};try{localStorage.setItem('gid_fx',JSON.stringify(FX))}catch(e){}budget();go();today()}).catch(()=>{})}
+function loadFx(){try{const c=JSON.parse(localStorage.getItem('gid_fx')||'null');if(c&&c.usd)FX={...FX,...c}}catch(e){}
+  fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{const r=d.rates;if(!r||!r.TRY)return;FX={usd:r.TRY,eur:r.TRY/r.EUR,uzs:r.UZS/r.TRY,rub:(r.RUB||95)/r.TRY,kzt:(r.KZT||500)/r.TRY,at:Date.now()};try{localStorage.setItem('gid_fx',JSON.stringify(FX))}catch(e){}budget();go();today()}).catch(()=>{})}
 
 // ---- prayer times, calculated on the phone (Diyanet angles), so they work offline
 const CITY=[41.0082,28.9784,3];
@@ -407,27 +1323,236 @@ function prayers(date){const [lat,lng,tz]=CITY,rad=Math.PI/180,y=date.getFullYea
 const hm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function nextPrayer(){const n=new Date(),t=n.getHours()+n.getMinutes()/60,l=prayers(n),x=l.find(p=>p[1]>t&&p[0]!=='Quyosh');return x||['Bomdod',prayers(new Date(+n+864e5))[0][1]]}
 
-// ---- today screen
+// ---- today screen (80% Motion Graphics: Airport Launchpad + Animated Currency Chart + Full 5-Lang)
 const MONTHS=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],DAYS=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
 const CLOSED={1:['dolmabahce'],2:['topkapi']};
 let seen=[];try{seen=JSON.parse(localStorage.getItem('gid_seen')||'[]')}catch(e){}
-const TILES=[['arrival','Aeroportdan','airplane-landing','#007aff'],['halal','Namoz','moon-stars','#34c759'],['phrases','Turkcha','translate','#5856d6'],['scams','Aldovlar','shield-warning','#ff9500'],['laleli','Xaridlar','bag','#af52de'],['sos','SOS','first-aid-kit','#ff3b30']];
-function today(){const n=new Date(),np=nextPrayer(),closed=(CLOSED[n.getDay()]||[]).map(byId),r=G.routes[n.getDate()%G.routes.length];
-  $('#todayDate').textContent=`${DAYS[n.getDay()]}, ${n.getDate()}-${MONTHS[n.getMonth()]}`;
+const TILE_DEF=[
+  ['arrival','t_air','linear-gradient(145deg,#38bdf8,#007aff)','rgb(0 122 255/.32)',
+   '<svg viewBox="0 0 24 24" fill="none"><path d="M3 18.5h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M4.2 9.4l4.8 1.5 2.7-5.7a1 1 0 0 1 1.6-.2l1.8 6.8 4.4 1.4a2 2 0 0 1 1.3 2.3 1.7 1.7 0 0 1-2.1 1.2L4.7 13a1.6 1.6 0 0 1-1.1-1.9l.6-1.7Z" fill="currentColor"/></svg>'],
+  ['phrases','t_phr','linear-gradient(145deg,#818cf8,#4f46e5)','rgb(99 102 241/.34)',
+   '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="13" height="10" rx="3.5" fill="currentColor"/><path d="M10 12.5h8a3 3 0 0 1 3 3v2.2a2.8 2.8 0 0 1-2.8 2.8H17l-2.8 2v-2H10a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3Z" fill="currentColor" opacity=".55"/><path d="M7.2 9h4.6M9.5 6.8v4.4" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round"/></svg>'],
+  ['scams','t_scam','linear-gradient(145deg,#fbbf24,#f97316)','rgb(249 115 22/.32)',
+   '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8l7.5 3.1v5.6c0 4.8-3.2 8.7-7.5 9.9-4.3-1.2-7.5-5.1-7.5-9.9V5.9L12 2.8Z" fill="currentColor"/><path d="M12 8.2v4.3" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.7" r="1.2" fill="#ea580c"/></svg>'],
+  ['laleli','t_shop','linear-gradient(145deg,#e879f9,#a855f7)','rgb(168 85 247/.32)',
+   '<svg viewBox="0 0 24 24" fill="none"><path d="M8.5 8V6.8a3.5 3.5 0 0 1 7 0V8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="4.5" y="8" width="15" height="12.5" rx="3.5" fill="currentColor"/><circle cx="9.2" cy="11.5" r="1.1" fill="#9333ea"/><circle cx="14.8" cy="11.5" r="1.1" fill="#9333ea"/></svg>'],
+  ['sos','t_sos','linear-gradient(145deg,#fb7185,#e11d48)','rgb(225 29 72/.34)',
+   '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="currentColor" opacity=".24"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'],
+  ['halal','t_nam','linear-gradient(145deg,#34d399,#059669)','rgb(16 185 129/.32)',
+   '<svg viewBox="0 0 24 24" fill="none"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="currentColor"/><path d="M17.5 4.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" fill="currentColor" opacity=".85"/></svg>']
+];
+const SPOT_IDS=['ortakoy','ayasofya','galata','buyukada','kuzguncuk'];
+let spotIdx=0,spotTimer=null;
+function Lstr(k){const d=I18N[lang==='cyr'?'uz':lang]||I18N.uz;return d[k]||I18N.uz[k]||''}
+function updateClock(){
+  const now=new Date(),ist=new Date(now.getTime()+(now.getTimezoneOffset()+180)*6e4);
+  const el=$('#istClock');if(el)el.textContent=String(ist.getHours()).padStart(2,'0')+':'+String(ist.getMinutes()).padStart(2,'0');
+  const hr=ist.getHours(),gt=$('#greetTitle'),gr=Lstr('greet');
+  if(gt&&Array.isArray(gr))gt.textContent=gr[hr<12?0:hr<18?1:2];
+}
+function renderSpot(idx){
+  const list=SPOT_IDS.map(byId).filter(Boolean);if(!list.length)return;
+  spotIdx=(idx+list.length)%list.length;
+  const p=list[spotIdx],card=$('#heroSpot');if(!card)return;
+  const cat=CAT[p.category]||CAT.history;
+  card.dataset.p=p.id;
+  card.innerHTML=`<img src="${pImg(p,false)}" alt="${esc(p.name)}">
+    <div class="heroTop">
+      <span class="hpill"><i class="ph-fill ph-${cat[0]}" style="color:${cat[1]}"></i>${cat[2]} · ${esc(p.district.split('(')[0].trim())}</span>
+      <div class="hdots">${list.map((_,i)=>`<button type="button" data-spot="${i}" class="${i===spotIdx?'on':''}" aria-label="Joy ${i+1}"></button>`).join('')}</div>
+    </div>
+    <div class="heroBot">
+      <div style="min-width:0"><h2>${esc(p.name)}</h2><p>${esc(p.entryPrice.split('•')[0].trim())}</p></div>
+      <span class="heroCta">${Lstr('openBtn')} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+    </div>`;
+}
+function today(){
+  const n=new Date(),closed=(CLOSED[n.getDay()]||[]).map(byId),r=G.routes[n.getDate()%G.routes.length];
+  const pct=Math.round((seen.length/P.length)*100),circ=2*Math.PI*16,dash=circ*(1-seen.length/P.length);
+  const featured=P.filter(x=>x.category==='secret'||x.category==='photo'||x.id==='balat'||x.id==='camlica').slice(0,6);
+  const localFx=lang==='ru'?`1 ₺ ≈ ${FX.rub.toFixed(1)} ₽`:lang==='kk'?`1 ₺ ≈ ${FX.kzt.toFixed(1)} ₸`:lang==='tr'?`1 € = ${FX.eur.toFixed(1)} ₺`:`1 ₺ ≈ ${Math.round(FX.uzs)} so'm`;
+  updateClock();
+  const dNames=Lstr('daysArr'),mNames=Lstr('monthsArr');
+  $('#todayDate').textContent=`${dNames[n.getDay()]}, ${n.getDate()} ${mNames[n.getMonth()]} · Istanbul VIP Gid`;
   $('#todayBody').innerHTML=`
-  <button class="pcard press" data-sec="halal"><span><small>Keyingi namoz</small><b>${np[0]}</b></span><strong>${hm(np[1])}</strong></button>
-  ${closed.length?`<p class="call warn"><b>Bugun yopiq</b>${closed.map(p=>p.name).join(', ')}</p>`:''}
-  <div class="tiles">${TILES.map(([k,t,i,c])=>`<button class="tile press" data-sec="${k}"><span style="background:${c}"><i class="ph-fill ph-${i}"></i></span>${t}</button>`).join('')}</div>
-  <p class="head">Bugungi reja</p>
-  <div class="group"><button class="row tap" id="planToday"><span class="ic" style="background:#34c759"><i class="ph-fill ph-path"></i></span><span class="tx">${r.title}<small>${r.duration}. ${r.badge}</small></span><i class="ph ph-caret-right chev"></i></button></div>
-  <p class="head">Yaqin joylar</p>
-  <div class="group"><button class="row tap" id="nearBtn"><span class="ic" style="background:#007aff"><i class="ph-fill ph-navigation-arrow"></i></span><span class="tx">Atrofimdagi joylar<small>Joylashuv bo'yicha saralash</small></span><i class="ph ph-caret-right chev"></i></button></div>
-  <p class="head">Sayohatim</p>
-  <div class="group"><div class="row"><span class="ic" style="background:#ff9500"><i class="ph-fill ph-medal"></i></span><span class="tx">${seen.length} / ${P.length} joyda bo'ldingiz<small>Joy kartasida "Bordim" tugmasini bosing</small></span></div>
-  <button class="row tap" id="fxBtn"><span class="ic" style="background:#30b0c7"><i class="ph-fill ph-currency-circle-dollar"></i></span><span class="tx">1 USD = ${FX.usd.toFixed(1)} TL<small>Valyuta hisoblagichi</small></span><i class="ph ph-caret-right chev"></i></button></div>`}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-sec]');if(s)section(s.dataset.sec);
+  <button class="vbar m-in m-d1" data-vhelp="home"><span class="vic"><i class="ph-fill ph-speaker-high"></i></span><span class="vtx"><b>${Lstr('vTitle')}</b><small>${Lstr('vHome')}</small></span><span class="veq"><i></i><i></i><i></i><i></i></span></button>
+  <div class="airCard m-in m-d1" id="airLaunch">
+    <div class="airTop">
+      <span class="airBadge"><i class="ph-fill ph-airplane-landing"></i>${Lstr('airBadge')}</span>
+      <span style="font-size:.74rem;font-weight:700;opacity:.9">Metro · Bus · Taksi</span>
+    </div>
+    <div class="airArc" aria-hidden="true">
+      <svg viewBox="0 0 320 34" fill="none">
+        <path d="M 18 28 Q 160 -6 302 24" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <circle cx="18" cy="28" r="4" fill="#fff"/>
+        <circle cx="302" cy="24" r="4.5" fill="#34d399" stroke="#fff" stroke-width="2"/>
+        <g class="airPlane"><path d="M-7 -3 L7 0 L-7 3 L-4 0 Z" fill="#fff"/></g>
+      </svg>
+    </div>
+    <div class="airTitle">${Lstr('airTitle')}</div>
+    <div class="airBtns">
+      <button type="button" class="airBtn hi" data-ap="IST"><i class="ph-fill ph-airplane-takeoff"></i>IST · ${Lstr('airNew')}</button>
+      <button type="button" class="airBtn" data-ap="SAW"><i class="ph-fill ph-airplane-landing"></i>SAW · ${Lstr('airAsia')}</button>
+    </div>
+  </div>
+
+  <div class="heroCard m-in m-d2" id="heroSpot" role="button" tabindex="0"></div>
+
+  <div class="bento2 m-in m-d3">
+    <button class="fxCard" id="fxBtn">
+      <div class="fxTop">
+        <span class="fxTag"><i class="ph-fill ph-chart-line-up"></i>${Lstr('fxLabel')}</span>
+        <span class="fxDelta">LIVE</span>
+      </div>
+      <div class="fxVal">1$ = ${FX.usd.toFixed(1)} ₺</div>
+      <div class="fxSub">${localFx}</div>
+      <svg class="fxSvg" viewBox="0 0 180 42" fill="none">
+        <defs><linearGradient id="fxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5eead4" stop-opacity=".45"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 34 C 24 31, 36 24, 58 26 C 82 28, 96 15, 122 18 C 142 20, 156 10, 174 8 L 174 42 L 0 42 Z" fill="url(#fxG)"/>
+        <path class="fxLine" d="M0 34 C 24 31, 36 24, 58 26 C 82 28, 96 15, 122 18 C 142 20, 156 10, 174 8" stroke="#99f6e4" stroke-width="2.6" stroke-linecap="round"/>
+        <circle class="fxDot" cx="174" cy="8" r="4" fill="#fff"/>
+        <circle cx="174" cy="8" r="3.5" fill="#fff"/>
+      </svg>
+    </button>
+    <div class="bstack">
+      <button class="miniw" id="mapQuickBtn">
+        <div class="mtx"><small>Google Maps</small><b>${P.length} ${Lstr('placesW')}</b><span class="msub2">${Lstr('openMap')}</span></div>
+        <div style="width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#38bdf8,#007aff);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgb(0 122 255/.3)">
+          <i class="ph-fill ph-map-trifold" style="font-size:1.25rem"></i>
+        </div>
+      </button>
+      <button class="miniw" id="ringBtn">
+        <div class="mtx"><small>${Lstr('myTrip')}</small><b>${seen.length} / ${P.length}</b><span class="msub2">${Lstr('visited')}</span></div>
+        <div class="ringw">
+          <svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="var(--cell2)" stroke-width="4.5"/><circle cx="21" cy="21" r="16" fill="none" stroke="var(--blue)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"/></svg>
+          <span>${pct}%</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  ${closed.length?`<div class="alertpill m-in m-d3"><span class="aic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></span><div><b>${Lstr('closedToday')}</b>${closed.map(p=>p.name).join(', ')}</div></div>`:''}
+
+  <div class="sechead m-in m-d4"><h3>${Lstr('quickHelp')}</h3></div>
+  <div class="tiles m-in m-d4">${TILE_DEF.map(([k,tk,bg,glow,svg])=>`<button class="tile" data-sec="${k}"><span class="squircle" style="background:${bg};--glow:${glow}">${svg}</span>${Lstr(tk)}</button>`).join('')}</div>
+
+  <div class="sechead m-in m-d5"><h3>${Lstr('featuredH')}</h3><button type="button" id="allPlacesBtn">${Lstr('allBtn')} (${P.length})</button></div>
+  <div class="hstrip m-in m-d5">${featured.map(p=>{const c=CAT[p.category]||CAT.history;return `<button class="pmini" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${esc(p.name)}" loading="lazy"><span class="ptag">${c[2]}</span><span class="pinfo"><b>${esc(p.name)}</b><small>${esc(p.district.split('(')[0].trim())}</small></span></button>`}).join('')}</div>
+
+  <div class="sechead m-in m-d6"><h3>${Lstr('todayPlan')}</h3></div>
+  <button class="rcard m-in m-d6" id="planToday">
+    <div class="rcard-top">
+      <span class="rcard-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V9.5"/></svg>${esc(r.duration)}</span>
+      <i class="ph ph-caret-right chev"></i>
+    </div>
+    <div class="rcard-title">${esc(r.title)}</div>
+    <div class="rcard-sub">${esc(r.badge)} · ${esc(r.transportCost)}</div>
+    <div class="rsteps">${r.steps.slice(0,3).map(s=>`<span>${esc(s.replace(/<[^>]+>/g,''))}</span>`).join('')}</div>
+  </button>
+
+  <button class="radarCard m-in m-d6" id="nearBtn">
+    <div class="radarOrb"><i></i><i></i><span class="radarCore"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></span></div>
+    <span class="tx"><b>${Lstr('nearMe')}</b><small>${Lstr('nearSub')}</small></span>
+    <i class="ph ph-caret-right chev"></i>
+  </button>`;
+  renderSpot(spotIdx);
+  clearInterval(spotTimer);
+  if(!REDUCE)spotTimer=setInterval(()=>renderSpot(spotIdx+1),6500);
+}
+setInterval(updateClock,30000);
+
+// === Visual Step-by-Step Airport Guide Modal (IST & SAW: Metro / Havaist / Taksi) ===
+const AP_DATA={
+  IST:{
+    coords:[41.2599,28.7427],
+    modes:{
+      metro:{price:'~75 ₺',time:'45 daq',ic:'train',steps:[
+        ['airplane-landing','#007aff','1. Pasport va Bagaj','Pasport nazorati → Bagaj → "Exit" (Chiqish) eshigi.'],
+        ['credit-card','#10b981','2. Istanbulkart oling','Binafsha "M" metro belgisi tomon yuring → sariq/ko\'k Biletmatik apparatidan Istanbulkart (130 ₺ + 200 ₺ balans) oling.'],
+        ['train-simple','#8b5cf6','3. M11 Metroga chiqing','M11 poyezdida Gayrettepe bekatigacha (30 daqiqa) boring — tirbandliksiz!'],
+        ['arrows-left-right','#0ea5e9','4. Markazga o\'tish (M2)','Gayrettepedan yashil M2 metrosiga o\'ting → Taksim, Şişhane (Galata) yoki Vezneciler (Sultonahmet).']
+      ]},
+      bus:{price:'~275 ₺',time:'65 daq',ic:'bus',steps:[
+        ['elevator','#007aff','1. -2 qavatga tushing','Chiqish zalidan lift yoki eskalator bilan -2 (Avtobuslar) qavatiga tushing.'],
+        ['bus','#f59e0b','2. Havaist platformasi','12-platforma: Aksaray / Beyazıt (Sultonahmet) · 16-platforma: Taksim.'],
+        ['credit-card','#10b981','3. To\'lov juda oson','Avtobus oldida karta (Visa/Mastercard) yoki naqd TL bilan to\'lang (~275 ₺).'],
+        ['map-pin','#6366f1','4. Markazda tushing','Aksaray bekatida T1 tramvayga o\'tsangiz 5 daqiqada Sultonahmetdasiz!']
+      ]},
+      taxi:{price:'~1,250 ₺',time:'45 daq',ic:'taxi',steps:[
+        ['door-open','#007aff','1. Rasmiy taksi qatori','Chiqish eshigidan to\'g\'ri rasmiy sariq/firuza taksi navbatiga chiqing.'],
+        ['warning','#ef4444','2. Faqat taksimetr!','Ichkaridagi norasmiy takliflarga ishonmang. Haydovchiga "Taksimetre açın" deng.'],
+        ['money','#f59e0b','3. Haqiqiy narx','Sultonahmet / Taksim: ~1,100 - 1,400 ₺ (yo\'l puli bilan). Karta yoki naqd.'],
+        ['shield-check','#10b981','4. Manzilni ko\'rsating','Mehmonxona manzilini Google Mapsda ko\'rsating va yo\'lni kuzatib boring.']
+      ]}
+    }
+  },
+  SAW:{
+    coords:[40.8986,29.3092],
+    modes:{
+      metro:{price:'~95 ₺',time:'55 daq',ic:'train',steps:[
+        ['airplane-landing','#007aff','1. Pasport va Bagaj','Chiqish zalidan to\'g\'ri terminal ichidagi pushti "M4 Metro" belgisiga yuring.'],
+        ['credit-card','#10b981','2. Istanbulkart oling','Metro kirishidagi Biletmatik apparatidan Istanbulkart + balans oling.'],
+        ['train-simple','#ec4899','3. M4 Metroga chiqing','M4 metrosida Ayrılık Çeşmesi (45 daq) yoki Kadıköy (50 daq) bekatigacha boring.'],
+        ['arrows-left-right','#0ea5e9','4. Yevropaga (Marmaray)','Ayrılık Çeşmesidan Marmaray poyezdiga o\'ting → 8 daqiqada Sirkeci / Yenikapıdasiz!']
+      ]},
+      bus:{price:'~220 ₺',time:'60 daq',ic:'bus',steps:[
+        ['door-open','#007aff','1. Terminaldan chiqing','Chiqish eshigidan chiqishingiz bilan ro\'parada oq "Havabus" avtobuslari turadi.'],
+        ['bus','#f59e0b','2. Yo\'nalishni tanlang','Kadıköy (Osiyo) yoki Taksim (Yevropa) yozilgan avtobusga chiqing.'],
+        ['credit-card','#10b981','3. To\'lov','Ichkarida naqd TL yoki bank kartasi bilan (~220 ₺) to\'lanadi.'],
+        ['map-pin','#6366f1','4. Kemaga o\'tish','Kadıköyga kelsangiz, 46 ₺ kema bilan 20 daqiqada Eminönüga o\'tasiz!']
+      ]},
+      taxi:{price:'~1,150 ₺',time:'50 daq',ic:'taxi',steps:[
+        ['door-open','#007aff','1. Rasmiy sariq taksi','Chiqish eshigi oldidagi rasmiy aeroport taksi navbatidan oling.'],
+        ['warning','#ef4444','2. Taksimetr + ko\'prik','Yevropaga o\'tsangiz Avrasya tuneli yoki ko\'prik to\'lovi (~150 ₺) qo\'shiladi.'],
+        ['money','#f59e0b','3. Haqiqiy narx','Kadıköy: ~700 ₺ · Sultonahmet / Taksim: ~1,100 - 1,400 ₺.'],
+        ['shield-check','#10b981','4. Xavfsiz yo\'l','Google Mapsda marshrutni ochib kuzating — ortiqcha aylantirishmaydi.']
+      ]}
+    }
+  }
+};
+let curAp='IST',curApMode='metro';
+function openAirport(code='IST',mode='metro'){
+  curAp=code;curApMode=mode;haptic();
+  const ap=AP_DATA[curAp],m=ap.modes[curApMode];
+  const locSteps=AP_I18N[lang==='cyr'?'uz':lang]?.[curAp]?.[curApMode]||m.steps;
+  const [a,b]=ap.coords;
+  const gUrlAp=`https://www.google.com/maps/dir/?api=1&origin=${a},${b}&destination=41.0082,28.9784&travelmode=${curApMode==='taxi'?'driving':'transit'}`;
+  const yUrlAp=`https://yandex.com/maps/?rtext=${a},${b}~41.0082,28.9784&rtt=${curApMode==='taxi'?'auto':'mt'}`;
+  open(`<div class="pad plain rise">
+    <h2 class="mtitle">✈️ ${Lstr('airGuideT')}</h2>
+    <p class="msub">${Lstr('airGuideS')}</p>
+    <div class="apSwitch">
+      <button type="button" class="${curAp==='IST'?'on':''}" data-apsw="IST">✈️ IST · ${Lstr('airNew')}</button>
+      <button type="button" class="${curAp==='SAW'?'on':''}" data-apsw="SAW">✈️ SAW · ${Lstr('airAsia')}</button>
+    </div>
+    <div class="apModes">
+      <button type="button" class="apMode ${curApMode==='metro'?'on':''}" data-apm="metro"><i class="ph-fill ph-train"></i><b>${Lstr('apMetro')}</b><small>${ap.modes.metro.price} · ${ap.modes.metro.time}</small></button>
+      <button type="button" class="apMode ${curApMode==='bus'?'on':''}" data-apm="bus"><i class="ph-fill ph-bus"></i><b>Havaist</b><small>${ap.modes.bus.price} · ${ap.modes.bus.time}</small></button>
+      <button type="button" class="apMode ${curApMode==='taxi'?'on':''}" data-apm="taxi"><i class="ph-fill ph-taxi"></i><b>${Lstr('apTaxi')}</b><small>${ap.modes.taxi.price} · ${ap.modes.taxi.time}</small></button>
+    </div>
+    <div class="apTimeline">
+      ${locSteps.map(([ic,col,t,d])=>`<div class="apStep"><span class="aic2" style="background:${col}"><i class="ph-fill ph-${ic}"></i></span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}
+    </div>
+    ${mapActs(gUrlAp,yUrlAp)}
+    <div style="height:24px"></div>
+  </div>`);
+}
+mb.addEventListener('click',e=>{
+  const sw=e.target.closest('[data-apsw]');if(sw){openAirport(sw.dataset.apsw,curApMode);return}
+  const md=e.target.closest('[data-apm]');if(md){openAirport(curAp,md.dataset.apm);return}
+});
+
+document.addEventListener('click',e=>{
+  const ap=e.target.closest('[data-ap]');if(ap){e.stopPropagation();openAirport(ap.dataset.ap,'metro');return}
+  if(e.target.closest('#airLaunch')){openAirport('IST','metro');return}
+  const sd=e.target.closest('[data-spot]');if(sd){e.stopPropagation();tick();renderSpot(+sd.dataset.spot);clearInterval(spotTimer);return}
+  const s=e.target.closest('[data-sec]');if(s){if(s.dataset.sec==='arrival')openAirport('IST','metro');else section(s.dataset.sec);return}
   if(e.target.closest('#planToday')){tab('go');$('#seg [data-p="2"]').click()}
-  if(e.target.closest('#nearBtn'))near();if(e.target.closest('#fxBtn'))converter()});
+  if(e.target.closest('#nearBtn'))near();
+  if(e.target.closest('#fxBtn'))converter();
+  if(e.target.closest('#ringBtn')||e.target.closest('#allPlacesBtn')||e.target.closest('#mapQuickBtn'))tab('map');
+  if(e.target.closest('#quickSearch')){tab('map');setTimeout(()=>{const q=$('#q');if(q){q.focus()}},220)}
+});
 
 // ---- sections
 function section(k){haptic();const m=G.more;
@@ -452,50 +1577,305 @@ function near(){haptic();if(!navigator.geolocation)return toast('Joylashuv mavju
 function converter(){haptic();open(`<div class="pad plain rise"><h2 class="mtitle">Valyuta</h2><p class="msub">Kurs internet bo'lganda yangilanadi.</p><div class="group"><div class="row pick"><label for="cvIn">Turk lirasi (TL)</label><input id="cvIn" type="number" inputmode="decimal" value="1000" style="min-height:34px;padding:0;background:none;font-size:1.6rem;font-weight:600"></div><div class="row"><span class="tx">AQSh dollari</span><span class="val" id="cvU"></span></div><div class="row"><span class="tx">Yevro</span><span class="val" id="cvE"></span></div><div class="row"><span class="tx">O'zbek so'mi</span><span class="val" id="cvS"></span></div></div></div>`);
   const up=()=>{const v=+$('#cvIn').value||0;$('#cvU').textContent='$'+(v/FX.usd).toFixed(2);$('#cvE').textContent='€'+(v/FX.eur).toFixed(2);$('#cvS').textContent=fmt(v*FX.uzs)+" so'm"};$('#cvIn').oninput=up;up()}
 
-// ---- latin to cyrillic, applied to everything on screen
+// ---- 6-Language Switcher (UZ Lotin, UZ Кирил, RU, KZ, KY, TR) + Full Airport I18N + Onboarding
+const LANG_LIST=[
+  ['uz','🇺🇿',"O'zbekcha (Lotin)",'UZ'],
+  ['cyr','🇺🇿','Ўзбекча (Кирил)','ЎЗ'],
+  ['ru','🇷🇺','Русский','RU'],
+  ['kk','🇰🇿','Қазақша','KZ'],
+  ['ky','🇰🇬','Кыргызча','KG'],
+  ['tr','🇹🇷','Türkçe','TR']
+];
+const AP_I18N={
+  ru:{
+    IST:{
+      metro:[
+        ['airplane-landing','#007aff','1. Паспорт и багаж','Пройдите паспортный контроль, заберите багаж и выходите в общий зал (Exit).'],
+        ['credit-card','#10b981','2. Купите Istanbulkart','Идите по фиолетовым указателям "M Metro" → в жёлтом/синем автомате Biletmatik купите Istanbulkart (130 ₺ + 200 ₺ на баланс).'],
+        ['train-simple','#8b5cf6','3. Садитесь на метро M11','Езжайте по ветке M11 до станции Gayrettepe (30 минут, без пробок).'],
+        ['arrows-left-right','#0ea5e9','4. Пересадка на центр (M2)','На Gayrettepe перейдите на зелёную ветку M2 → Taksim, Şişhane (Галата) или Vezneciler (Султанахмет).']
+      ],
+      bus:[
+        ['elevator','#007aff','1. Спуститесь на этаж -2','Из зала прилёта спуститесь на лифте или эскалаторе на этаж -2 (Автобусы).'],
+        ['bus','#f59e0b','2. Выберите платформу Havaist','Платформа 12: Aksaray / Beyazıt (Султанахмет) · Платформа 16: Taksim.'],
+        ['credit-card','#10b981','3. Удобная оплата','Оплата картой (Visa/Mastercard) или наличными лирами прямо у автобуса (~275 ₺).'],
+        ['map-pin','#6366f1','4. Выход в центре','На остановке Aksaray пересядьте на трамвай T1 — через 5 минут вы в Султанахмете!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Официальная очередь такси','Выйдите из терминала к официальным жёлтым/бирюзовым такси.'],
+        ['warning','#ef4444','2. Только по счётчику!','Игнорируйте зазывал в зале. Скажите водителю: "Taksimetre açın" (включите счётчик).'],
+        ['money','#f59e0b','3. Реальная цена','До Султанахмета или Таксима: ~1,100–1,400 ₺ с платными дорогами.'],
+        ['shield-check','#10b981','4. Следите по карте','Покажите адрес отеля в Google Maps и отслеживайте маршрут.']
+      ]
+    },
+    SAW:{
+      metro:[
+        ['airplane-landing','#007aff','1. Паспорт и багаж','Пройдите контроль и сразу идите по розовым указателям "M4 Metro" прямо внутри терминала.'],
+        ['credit-card','#10b981','2. Купите Istanbulkart','Перед турникетами метро купите Istanbulkart в автомате Biletmatik и пополните баланс.'],
+        ['train-simple','#ec4899','3. Езжайте на метро M4','Садитесь на ветку M4 до станции Ayrılık Çeşmesi (45 мин) или Kadıköy (50 мин).'],
+        ['arrows-left-right','#0ea5e9','4. В Европу (Marmaray)','На Ayrılık Çeşmesi пересядьте на поезд Marmaray → через 8 минут вы на Sirkeci / Yenikapı!']
+      ],
+      bus:[
+        ['door-open','#007aff','1. Выход из терминала','Сразу напротив выхода из зала прилёта стоят белые автобусы Havabus.'],
+        ['bus','#f59e0b','2. Выберите направление','Садитесь в автобус с табличкой Kadıköy (Азия) или Taksim (Европа).'],
+        ['credit-card','#10b981','3. Оплата на борту','Оплата наличными лирами или картой прямо внутри (~220 ₺).'],
+        ['map-pin','#6366f1','4. Пересадка на паром','Из Кадыкёя за 46 ₺ на пароме за 20 минут доплывёте прямо до Эминёню!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Официальное такси','Берите только официальные жёлтые такси у выхода из терминала.'],
+        ['warning','#ef4444','2. Счётчик + тоннель','При проезде в Европу добавляется сбор за тоннель Евразия или мост (~150 ₺).'],
+        ['money','#f59e0b','3. Реальная цена','До Кадыкёя: ~700 ₺ · до Султанахмета/Таксима: ~1,100–1,400 ₺.'],
+        ['shield-check','#10b981','4. Безопасный маршрут','Откройте Google Maps и следите за дорогой.']
+      ]
+    }
+  },
+  kk:{
+    IST:{
+      metro:[
+        ['airplane-landing','#007aff','1. Төлқұжат және багаж','Төлқұжат бақылауынан өтіп, багажды алып "Exit" шығу залына шығыңыз.'],
+        ['credit-card','#10b981','2. Istanbulkart алыңыз','Күлгін "M Metro" белгісімен жүріп, Biletmatik автоматынан Istanbulkart (130 ₺ + 200 ₺) алыңыз.'],
+        ['train-simple','#8b5cf6','3. M11 метросына отырыңыз','M11 пойызымен Gayrettepe бекетіне дейін барыңыз (30 минут, кептеліссіз).'],
+        ['arrows-left-right','#0ea5e9','4. Орталыққа ауысу (M2)','Gayrettepe-ден жасыл M2 метросына ауысыңыз → Taksim, Şişhane немесе Vezneciler.']
+      ],
+      bus:[
+        ['elevator','#007aff','1. -2 қабатқа түсіңіз','Лифт немесе эскалатормен -2 (Автобустар) қабатына түсіңіз.'],
+        ['bus','#f59e0b','2. Havaist платформасы','12-платформа: Aksaray (Сұлтанахмет) · 16-платформа: Taksim.'],
+        ['credit-card','#10b981','3. Төлем оңай','Картамен немесе қолма-қол лирамен төленеді (~275 ₺).'],
+        ['map-pin','#6366f1','4. Орталықта түсіңіз','Aksaray бекетінен T1 трамвайымен 5 минутта Сұлтанахметте боласыз!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Ресми такси кезегі','Шығу есігінен тіке ресми сары/көк такси кезегіне барыңыз.'],
+        ['warning','#ef4444','2. Тек таксометрмен!','Зал ішіндегі бейресми жүргізушілерге сенбеңіз. "Taksimetre açın" деңіз.'],
+        ['money','#f59e0b','3. Нақты баға','Сұлтанахмет / Таксим: ~1,100–1,400 ₺.'],
+        ['shield-check','#10b981','4. Картамен бақылаңыз','Қонақүй мекенжайын Google Maps-те көрсетіңіз.']
+      ]
+    },
+    SAW:{
+      metro:[
+        ['airplane-landing','#007aff','1. Терминал ішіндегі метро','Шығу залынан қызғылт "M4 Metro" белгісіне қарай жүріңіз.'],
+        ['credit-card','#10b981','2. Istanbulkart алыңыз','Biletmatik автоматынан карта сатып алып толтырыңыз.'],
+        ['train-simple','#ec4899','3. M4 метросына отырыңыз','Ayrılık Çeşmesi (45 мин) немесе Kadıköy (50 мин) бекетіне барыңыз.'],
+        ['arrows-left-right','#0ea5e9','4. Еуропаға (Marmaray)','Ayrılık Çeşmesi-нен Marmaray пойызымен 8 минутта Sirkeci-ге жетесіз!']
+      ],
+      bus:[
+        ['door-open','#007aff','1. Havabus автобустары','Терминалдан шыққан бетте ақ Havabus автобустары тұрады.'],
+        ['bus','#f59e0b','2. Бағытты таңдаңыз','Kadıköy (Азия) немесе Taksim (Еуропа) автобусына отырыңыз.'],
+        ['credit-card','#10b981','3. Төлем','Ішінде қолма-қол немесе картамен (~220 ₺).'],
+        ['map-pin','#6366f1','4. Паромға ауысу','Кадыкөйден 46 ₺ пароммен 20 минутта Эминөнүге өтесіз!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Ресми сары такси','Терминал алдындағы ресми такси кезегін пайдаланыңыз.'],
+        ['warning','#ef4444','2. Таксометр + көпір','Еуропаға өтсеңіз Еуразия тоннелі (~150 ₺) қосылады.'],
+        ['money','#f59e0b','3. Нақты баға','Кадыкөй: ~700 ₺ · Сұлтанахмет: ~1,100–1,400 ₺.'],
+        ['shield-check','#10b981','4. Қауіпсіз жол','Google Maps арқылы бағытты бақылаңыз.']
+      ]
+    }
+  },
+  ky:{
+    IST:{
+      metro:[
+        ['airplane-landing','#007aff','1. Паспорт жана багаж','Паспорт көзөмөлүнөн өтүп, багажды алып "Exit" залына чыгыңыз.'],
+        ['credit-card','#10b981','2. Istanbulkart алыңыз','Кызгылт көк "M Metro" белгиси менен барып Biletmatik автоматынан Istanbulkart (130 ₺ + 200 ₺) алыңыз.'],
+        ['train-simple','#8b5cf6','3. M11 метросуна түшүңүз','M11 поезди менен Gayrettepe бекетине чейин барыңыз (30 мүнөт).'],
+        ['arrows-left-right','#0ea5e9','4. Борборго өтүү (M2)','Gayrettepe-ден жашыл M2 метросуна өтүңүз → Taksim, Şişhane же Vezneciler.']
+      ],
+      bus:[
+        ['elevator','#007aff','1. -2 кабатка түшүңүз','Лифт же эскалатор менен -2 (Автобустар) кабатына түшүңүз.'],
+        ['bus','#f59e0b','2. Havaist платформасы','12-платформа: Aksaray (Султанахмет) · 16-платформа: Taksim.'],
+        ['credit-card','#10b981','3. Төлөм','Карта же накталай лира менен төлөнөт (~275 ₺).'],
+        ['map-pin','#6366f1','4. Борбордо түшүңүз','Aksaray бекетинен T1 трамвайы менен 5 мүнөттө Султанахметтесиз!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Расмий такси кезеги','Чыгуу эшигинен түз расмий сары/көк таксилерге барыңыз.'],
+        ['warning','#ef4444','2. Таксометр гана!','Зал ичиндеги бейрасмий айдоочуларга ишенбеңиз. "Taksimetre açın" деңиз.'],
+        ['money','#f59e0b','3. Чыныгы баа','Султанахмет / Таксим: ~1,100–1,400 ₺.'],
+        ['shield-check','#10b981','4. Картадан караңыз','Google Maps-тен жолду көзөмөлдөп туруңуз.']
+      ]
+    },
+    SAW:{
+      metro:[
+        ['airplane-landing','#007aff','1. Терминал ичиндеги метро','Кызгылт "M4 Metro" белгиси менен метро кире беришине барыңыз.'],
+        ['credit-card','#10b981','2. Istanbulkart алыңыз','Biletmatik автоматынан карта сатып алып толтуруңуз.'],
+        ['train-simple','#ec4899','3. M4 метросуна түшүңүз','Ayrılık Çeşmesi (45 мүн) же Kadıköy (50 мүн) бекетине барыңыз.'],
+        ['arrows-left-right','#0ea5e9','4. Европага (Marmaray)','Ayrılık Çeşmesi-нен Marmaray поезди менен 8 мүнөттө Sirkeci-ге жетесиз!']
+      ],
+      bus:[
+        ['door-open','#007aff','1. Havabus автобустары','Терминалдан чыкканда ак Havabus автобустары турат.'],
+        ['bus','#f59e0b','2. Багытты тандаңыз','Kadıköy (Азия) же Taksim (Европа) автобусуна отуруңуз.'],
+        ['credit-card','#10b981','3. Төлөм','Ичинде накталай же карта менен (~220 ₺).'],
+        ['map-pin','#6366f1','4. Паромго өтүү','Кадыкөйдөн 46 ₺ паром менен 20 мүнөттө Эминөнүгө өтөсүз!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Расмий сары такси','Терминал алдындагы расмий такси кезегинен алыңыз.'],
+        ['warning','#ef4444','2. Таксометр + көпүрө','Европага өтсөңүз Евразия тоннели (~150 ₺) кошулат.'],
+        ['money','#f59e0b','3. Чыныгы баа','Кадыкөй: ~700 ₺ · Султанахмет: ~1,100–1,400 ₺.'],
+        ['shield-check','#10b981','4. Коопсуз жол','Google Maps аркылуу жолду көзөмөлдөңүз.']
+      ]
+    }
+  },
+  tr:{
+    IST:{
+      metro:[
+        ['airplane-landing','#007aff','1. Pasaport ve Bagaj','Pasaport kontrolünden geçip bagajınızı alın ve çıkış kapısına ilerleyin.'],
+        ['credit-card','#10b981','2. İstanbulkart Alın','Mor "M Metro" tabelalarını takip edin → Biletmatik cihazından İstanbulkart (130 ₺ + bakiye) alın.'],
+        ['train-simple','#8b5cf6','3. M11 Metrosuna Binin','M11 hattı ile Gayrettepe durağına (30 dk, trafiksiz) gidin.'],
+        ['arrows-left-right','#0ea5e9','4. Merkeze Aktarma (M2)','Gayrettepe durağından yeşil M2 hattına geçin → Taksim, Şişhane veya Vezneciler.']
+      ],
+      bus:[
+        ['elevator','#007aff','1. -2. Kata İnin','Asansör veya yürüyen merdivenle -2 (Otobüsler) katına inin.'],
+        ['bus','#f59e0b','2. Havaist Peronu','12. Peron: Aksaray / Beyazıt · 16. Peron: Taksim.'],
+        ['credit-card','#10b981','3. Kolay Ödeme','Kredi kartı veya nakit TL ile (~275 ₺) ödeyebilirsiniz.'],
+        ['map-pin','#6366f1','4. Merkezde İnin','Aksaray durağından T1 tramvayı ile 5 dakikada Sultanahmettesiniz!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Resmi Taksi Sırası','Çıkış kapısındaki resmi sarı/turkuaz taksileri kullanın.'],
+        ['warning','#ef4444','2. Sadece Taksimetre!','Korsan tekliflere itibar etmeyin, mutlaka taksimetre açtırın.'],
+        ['money','#f59e0b','3. Ortalama Ücret','Sultanahmet / Taksim: ~1,100–1,400 ₺.'],
+        ['shield-check','#10b981','4. Haritadan Takip','Otel adresini Google Maps üzerinden takip edin.']
+      ]
+    },
+    SAW:{
+      metro:[
+        ['airplane-landing','#007aff','1. Terminal İçi Metro','Pembe "M4 Metro" tabelalarını takip ederek metro girişine yürüyün.'],
+        ['credit-card','#10b981','2. İstanbulkart Alın','Biletmatik cihazından İstanbulkart alıp bakiye yükleyin.'],
+        ['train-simple','#ec4899','3. M4 Metrosuna Binin','Ayrılık Çeşmesi (45 dk) veya Kadıköy (50 dk) yönüne gidin.'],
+        ['arrows-left-right','#0ea5e9','4. Avrupa Yakası (Marmaray)','Ayrılık Çeşmesinden Marmaray ile 8 dakikada Sirkeciye geçin!']
+      ],
+      bus:[
+        ['door-open','#007aff','1. Havabus Otobüsleri','Gelen yolcu çıkışı karşısında beyaz Havabus otobüsleri bekler.'],
+        ['bus','#f59e0b','2. Hat Seçin','Kadıköy veya Taksim otobüsüne binin.'],
+        ['credit-card','#10b981','3. Ödeme','Araçta kart veya nakit (~220 ₺).'],
+        ['map-pin','#6366f1','4. Vapur Aktarması','Kadıköyden 46 ₺ vapurla 20 dakikada Eminönüne geçebilirsiniz!']
+      ],
+      taxi:[
+        ['door-open','#007aff','1. Resmi Sarı Taksi','Terminal önündeki resmi taksi durağından binin.'],
+        ['warning','#ef4444','2. Köprü / Tünel','Avrupa yakasına geçişte Avrasya Tüneli ücreti (~150 ₺) eklenir.'],
+        ['money','#f59e0b','3. Ortalama Ücret','Kadıköy: ~700 ₺ · Sultanahmet: ~1,100–1,400 ₺.'],
+        ['shield-check','#10b981','4. Güvenli Yolculuk','Rotayı Google Maps üzerinden takip edin.']
+      ]
+    }
+  }
+};
+const I18N={
+  uz:{tabs:['Bugun','Xarita',"Yo'l",'Gid','Byudjet'],greet:['Xayrli tong','Xayrli kun','Xayrli kech'],
+    daysArr:['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'],
+    monthsArr:['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],
+    airBadge:'Samolyotdan tushdingizmi?',airTitle:"Aeroportdan shahargacha 1-qadamdan",airNew:'Yangi',airAsia:'Osiyo',airGuideT:'Aeroportdan shaharga',airGuideS:"Qaysi aeroportga qo'ndingiz? Transportni tanlang:",apMetro:'Metro',apTaxi:'Taksi',
+    fxLabel:'Valyuta grafigi',placesW:'joy',openMap:'Xaritani ochish',myTrip:'Sayohatim',visited:'Tashriflar',closedToday:'Bugun yopiq',quickHelp:'Tezkor yordam',featuredH:'Tanlangan joylar',allBtn:'Barchasi',todayPlan:'Bugungi marshrut',nearMe:'Atrofimdagi joylar',nearSub:'GPS orqali eng yaqin 8 ta manzil',openBtn:'Ochish',goBtn:'Borish',freeTag:'BEPUL',unlockBtn:'Ochish',
+    vTitle:'Ovozli yordamchi',vShort:'Audio',vHome:"Bosh ekran va aeroport yo'riqnomasi",vGo:"Yo'l va kemalardan qanday foydalanish",vChat:'Gid yordamchidan qanday foydalanish',vMoney:'Byudjetni qanday hisoblash',
+    goTitle:"Yo'l va Kemalar",goSub:'Istanbulkart 46.20 ₺ · Taksidan 5× arzon',segCalc:'Hisob',segShip:'Kemalar',segPlan:'Rejalar',step1From:'1. Hozir qayerdasiz?',step2To:'2. Qayerga borasiz?',
+    payTitle:'VIP Gidni oching',paySub:"5 ta eng go'zal joy bepul ochiq. Qolgan 247 ta yashirin joy va qidiruvni ochish uchun Telegramda yozing:",payP1:'252 ta haqiqiy joy + 150 yashirin nuqta',payP2:'Jonli Google / Sputnik xarita va qidiruv',payP3:'Ovozli yordamchi va tayyor marshrutlar',payCta:"Telegramda bog'lanish va to'lash",payHaveCode:'Kodingiz bormi? Shu yerga kiriting:',payBadCode:"Kod noto'g'ri yoki muddati tugagan",payTgMsg:"Assalomu alaykum! Istanbul VIP Gidni to'liq ochmoqchiman",
+    t_air:'Aeroport',t_phr:'Turkcha',t_scam:'Aldovlar',t_shop:'Xaridlar',t_sos:'SOS 24/7',t_nam:'Namoz',
+    gidT:'Gid yordamchi',gidS:'1 tugmada tezkor javoblar · 24/7',budT:'Byudjet',budS:'Tez va aniq sayohat hisoblagichi',people:'Necha kishi',days:'Necha kun',food:'Ovqatlanish uslubi (kuniga)',rides:'Kunlik transport',tix:'Muzey va kema chiptalari',tr:'Transport',ti:'Chiptalar',fo:'Ovqat',
+    onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 ta joy · Google Xarita',"Rasmni ko'ring, bosing va 1 tugmada Google yoki Yandex orqali boring."],['train-simple','linear-gradient(145deg,#34d399,#059669)',"Yo'l va Kemalar","GPS joylashuvingizdan narxni hisoblang va taksidan 5× tejang."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Gid va Byudjet',"Savol bering, xarajatlarni ko'ring va o'z marshrutingizni tuzing."]],next:'Davom etish',start:'Boshlash →',skip:"O'tkazish"},
+  ru:{tabs:['Сегодня','Карта','Путь','Гид','Бюджет'],greet:['Доброе утро','Добрый день','Добрый вечер'],
+    daysArr:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],
+    monthsArr:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    airBadge:'Только приземлились?',airTitle:'Из аэропорта в город — пошагово',airNew:'Новый',airAsia:'Азия',airGuideT:'Из аэропорта в город',airGuideS:'Выберите ваш аэропорт и удобный транспорт:',apMetro:'Метро',apTaxi:'Такси',
+    fxLabel:'Курс валют',placesW:'мест',openMap:'Открыть карту',myTrip:'Поездка',visited:'Посещено',closedToday:'Сегодня закрыто',quickHelp:'Быстрая помощь',featuredH:'Лучшие места',allBtn:'Все',todayPlan:'Маршрут дня',nearMe:'Рядом со мной',nearSub:'8 ближайших локаций по GPS',openBtn:'Открыть',goBtn:'Маршрут',freeTag:'БЕСПЛАТНО',unlockBtn:'Открыть VIP',
+    vTitle:'Голосовой помощник',vShort:'Аудио',vHome:'Как пользоваться гидом и выйти из аэропорта',vGo:'Как выбрать путь, GPS и паромы',vChat:'Как пользоваться гидом-помощником',vMoney:'Как рассчитать бюджет поездки',
+    goTitle:'Путь и Паромы',goSub:'Istanbulkart 46.20 ₺ · В 5× дешевле такси',segCalc:'Расчёт',segShip:'Паромы',segPlan:'Планы',step1From:'1. Где вы сейчас?',step2To:'2. Куда едете?',
+    payTitle:'Откройте полный VIP Гид',paySub:'5 лучших мест открыты бесплатно. Чтобы открыть все 252 локации и поиск, напишите нам в Telegram:',payP1:'Все 252 места + 150 скрытых локаций',payP2:'Поиск по карте, Google и Спутник слои',payP3:'Голосовой помощник и готовые маршруты',payCta:'Написать в Telegram для оплаты',payHaveCode:'Уже есть код доступа? Введите здесь:',payBadCode:'Неверный код или срок истёк',payTgMsg:'Здравствуйте! Хочу открыть полный доступ к Istanbul VIP Gid',
+    t_air:'Аэропорт',t_phr:'Фразы',t_scam:'Обманы',t_shop:'Шопинг',t_sos:'SOS 24/7',t_nam:'Намаз',
+    gidT:'Гид-помощник',gidS:'Быстрые ответы в 1 нажатие · 24/7',budT:'Бюджет',budS:'Удобный расчёт поездки по Стамбулу',people:'Сколько человек',days:'Сколько дней',food:'Питание (в день)',rides:'Транспорт в день',tix:'Билеты в музеи и на паромы',tr:'Транспорт',ti:'Билеты',fo:'Еда',
+    onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 места на Google Карте',"Смотрите реальные фото прямо на карте и стройте маршрут в 1 нажатие."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Транспорт и Паромы',"Определите свою GPS-локацию, узнайте цену и экономьте до 5× на такси."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Гид и Бюджет',"Выбирайте темы в 1 тап и наглядно считайте бюджет всей поездки."]],next:'Далее',start:'Начать →',skip:'Пропустить'},
+  kk:{tabs:['Бүгін','Карта','Жол','Гид','Бюджет'],greet:['Қайырлы таң','Қайырлы күн','Қайырлы кеш'],
+    daysArr:['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі'],
+    monthsArr:['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],
+    airBadge:'Ұшақтан түстіңіз бе?',airTitle:'Әуежайдан қалаға — қадамдап',airNew:'Жаңа',airAsia:'Азия',airGuideT:'Әуежайдан қалаға',airGuideS:'Қай әуежайға қондыңыз? Көлікті таңдаңыз:',apMetro:'Метро',apTaxi:'Такси',
+    fxLabel:'Валюта графигі',placesW:'орын',openMap:'Картаны ашу',myTrip:'Сапарым',visited:'Барылды',closedToday:'Бүгін жабық',quickHelp:'Жылдам көмек',featuredH:'Таңдаулы орындар',allBtn:'Барлығы',todayPlan:'Бүгінгі бағыт',nearMe:'Маңайдағы орындар',nearSub:'GPS арқылы ең жақын 8 орын',openBtn:'Ашу',goBtn:'Бару',freeTag:'ТЕГІН',unlockBtn:'VIP ашу',
+    vTitle:'Дауыстық көмекші',vShort:'Аудио',vHome:'Гидті және әуежай нұсқаулығын қолдану',vGo:'Жол, GPS және кемелерді қолдану',vChat:'Гид-көмекшіні қалай қолдану',vMoney:'Бюджетті қалай есептеу',
+    goTitle:'Жол және Кемелер',goSub:'Istanbulkart 46.20 ₺ · Таксиден 5× арзан',segCalc:'Есеп',segShip:'Кемелер',segPlan:'Жоспар',step1From:'1. Қазір қайдасыз?',step2To:'2. Қайда барасыз?',
+    payTitle:'Толық VIP Гидті ашыңыз',paySub:'5 үздік орын тегін ашық. Қалған 247 орын мен іздеуді ашу үшін Telegram-ға жазыңыз:',payP1:'252 нақты орын + 150 жасырын мекен',payP2:'Картада іздеу, Google және Спутник',payP3:'Дауыстық көмекші және дайын бағыттар',payCta:'Төлем үшін Telegram-ға жазу',payHaveCode:'Кодыңыз бар ма? Осында енгізіңіз:',payBadCode:'Код қате немесе мерзімі біткен',payTgMsg:'Сәлеметсіз бе! Istanbul VIP Gid толық қолжетімділігін ашқым келеді',
+    t_air:'Әуежай',t_phr:'Түрікше',t_scam:'Алдаулар',t_shop:'Сауда',t_sos:'SOS 24/7',t_nam:'Намаз',
+    gidT:'Гид-көмекші',gidS:'1 батырмада жылдам жауаптар · 24/7',budT:'Бюджет',budS:'Саяхат шығынын жылдам есептеңіз',people:'Неше адам',days:'Неше күн',food:'Тамақтану (күніне)',rides:'Күндік көлік',tix:'Мұражай және кеме билеттері',tr:'Көлік',ti:'Билеттер',fo:'Тамақ',
+    onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 орын · Google Карта',"Нақты фотоларды қарап, 1 батырмамен Google немесе Yandex арқылы барыңыз."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Жол және Кемелер',"GPS арқылы бағаны есептеп, таксиден 5 есе үнемдеңіз."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Гид және Бюджет',"Сұрақ қойып, бүкіл сапар бюджетін оңай жоспарлаңыз."]],next:'Келесі',start:'Бастау →',skip:'Өткізу'},
+  ky:{tabs:['Бүгүн','Карта','Жол','Гид','Бюджет'],greet:['Кутман таң','Кутман күн','Кутман кеч'],
+    daysArr:['Жекшемби','Дүйшөмбү','Шейшемби','Шаршемби','Бейшемби','Жума','Ишемби'],
+    monthsArr:['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],
+    airBadge:'Учактан жаңы түштүңүзбү?',airTitle:'Аэропорттон шаарга — кадамдап',airNew:'Жаңы',airAsia:'Азия',airGuideT:'Аэропорттон шаарга',airGuideS:'Кайсы аэропортко кондуңуз? Транспортту тандаңыз:',apMetro:'Метро',apTaxi:'Такси',
+    fxLabel:'Валюта графиги',placesW:'жай',openMap:'Картаны ачуу',myTrip:'Сапарым',visited:'Барылды',closedToday:'Бүгүн жабык',quickHelp:'Тез жардам',featuredH:'Тандалган жайлар',allBtn:'Баары',todayPlan:'Бүгүнкү маршрут',nearMe:'Жакынкы жайлар',nearSub:'GPS аркылуу эң жакын 8 жай',openBtn:'Ачуу',goBtn:'Баруу',freeTag:'БЕКЕР',unlockBtn:'VIP ачуу',
+    vTitle:'Үн жардамчысы',vShort:'Аудио',vHome:'Гидди жана аэропорт жолун колдонуу',vGo:'Жол, GPS жана кемелерди колдонуу',vChat:'Гид-жардамчыны кантип колдонуу',vMoney:'Бюджетти кантип эсептөө',
+    goTitle:'Жол жана Кемелер',goSub:'Istanbulkart 46.20 ₺ · Таксиден 5× арзан',segCalc:'Эсеп',segShip:'Кемелер',segPlan:'Пландар',step1From:'1. Азыр кайдасыз?',step2To:'2. Кайда барасыз?',
+    payTitle:'Толук VIP Гидди ачыңыз',paySub:'5 эң кооз жай бекер ачык. Калган 247 жайды жана издөөнү ачуу үчүн Telegram-га жазыңыз:',payP1:'252 чыныгы жай + 150 жашыруун жер',payP2:'Картадан издөө, Google жана Спутник',payP3:'Үн жардамчысы жана даяр маршруттар',payCta:'Төлөм үчүн Telegram-га жазуу',payHaveCode:'Кодуңуз барбы? Бул жерге киргизиңиз:',payBadCode:'Код туура эмес же мөөнөтү бүткөн',payTgMsg:'Саламатсызбы! Istanbul VIP Gid толук мүмкүнчүлүгүн ачкым келет',
+    t_air:'Аэропорт',t_phr:'Түркчө',t_scam:'Алдоолор',t_shop:'Соода',t_sos:'SOS 24/7',t_nam:'Намаз',
+    gidT:'Гид-жардамчы',gidS:'1 баскычта тез жооптор · 24/7',budT:'Бюджет',budS:'Саякат чыгымын тез эсептеңиз',people:'Канча киши',days:'Канча күн',food:'Тамактануу (күнүнө)',rides:'Күндүк транспорт',tix:'Музей жана кеме билеттери',tr:'Транспорт',ti:'Билеттер',fo:'Тамак',
+    onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 жай · Google Карта',"Сүрөттөрдү көрүп, 1 баскыч менен Google же Yandex аркылуу барыңыз."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Жол жана Кемелер',"GPS аркылуу бааны эсептеп, таксиден 5 эсе үнөмдөңүз."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Гид жана Бюджет',"Суроо берип, бүт сапар бюджетин оңой пландаңыз."]],next:'Кийинки',start:'Баштоо →',skip:'Өткөрүү'},
+  tr:{tabs:['Bugün','Harita','Ulaşım','Rehber','Bütçe'],greet:['Günaydın','İyi günler','İyi akşamlar'],
+    daysArr:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],
+    monthsArr:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
+    airBadge:'Uçaktan yeni mi indiniz?',airTitle:'Havalimanından şehre adım adım',airNew:'Yeni',airAsia:'Asya',airGuideT:'Havalimanından Şehre',airGuideS:'Havalimanını ve ulaşım türünü seçin:',apMetro:'Metro',apTaxi:'Taksi',
+    fxLabel:'Döviz grafiği',placesW:'yer',openMap:'Haritayı aç',myTrip:'Gezim',visited:'Gezilen',closedToday:'Bugün kapalı',quickHelp:'Hızlı yardım',featuredH:'Öne çıkan yerler',allBtn:'Tümü',todayPlan:'Günün rotası',nearMe:'Yakınımdakiler',nearSub:'GPS ile en yakın 8 nokta',openBtn:'Aç',goBtn:'Git',freeTag:'ÜCRETSİZ',unlockBtn:'VIP Aç',
+    vTitle:'Sesli Asistan',vShort:'Sesli',vHome:'Rehber ve havalimanı nasıl kullanılır',vGo:'Ulaşım, GPS ve vapur kullanımı',vChat:'Rehber asistan nasıl kullanılır',vMoney:'Bütçe nasıl hesaplanır',
+    goTitle:'Ulaşım ve Vapurlar',goSub:'İstanbulkart 46.20 ₺ · Taksiden 5× ucuz',segCalc:'Hesap',segShip:'Vapurlar',segPlan:'Rotalar',step1From:'1. Neredesiniz?',step2To:'2. Nereye gidiyorsunuz?',
+    payTitle:'Tam VIP Rehberi Aç',paySub:'5 özel yer ücretsiz açık. 252 yerin tamamı ve arama için Telegramdan yazın:',payP1:'252 gerçek yer + 150 gizli nokta',payP2:'Harita araması, Google ve Uydu katmanı',payP3:'Sesli asistan ve hazır günlük rotalar',payCta:'Ödeme için Telegramdan yaz',payHaveCode:'Kodunuz var mı? Buraya girin:',payBadCode:'Kod hatalı veya süresi dolmuş',payTgMsg:'Merhaba! Istanbul VIP Gid tam erişim açmak istiyorum',
+    t_air:'Havalimanı',t_phr:'İfadeler',t_scam:'Uyarılar',t_shop:'Alışveriş',t_sos:'SOS 7/24',t_nam:'Namaz',
+    gidT:'Rehber Asistan',gidS:'Tek dokunuşla hızlı yanıtlar · 7/24',budT:'Bütçe',budS:'İstanbul gezi bütçeni anında hesapla',people:'Kişi sayısı',days:'Gün sayısı',food:'Yemek tarzı (günlük)',rides:'Günlük ulaşım',tix:'Müze ve vapur biletleri',tr:'Ulaşım',ti:'Biletler',fo:'Yemek',
+    onb:[['map-trifold','linear-gradient(145deg,#38bdf8,#007aff)','252 Yer · Google Harita',"Gerçek fotoğraflara bak, tek dokunuşla Google veya Yandex ile git."],['train-simple','linear-gradient(145deg,#34d399,#059669)','Ulaşım ve Vapurlar',"GPS konumundan maliyeti hesapla, taksiye göre 5× tasarruf et."],['chats-circle','linear-gradient(145deg,#a855f7,#6366f1)','Rehber ve Bütçe',"Tek tıkla yanıt al ve tüm gezi bütçeni görsel olarak planla."]],next:'Devam',start:'Başla →',skip:'Atla'}
+};
 const MAP=[["yo'",'йў'],["o'",'ў'],["o‘",'ў'],["g'",'ғ'],["g‘",'ғ'],['sh','ш'],['ch','ч'],['yo','ё'],['yu','ю'],['ya','я'],['ye','е'],['a','а'],['b','б'],['d','д'],['e','е'],['f','ф'],['g','г'],['h','ҳ'],['i','и'],['j','ж'],['k','к'],['l','л'],['m','м'],['n','н'],['o','о'],['p','п'],['q','қ'],['r','р'],['s','с'],['t','т'],['u','у'],['v','в'],['x','х'],['y','й'],['z','з']];
 const cyrl=s=>{let o='',i=0;while(i<s.length){const w=s.slice(i,i+3),lo=w.toLowerCase();let hit=null;for(const [a,b] of MAP)if(lo.startsWith(a)){hit=[a,b];break}
   if(hit){const up=s[i]!==s[i].toLowerCase();let c=hit[1];if(hit[0]==='e'&&(i===0||!/\p{L}/u.test(s[i-1])))c='э';o+=up?c.toUpperCase():c;i+=hit[0].length}else{const mid=s[i]==="'"&&i>0&&/\p{L}/u.test(s[i-1])&&/\p{L}/u.test(s[i+1]||'');o+=mid?'ъ':s[i];i++}}return o};
-let cyr=false;try{cyr=localStorage.getItem('gid_lang')==='cyr'}catch(e){}
+let lang='uz';try{const s=localStorage.getItem('gid_lang');if(s&&['uz','cyr','ru','kk','ky','tr'].includes(s))lang=s}catch(e){}
+const cyr=lang==='cyr';
+function applyLangUI(){
+  const L=I18N[lang==='cyr'?'uz':lang]||I18N.uz;
+  const meta=LANG_LIST.find(x=>x[0]===lang)||LANG_LIST[0];
+  $('#langBtn').textContent=meta[3]+' ▾';
+  document.querySelectorAll('#tabs button').forEach((b,i)=>{const ic=b.querySelector('i');b.innerHTML='';b.append(ic,L.tabs[i])});
+  const setT=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+  setT('#gidTitle',L.gidT);setT('#gidSub',L.gidS);setT('#budTitle',L.budT);setT('#budSub',L.budS);
+  setT('#lblPeople',L.people);setT('#lblDays',L.days);setT('#lblFood',L.food);setT('#lblRides',L.rides);setT('#lblTix',L.tix);
+  document.querySelectorAll('[data-i]').forEach(el=>{if(L[el.dataset.i])el.textContent=L[el.dataset.i]});
+  const now=new Date(),ist=new Date(now.getTime()+(now.getTimezoneOffset()+180)*6e4),hr=ist.getHours();
+  setT('#greetTitle',L.greet[hr<12?0:hr<18?1:2]);
+}
 const orig=new WeakMap();
 function walk(root){const t=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,.notr:not(.tr),.leaflet-container')&&!n.parentElement.closest('.tr')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=t.nextNode()){if(!/[A-Za-z]/.test(n.nodeValue))continue;if(cyr){orig.set(n,n.nodeValue);n.nodeValue=cyrl(n.nodeValue)}}}
 const mo=new MutationObserver(ms=>{if(!cyr)return;mo.disconnect();ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1)walk(x);else if(x.nodeType===3&&x.parentElement)walk(x.parentElement)}));watch()});
 const watch=()=>mo.observe(document.body,{childList:true,subtree:true,characterData:false});
-function setLang(v){try{localStorage.setItem('gid_lang',v?'cyr':'lat')}catch(e){}location.reload()}
-$('#langBtn').onclick=()=>setLang(!cyr);
-$('#langBtn').textContent=cyr?'Lotin':'Кирил';
+function setLang(v){try{localStorage.setItem('gid_lang',v)}catch(e){}location.reload()}
+$('#langBtn').onclick=()=>{
+  haptic();
+  open(`<div class="pad plain rise"><h2 class="mtitle">Til / Язык / Dil</h2><p class="msub">Ilova tilini tanlang</p><div class="langSheet">${LANG_LIST.map(([code,flag,label])=>`<button class="langOpt ${lang===code?'on':''}" data-setlang="${code}"><span>${flag} ${label}</span>${lang===code?'<i class="ph-fill ph-check-circle"></i>':''}</button>`).join('')}</div></div>`);
+};
+mb.addEventListener('click',e=>{const lb=e.target.closest('[data-setlang]');if(lb){tick();setLang(lb.dataset.setlang)}});
 
-// ---- first run
-function onboard(){const S=[['map-trifold','#007aff','Butun Istanbul telefoningizda',"18 joy, xarita, kemalar va tayyor marshrutlar. Ilk kirishdan keyin internetsiz ham ochiladi."],['headphones','#af52de','Sardor ovozi bilan',"Har bir joy haqida audiogid tinglang va turkcha iboralarni eshiting."],['first-aid-kit','#ff3b30','Doim yoningizda',"Namoz vaqtlari, favqulodda raqamlar va aldovlardan saqlanish yo'llari."]];let i=0;
-  const show=()=>{const [ic,c,t,d]=S[i];open(`<div class="onb rise"><span style="background:${c}"><i class="ph-fill ph-${ic}"></i></span><h2 class="mtitle">${t}</h2><p class="msub">${d}</p><div class="dots2">${S.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn wide" id="onbNext">${i<2?'Davom etish':'Boshlash'}</button></div>`)};
-  document.addEventListener('click',e=>{if(!e.target.closest('#onbNext'))return;if(++i<3)show();else{try{localStorage.setItem('gid_onb','1')}catch(_){}close()}});show()}
-
-initMap();list();go();budget();today();loadFx();
-if(cyr){walk(document.body);watch()}
-try{if(!localStorage.getItem('gid_onb'))setTimeout(onboard,350)}catch(e){}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-tg]');if(a&&tg){e.preventDefault();tg.openTelegramLink(a.href)}});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const showLeft=()=>{const e=window.GEXP;if(!e)return;const ms=e*1000-Date.now();if(ms<=0)return expire();const h=Math.floor(ms/36e5),l=$('#left');l.classList.add('on');l.querySelector('span').textContent=h>=24?`${Math.floor(h/24)} kun ${h%24} soat qoldi`:h>0?`${h} soat qoldi`:`${Math.ceil(ms/6e4)} daqiqa qoldi`};
-showLeft();setInterval(showLeft,60000);
+// ---- interactive first-time visual onboarding
+function onboard(){
+  const L=I18N[lang==='cyr'?'uz':lang]||I18N.uz;
+  const S=L.onb;let i=0;
+  const show=()=>{const [ic,bg,t,d]=S[i];open(`<div class="onb rise"><span style="background:${bg};box-shadow:0 16px 36px rgb(0 122 255/.3)"><i class="ph-fill ph-${ic}"></i></span><h2 class="mtitle">${t}</h2><p class="msub">${d}</p><div class="dots2">${S.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn wide" id="onbNext">${i<S.length-1?L.next:L.start}</button>${i<S.length-1?`<button style="margin-top:14px;color:var(--label2);font-size:.88rem;font-weight:600" id="onbSkip">${L.skip}</button>`:''}</div>`)};
+  const onClick=e=>{
+    if(e.target.closest('#onbSkip')){try{localStorage.setItem('gid_onb','1')}catch(_){}document.removeEventListener('click',onClick);close();return}
+    if(!e.target.closest('#onbNext'))return;
+    haptic();
+    if(++i<S.length)show();
+    else{try{localStorage.setItem('gid_onb','1')}catch(_){}document.removeEventListener('click',onClick);close()}
+  };
+  document.addEventListener('click',onClick);show();
 }
-async function expire(){try{localStorage.removeItem('gid_auth');localStorage.removeItem('gid_exp');const b=await caches.open('gid-v2');await b.delete('content')}catch(e){}location.replace('./?kod=1&e=expired')}
+$('#helpOnbBtn').onclick=()=>{haptic();onboard()};
 
-// Content: instant from this phone's cache, then checked against the server; works offline after the first load.
+initMap();list();go();budget();today();loadFx();applyLangUI();
+if(cyr){walk(document.body);watch()}
+try{if(!localStorage.getItem('gid_onb'))setTimeout(onboard,450)}catch(e){}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tg]');if(a&&tg){e.preventDefault();tg.openTelegramLink(a.href)}});
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});
+}
+
+// Content: load directly from local content.json without access code.
 (async function(){
-  const txt=document.getElementById('loadTxt'),back=e=>location.replace('./?kod=1'+(e?'&e='+e:'')),done=()=>{const l=document.getElementById('load');if(l)l.remove()};
-  let a=null;try{a=JSON.parse(localStorage.getItem('gid_auth'))}catch(e){}
-  if(!a)return back();
-  try{window.GEXP=+localStorage.getItem('gid_exp')||0}catch(e){}
-  if(window.GEXP&&Date.now()>window.GEXP*1000)return expire();
-  let box=null,started=false;
-  try{box=await caches.open('gid-v2');const r=await box.match('content');if(r){window.G=await r.json();start();started=true;done()}}catch(e){}
+  const txt=document.getElementById('loadTxt'),done=()=>{const l=document.getElementById('load');if(l)l.remove()};
   try{
-    const r=await fetch('https://yeoursdadumvobnlaqwq.supabase.co/rest/v1/rpc/gid_open',{method:'POST',headers:{'content-type':'application/json',apikey:'sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ',authorization:'Bearer sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ'},body:JSON.stringify({p_code:a.code,p_device:a.device})});
-    const j=await r.json();
-    if(j&&j.data){window.GEXP=j.exp||0;try{localStorage.setItem('gid_exp',String(j.exp||0))}catch(e){}if(box)box.put('content',new Response(JSON.stringify(j.data))).catch(()=>{});if(!started){window.G=j.data;start();done()}return}
-    if(j&&j.error){try{localStorage.removeItem('gid_auth');box&&box.delete('content')}catch(e){}return back(j.error)}
-    throw new Error('bad response');
-  }catch(e){if(!started)txt.innerHTML='Gid yuklanmadi. Internetni tekshiring.<br><br><button class="btn" onclick="location.reload()">Qayta urinish</button>'}
+    const r=await fetch('content.json?v=252',{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    window.G=await r.json();
+    start();
+    done();
+  }catch(e){
+    txt.innerHTML='Gid yuklanmadi. Sahifani yangilang.<br><br><button class="btn" onclick="location.reload()">Qayta urinish</button>';
+  }
 })();
 </script>
 </body>

@@ -59,7 +59,7 @@ footer{padding:36px 16px calc(30px + env(safe-area-inset-bottom));text-align:cen
 </style>
 </head>
 <body>
-<header class="top"><b>Istanbul VIP Gid</b><a id="have" href="#kod">Kodim bor</a></header>
+<header class="top"><b>Istanbul VIP Gid</b><a id="have" href="app.html">Gidni ochish</a></header>
 <main>
 <div class="wrap">
 <div class="hero">
@@ -67,8 +67,8 @@ footer{padding:36px 16px calc(30px + env(safe-area-inset-bottom));text-align:cen
   <h1>Butun Istanbul.<br>Bitta telefonda.</h1>
   <p class="sub">18 joy, kemalar, tayyor marshrutlar va aniq narxlar.</p>
   <div class="cta">
-    <a class="btn press" href="https://t.me/istanbulda_ish_bot?start=gid"><i class="ph-fill ph-telegram-logo"></i>Kod olish</a>
-    <a class="btn tinted press" href="#bepul">Bepul ko'rish</a>
+    <a class="btn press" href="app.html"><i class="ph-fill ph-compass"></i>Gidni ochish</a>
+    <a class="btn tinted press" href="#bepul">Ichida nima bor?</a>
   </div>
   <figure class="shot"><img src="photos/ortakoy-1.jpg" alt="Bosfor bo'yidagi O'rtako'y masjidi va ko'prik" fetchpriority="high"></figure>
 </div>
@@ -90,8 +90,8 @@ footer{padding:36px 16px calc(30px + env(safe-area-inset-bottom));text-align:cen
 </div></section>
 
 <section class="reveal" id="bepul"><div class="wrap">
-  <h2>Uchta joy bepul</h2>
-  <p>Gid ichida joylar shunday ko'rinadi. Qolgan 15 tasi, jumladan 6 ta yashirin joy, kod bilan ochiladi.</p>
+  <h2>Joylar namunasi</h2>
+  <p>Gid ichida joylar shunday ko'rinadi — barcha 18 ta joy, jumladan 6 ta yashirin joy ochiq.</p>
   <div class="free">
 <article class="place">
   <img src="photos/ayasofya-1.jpg" alt="Ayasofya va Sultonahmet Maydoni" loading="lazy">
@@ -135,53 +135,13 @@ footer{padding:36px 16px calc(30px + env(safe-area-inset-bottom));text-align:cen
   </div>
 </div></section>
 
-<section class="reveal"><div class="wrap">
-  <h2>Qanday sotib olinadi</h2>
-  <p>Muddat birinchi kirgan paytdan boshlanadi va tugagach gid o'zi yopiladi.</p>
-  <div class="buy">
-    <ul class="steps">
-      <li><i class="ph-fill ph-calendar-check"></i><div><b>Muddatni tanlang</b><span>Botda 1 kundan 10 kungacha tanlaysiz.</span></div></li>
-      <li><i class="ph-fill ph-chat-circle-dots"></i><div><b>Adminga yozing</b><span>Narxni kelishib, to'lov qilasiz.</span></div></li>
-      <li><i class="ph-fill ph-key"></i><div><b>Kodni oling</b><span>Kod bot orqali keladi va 1 ta telefonda ishlaydi.</span></div></li>
-    </ul>
-    <form class="code" id="kod" novalidate>
-      <h3>Kodingiz bormi?</h3>
-      <p>Kirganingizdan keyin telefoningiz sizni eslab qoladi.</p>
-      <label for="c">Kirish kodi</label>
-      <input id="c" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" aria-describedby="err">
-      <p class="err" id="err" role="alert"></p>
-      <button class="btn wide press" id="go" type="submit">Gidni ochish</button>
-    </form>
-  </div>
-</div></section>
 </main>
 <footer>Istanbul VIP Gid, 2026<br><a href="https://t.me/turkiya_360">TURKIYA 360 kanali</a></footer>
 <script>
 const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
 if(tg){tg.ready();tg.expand();document.documentElement.dataset.theme=tg.colorScheme;try{tg.setHeaderColor('bg_color')}catch(_){}}
-const saved=(()=>{try{return localStorage.getItem('gid_auth')}catch(_){return null}})();
-const wantKod=location.search.includes('kod=1');
-if(saved&&tg)location.replace('app.html');
-if(saved&&!wantKod){const k=document.getElementById('have');k.href='app.html';k.textContent='Gidni ochish'}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
-const f=document.getElementById('kod'),c=document.getElementById('c'),err=document.getElementById('err'),go=document.getElementById('go');
-const MSG={invalid:"Kod noto'g'ri. Tekshirib, qayta kiriting.",limit:"Bu kod boshqa telefonda ishlatilgan. Adminga yozing.",expired:"Kod muddati tugagan. Yangi kod uchun botga kiring.",server:"Xatolik yuz berdi. Birozdan keyin urinib ko'ring."};
-function device(){let d='';try{d=localStorage.getItem('gid_device')||''}catch(e){}if(!d){d=crypto.getRandomValues(new Uint32Array(4)).join('').slice(0,32).padEnd(16,'0');try{localStorage.setItem('gid_device',d)}catch(e){}}return d}
-c.addEventListener('input',()=>{let v=c.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);c.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v;err.textContent=''});
-f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
- if(c.value.length<9){err.textContent=MSG.invalid;return}
- go.disabled=true;go.textContent='Tekshirilmoqda...';
- try{const dev=device();const r=await fetch('https://yeoursdadumvobnlaqwq.supabase.co/rest/v1/rpc/gid_open',{method:'POST',headers:{'content-type':'application/json',apikey:'sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ',authorization:'Bearer sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ'},body:JSON.stringify({p_code:c.value,p_device:dev})});
-  const j=await r.json().catch(()=>({}));
-  if(r.ok&&j&&j.data){try{localStorage.setItem('gid_auth',JSON.stringify({code:c.value,device:dev}));localStorage.setItem('gid_exp',String(j.exp||0))}catch(_){}
-   try{const ch=await caches.open('gid-v2');await ch.put('content',new Response(JSON.stringify(j.data)))}catch(_){}
-   location.href='app.html';return}
-  err.textContent=MSG[j&&j.error]||MSG.server}
- catch(_){err.textContent=MSG.server}
- go.disabled=false;go.textContent='Gidni ochish'});
-if(wantKod)f.scrollIntoView({block:'center'});
-const e0=new URLSearchParams(location.search).get('e');if(e0&&MSG[e0])err.textContent=MSG[e0];
 </script>
 </body>
 </html>
