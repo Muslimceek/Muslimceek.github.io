@@ -607,10 +607,14 @@ footer a{color:var(--cyan);font-weight:600}
         <span data-i="vipBtn1">Попробовать 5 мест бесплатно</span>
         <i class="ph-bold ph-arrow-right"></i>
       </a>
-      <a class="btn-tg" href="https://t.me/Muslim_Ostanov" target="_blank" rel="noopener" data-tg>
+      <a class="btn-tg" href="https://t.me/istanbulda_ish_bot?start=gid" target="_blank" rel="noopener" data-tg>
         <i class="ph-fill ph-telegram-logo" style="color:#38bdf8;font-size:1.15rem"></i>
-        <span data-i="vipBtn2">Получить VIP-код в Telegram (@Muslim_Ostanov)</span>
+        <span data-i="vipBtn2">Получить личный VIP-код в боте</span>
       </a>
+      <button type="button" class="btn-tg" id="shareLandingBtn" style="border-color:rgba(56,189,248,.28);background:rgba(10,132,255,.12)">
+        <i class="ph-fill ph-share-network" style="color:#a855f7;font-size:1.12rem"></i>
+        <span data-i="shareFriends">Поделиться с друзьями</span>
+      </button>
     </div>
   </section>
 </main>
@@ -632,6 +636,7 @@ footer a{color:var(--cyan);font-weight:600}
 </div>
 
 <script>
+if(location.search.includes('kod=1')){location.replace('app.html?kod=1')}
 const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#05070d')}catch(_){}}
 
@@ -662,7 +667,7 @@ const T={
     vipEye:'СЕКРЕТНЫЙ ДОСТУП VIP',vipH:'+247 скрытых мест, о которых молчат туристы',
     vipP:'Сначала проверь 5 бесплатных локаций внутри гида. Понравится — открой полный VIP-доступ ко всем 252 местам, поиску, гиду и планам на день.',
     vp1:'✓ Все 252 места',vp2:'✓ Поиск и AI Гид',vp3:'✓ Бюджет и Планы',vp4:'✓ Код навсегда',
-    vipBtn1:'Попробовать 5 мест бесплатно',vipBtn2:'Получить VIP-код в Telegram (@Muslim_Ostanov)',
+    vipBtn1:'Попробовать 5 мест бесплатно',vipBtn2:'Получить личный VIP-код в боте',shareFriends:'Поделиться с друзьями',shareMsg:'🕌 Istanbul VIP Gid — 252 места на Google Карте, дорога из аэропорта, паромы и голосовой гид! Попробуй 5 мест бесплатно 👇',
     footOpen:'Открыть приложение',dockTitle:'Istanbul VIP Gid',dockSub:'5 мест открыты бесплатно',dockBtn:'Открыть →'
   },
   uz:{
@@ -691,7 +696,7 @@ const T={
     vipEye:'YASHIRIN VIP KIRISH',vipH:'Turistlar bilmaydigan +247 ta sirli joy',
     vipP:'Avval 5 ta bepul joyni gid ichida tekshiring. Yoqsa — barcha 252 ta joy, qidiruv, gid va kunlik rejalarga VIP kirish oching.',
     vp1:'✓ Barcha 252 joy',vp2:'✓ Qidiruv va AI Gid',vp3:'✓ Byudjet va Rejalar',vp4:'✓ Umrbod kod',
-    vipBtn1:'5 ta joyni bepul sinash',vipBtn2:'Telegramdan VIP-kod olish (@Muslim_Ostanov)',
+    vipBtn1:'5 ta joyni bepul sinash',vipBtn2:'Bot orqali shaxsiy VIP-kod olish',shareFriends:"Do'stlar bilan ulashish",shareMsg:"🕌 Istanbul VIP Gid — 252 ta joy Google Xaritada, aeroport yo'li, kemalar va ovozli yordamchi! 5 ta joy bepul, sinab ko'r 👇",
     footOpen:'Ilovani ochish',dockTitle:'Istanbul VIP Gid',dockSub:'5 ta joy bepul ochiq',dockBtn:'Ochish →'
   },
   kk:{
@@ -720,7 +725,7 @@ const T={
     vipEye:'ҚҰПИЯ VIP ҚОЛЖЕТІМДІЛІК',vipH:'Туристер білмейтін +247 жасырын орын',
     vipP:'Алдымен гид ішіндегі 5 тегін орынды тексеріңіз. Ұнаса — барлық 252 орынға, іздеуге, гидке және жоспарларға VIP ашыңыз.',
     vp1:'✓ Барлық 252 орын',vp2:'✓ Іздеу және AI Гид',vp3:'✓ Бюджет пен Жоспар',vp4:'✓ Мәңгілік код',
-    vipBtn1:'5 орынды тегін көру',vipBtn2:'Telegram арқылы VIP-код алу (@Muslim_Ostanov)',
+    vipBtn1:'5 орынды тегін көру',vipBtn2:'Бот арқылы жеке VIP-код алу',shareFriends:'Достармен бөлісу',shareMsg:'🕌 Istanbul VIP Gid — Google Картада 252 орын, әуежай жолы, кемелер және дауыстық гид! 5 орын тегін 👇',
     footOpen:'Қосымшаны ашу',dockTitle:'Istanbul VIP Gid',dockSub:'5 орын тегін ашық',dockBtn:'Ашу →'
   },
   ky:{
@@ -749,7 +754,7 @@ const T={
     vipEye:'ЖАШЫРУУН VIP КИРҮҮ',vipH:'Туристтер билбеген +247 жашыруун жай',
     vipP:'Адегенде гид ичиндеги 5 бекер жайды текшериңиз. Жакса — бардык 252 жайга, издөөгө, гидге жана пландарга VIP ачыңыз.',
     vp1:'✓ Бардык 252 жай',vp2:'✓ Издөө жана AI Гид',vp3:'✓ Бюджет жана План',vp4:'✓ Түбөлүк код',
-    vipBtn1:'5 жайды бекер көрүү',vipBtn2:'Telegram аркылуу VIP-код алуу (@Muslim_Ostanov)',
+    vipBtn1:'5 жайды бекер көрүү',vipBtn2:'Бот аркылуу жеке VIP-код алуу',shareFriends:'Достор менен бөлүшүү',shareMsg:'🕌 Istanbul VIP Gid — Google Картада 252 жай, аэропорт жолу, кемелер жана үн гид! 5 жай бекер 👇',
     footOpen:'Тиркемени ачуу',dockTitle:'Istanbul VIP Gid',dockSub:'5 жай бекер ачык',dockBtn:'Ачуу →'
   },
   tg:{
@@ -778,7 +783,7 @@ const T={
     vipEye:'ДАСТРАСИИ МАХФИИ VIP',vipH:'+247 ҷои махфӣ, ки сайёҳон намедонанд',
     vipP:'Аввал 5 ҷои ройгонро дар дохили роҳнамо санҷед. Агар писанд ояд — дастрасии пурраи VIP-ро ба ҳамаи 252 ҷой кушоед.',
     vp1:'✓ Ҳамаи 252 ҷой',vp2:'✓ Ҷустуҷӯ ва AI Роҳнамо',vp3:'✓ Буҷет ва Нақшаҳо',vp4:'✓ Код барои ҳамеша',
-    vipBtn1:'Санҷидани 5 ҷои ройгон',vipBtn2:'Гирифтани VIP-код дар Telegram (@Muslim_Ostanov)',
+    vipBtn1:'Санҷидани 5 ҷои ройгон',vipBtn2:'Гирифтани коди VIP дар бот',shareFriends:'Мубодила бо дӯстон',shareMsg:'🕌 Istanbul VIP Gid — 252 ҷой дар Google Харита, роҳ аз фурудгоҳ ва ёрдамчии овозӣ! 5 ҷой ройгон 👇',
     footOpen:'Кушодани барнома',dockTitle:'Istanbul VIP Gid',dockSub:'5 ҷой ройгон кушода аст',dockBtn:'Кушодан →'
   },
   tr:{
@@ -807,7 +812,7 @@ const T={
     vipEye:'GİZLİ VIP ERİŞİM',vipH:'Turistlerin bilmediği +247 gizli yer',
     vipP:'Önce 5 ücretsiz mekanı dene. Beğenirsen tüm 252 yer, arama, rehber ve günlük planlar için VIP erişimini aç.',
     vp1:'✓ Tüm 252 yer',vp2:'✓ Arama ve AI Rehber',vp3:'✓ Bütçe ve Planlar',vp4:'✓ Ömür boyu kod',
-    vipBtn1:'5 ücretsiz yeri dene',vipBtn2:'Telegram’dan VIP kod al (@Muslim_Ostanov)',
+    vipBtn1:'5 ücretsiz yeri dene',vipBtn2:'Bottan kişisel VIP kod al',shareFriends:'Arkadaşlarınla paylaş',shareMsg:'🕌 Istanbul VIP Gid — Google Haritada 252 yer, havalimanı ulaşımı ve sesli rehber! 5 yer ücretsiz 👇',
     footOpen:'Uygulamayı aç',dockTitle:'Istanbul VIP Gid',dockSub:'5 mekan ücretsiz açık',dockBtn:'Aç →'
   }
 };
@@ -858,7 +863,16 @@ const onScroll=()=>dock.classList.toggle('show',window.scrollY>340);
 window.addEventListener('scroll',onScroll,{passive:true});
 onScroll();
 
-// Telegram link handler
+// Telegram link & Share with friends handler
+document.getElementById('shareLandingBtn').addEventListener('click',()=>{
+  const shareUrl='https://muslimceek.github.io/gid/';
+  const txt=(T[curLang]&&T[curLang].shareMsg)||T.ru.shareMsg;
+  const tgShare='https://t.me/share/url?url='+encodeURIComponent(shareUrl)+'&text='+encodeURIComponent(txt);
+  if(tg){tg.openTelegramLink(tgShare);return}
+  if(navigator.share){navigator.share({title:'Istanbul VIP Gid',text:txt,url:shareUrl}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(txt+'\n'+shareUrl)}catch(_){}
+  window.open(tgShare,'_blank','noopener');
+});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-tg]');
   if(a&&tg){e.preventDefault();tg.openTelegramLink(a.href)}
