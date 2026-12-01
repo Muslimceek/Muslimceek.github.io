@@ -318,6 +318,34 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .payCodeRow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
 .payCodeRow input{min-height:44px;font-weight:700;letter-spacing:.08em;text-align:center;text-transform:uppercase}
 .payCodeRow button{min-height:44px;padding:0 16px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:.86rem}
+/* Hidden owner-only Admin Panel */
+.admGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+.admKpi{padding:11px 8px;border-radius:16px;background:var(--cell2);border:.5px solid var(--sep);text-align:center}
+.admKpi b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--label)}
+.admKpi b.g{color:#30d158}.admKpi b.gold{color:#f5c542}.admKpi b.b{color:#38bdf8}
+.admKpi span{display:block;font-size:.68rem;color:var(--label2);margin-top:2px;font-weight:600}
+.admNew{padding:12px;border-radius:18px;background:var(--cell2);border:.5px solid var(--sep);margin-bottom:14px}
+.admNewRow{display:grid;grid-template-columns:1fr 66px 66px;gap:6px;margin-top:8px}
+.admNewRow input,.admNewRow select{min-height:38px;padding:0 10px;border-radius:11px;background:var(--bg);color:var(--label);border:.5px solid var(--sep);font-size:.82rem;font-weight:600}
+.admTabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px}
+.admTabs::-webkit-scrollbar{display:none}
+.admTab{padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--cell2);color:var(--label2);border:.5px solid var(--sep);white-space:nowrap}
+.admTab.on{background:var(--blue);color:#fff;border-color:transparent}
+.admCard{padding:12px;border-radius:18px;background:var(--cell2);border:.5px solid var(--sep);margin-bottom:9px}
+.admCardTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.admCode{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.98rem;font-weight:800;letter-spacing:.04em;color:var(--label)}
+.admSt{font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px}
+.admSt.active{background:rgba(48,209,88,.18);color:#30d158}
+.admSt.unused{background:rgba(10,132,255,.18);color:#38bdf8}
+.admSt.expired{background:rgba(255,159,10,.18);color:#ff9f0a}
+.admSt.revoked{background:rgba(255,69,58,.2);color:#ff453a}
+.admMeta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:.76rem;color:var(--label2)}
+.admBtns{display:flex;flex-wrap:wrap;gap:6px}
+.admBtn{padding:6px 10px;border-radius:10px;font-size:.74rem;font-weight:700;background:rgba(255,255,255,.07);color:var(--label);border:.5px solid var(--sep)}
+.admBtn.add{background:rgba(10,132,255,.18);color:#38bdf8;border-color:rgba(56,189,248,.3)}
+.admBtn.lim{background:rgba(191,90,242,.18);color:#d8b4fe;border-color:rgba(191,90,242,.3)}
+.admBtn.kick{background:rgba(255,69,58,.18);color:#ff6961;border-color:rgba(255,69,58,.3)}
+.admBtn.ok{background:rgba(48,209,88,.18);color:#30d158;border-color:rgba(48,209,88,.3)}
 
 .num-pop{animation:numPop 260ms var(--out)}
 @keyframes numPop{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1);opacity:1}}
@@ -678,7 +706,7 @@ body.kbd .ask{bottom:10px}#v-chat{padding-bottom:calc(90px + env(safe-area-inset
   <div class="nav">Istanbul</div>
   <div class="page">
     <div class="topbar">
-      <div class="livepill"><span class="dot"></span><span>Istanbul</span><span id="istClock" style="opacity:.65;font-variant-numeric:tabular-nums"></span></div>
+      <div class="livepill" id="istLivePill"><span class="dot"></span><span>Istanbul</span><span id="istClock" style="opacity:.65;font-variant-numeric:tabular-nums"></span></div>
       <div class="topacts">
         <button class="gbtn ico" id="shareAppBtn" data-share-app aria-label="Поделиться с друзьями" title="Поделиться с друзьями"><i class="ph-fill ph-share-network"></i></button>
         <button class="gbtn ico" id="helpOnbBtn" aria-label="Qo'llanma" title="Qo'llanma"><i class="ph-fill ph-question"></i></button>
@@ -2218,9 +2246,246 @@ function onboard(){
 }
 $('#helpOnbBtn').onclick=()=>{haptic();onboard()};
 
+// === Hidden Owner-Only Admin Panel + Live Visitor Counter + Live Revocation Check ===
+const ADMIN_API='https://turkiyada-bot.vercel.app/api/admin';
+const OWNER_TG_ID=1788817433;
+let admKey='';try{admKey=sessionStorage.getItem('gid_adm_k')||''}catch(_){}
+let admData=null,admFilter='all',admSearch='';
+
+function getDeviceId(){
+  let d='';try{d=localStorage.getItem('gid_device')||''}catch(_){}
+  if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('gid_device',d)}catch(_){}}
+  return d;
+}
+
+// 1. Silent visit counter (once per browser session)
+try{
+  if(!sessionStorage.getItem('gid_vping')){
+    sessionStorage.setItem('gid_vping','1');
+    fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'visit',device:getDeviceId(),lang:lang||'ru',vip:isVip})}).catch(()=>{});
+  }
+}catch(_){}
+
+// 2. Live revocation check: if admin kicked/revoked this user's code, lock them out immediately
+try{
+  const authRaw=localStorage.getItem('gid_auth');
+  if(authRaw){
+    const au=JSON.parse(authRaw);
+    if(au&&au.code&&au.device){
+      fetch('https://yeoursdadumvobnlaqwq.supabase.co/rest/v1/rpc/gid_open',{method:'POST',headers:{'content-type':'application/json',apikey:'sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ',authorization:'Bearer sb_publishable_TcYmYxYVbbpJETdBEjRW5Q_G7X-50PQ'},body:JSON.stringify({p_code:au.code,p_device:au.device})})
+        .then(r=>r.json().catch(()=>({}))).then(j=>{
+          if(j&&!j.data){
+            isVip=false;
+            try{localStorage.removeItem('gid_vip');localStorage.removeItem('gid_auth')}catch(_){}
+            list();today();renderToPicks();
+          }
+        }).catch(()=>{});
+    }
+  }
+}catch(_){}
+
+async function admCall(payload){
+  const headers={'Content-Type':'application/json'};
+  if(tg&&tg.initData)headers['X-Tg-Init-Data']=tg.initData;
+  if(admKey)headers['X-Admin-Key']=admKey;
+  const r=await fetch(ADMIN_API,{method:'POST',headers,body:JSON.stringify(payload)});
+  const j=await r.json().catch(()=>({ok:false,error:'Ошибка сети'}));
+  return {status:r.status,data:j};
+}
+
+function renderAdminLogin(errMsg=''){
+  open(`<div class="pad plain rise">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <span style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f5c542,#ff9f0a);display:grid;place-items:center;color:#111;font-size:1.3rem"><i class="ph-fill ph-shield-star"></i></span>
+      <div><h2 class="mtitle" style="margin:0;font-size:1.35rem">Админ-панель</h2><small style="color:var(--label2)">Только для владельца</small></div>
+    </div>
+    <div class="payCodeBox" style="margin-top:14px">
+      <small style="display:block;font-weight:700;color:var(--label2);font-size:.76rem">Введите админ-ключ:</small>
+      <div class="payCodeRow">
+        <input id="admKeyIn" type="password" placeholder="••••••••••" autocomplete="off" style="text-transform:none;letter-spacing:.04em">
+        <button type="button" id="admKeyGo">Войти</button>
+      </div>
+      <p class="err" id="admKeyErr" style="margin:6px 2px 0">${esc(errMsg)}</p>
+    </div>
+  </div>`);
+}
+
+function renderAdminUI(){
+  if(!admData)return;
+  const s=admData.stats||{};
+  const all=admData.codes||[];
+  const q=admSearch.trim().toLowerCase();
+  const listC=all.filter(c=>{
+    if(admFilter!=='all'&&c.status!==admFilter)return false;
+    if(q&&!c.code.toLowerCase().includes(q)&&!(c.name||'').toLowerCase().includes(q))return false;
+    return true;
+  });
+  const stLabel=c=>{
+    if(c.status==='active'){const d=Math.floor(c.left_hours/24),h=c.left_hours%24;return `🟢 ${d?d+'д ':''}${h}ч`}
+    if(c.status==='unused')return `⏳ ${c.days} дн`;
+    if(c.status==='expired')return '⌛ Истёк';
+    return '🔴 Уволен';
+  };
+  open(`<div class="pad plain rise">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#f5c542,#ff9f0a);display:grid;place-items:center;color:#111;font-size:1.15rem"><i class="ph-fill ph-crown"></i></span>
+        <div><h2 class="mtitle" style="margin:0;font-size:1.25rem">Админ-панель</h2><small style="color:var(--label2)">Управление пользователями</small></div>
+      </div>
+      <button type="button" class="admBtn" id="admRefresh"><i class="ph-bold ph-arrows-clockwise"></i> Обновить</button>
+    </div>
+
+    <div class="admGrid">
+      <div class="admKpi"><b class="b">${s.total_visits||0}</b><span>Всего зашли</span></div>
+      <div class="admKpi"><b class="g">${s.today_visits||0}</b><span>Сегодня</span></div>
+      <div class="admKpi"><b>${s.active_24h||0}</b><span>За 24 часа</span></div>
+      <div class="admKpi"><b class="gold">${s.active_vip||0}</b><span>Активных VIP</span></div>
+      <div class="admKpi"><b>${s.total_codes||0}</b><span>Всего кодов</span></div>
+      <div class="admKpi"><b>${s.orders||0}</b><span>Заявок</span></div>
+    </div>
+
+    <div class="admNew">
+      <div style="font-size:.78rem;font-weight:700;color:var(--label)">+ Выдать новый VIP-код</div>
+      <div class="admNewRow">
+        <input id="admNewName" placeholder="Имя клиента" value="">
+        <select id="admNewDays"><option value="1">1 дн</option><option value="3" selected>3 дн</option><option value="7">7 дн</option><option value="14">14 дн</option><option value="30">30 дн</option><option value="365">1 год</option></select>
+        <select id="admNewMax"><option value="1" selected>1 📱</option><option value="2">2 📱</option><option value="3">3 📱</option><option value="5">5 📱</option></select>
+      </div>
+      <button type="button" class="btn wide press" id="admCreateBtn" style="margin-top:8px;min-height:40px;font-size:.86rem;background:linear-gradient(135deg,#0a84ff,#38bdf8)"><i class="ph-bold ph-plus"></i>Создать и скопировать код</button>
+    </div>
+
+    <input id="admSearchIn" placeholder="Поиск по коду или имени..." value="${esc(admSearch)}" style="width:100%;min-height:38px;padding:0 12px;border-radius:12px;background:var(--cell2);color:var(--label);border:.5px solid var(--sep);margin-bottom:8px;font-size:.84rem">
+
+    <div class="admTabs">
+      <button type="button" class="admTab ${admFilter==='all'?'on':''}" data-af="all">Все (${all.length})</button>
+      <button type="button" class="admTab ${admFilter==='active'?'on':''}" data-af="active">🟢 Активные (${all.filter(x=>x.status==='active').length})</button>
+      <button type="button" class="admTab ${admFilter==='unused'?'on':''}" data-af="unused">⏳ Новые (${all.filter(x=>x.status==='unused').length})</button>
+      <button type="button" class="admTab ${admFilter==='revoked'?'on':''}" data-af="revoked">🔴 Откл. (${all.filter(x=>x.status==='revoked').length})</button>
+    </div>
+
+    ${listC.length?listC.map(c=>`<div class="admCard">
+      <div class="admCardTop">
+        <span class="admCode" data-copy-code="${esc(c.code)}" style="cursor:pointer" title="Скопировать">${esc(c.code)}</span>
+        <span class="admSt ${c.status}">${stLabel(c)}</span>
+      </div>
+      <div class="admMeta">
+        <span>👤 ${esc(c.name||'Без имени')}</span>
+        <span>📱 ${c.devices} / ${c.max} тел.</span>
+        <span>📅 ${c.days} дн</span>
+      </div>
+      <div class="admBtns">
+        <button type="button" class="admBtn add" data-adm-act="extend" data-code="${esc(c.code)}" data-val="3">+3 дн</button>
+        <button type="button" class="admBtn add" data-adm-act="extend" data-code="${esc(c.code)}" data-val="7">+7 дн</button>
+        <button type="button" class="admBtn lim" data-adm-act="set_limit" data-code="${esc(c.code)}" data-val="${c.max+1}">+1 📱 (${c.max+1})</button>
+        <button type="button" class="admBtn" data-adm-act="reset_devices" data-code="${esc(c.code)}">🔄 Сброс</button>
+        ${c.revoked
+          ?`<button type="button" class="admBtn ok" data-adm-act="unrevoke" data-code="${esc(c.code)}">✅ Вернуть</button>`
+          :`<button type="button" class="admBtn kick" data-adm-act="revoke" data-code="${esc(c.code)}">🚫 Уволить</button>`}
+      </div>
+    </div>`).join(''):'<p class="empty">Нет записей</p>'}
+    <div style="height:24px"></div>
+  </div>`);
+}
+
+async function openAdminPanel(){
+  haptic('medium');
+  open(`<div class="pad plain rise" style="text-align:center;padding:48px 20px"><b style="font-size:1rem">Загрузка админ-панели...</b></div>`);
+  const res=await admCall({action:'dashboard'});
+  if(res.status===403){renderAdminLogin();return}
+  if(res.data&&res.data.ok){admData=res.data;renderAdminUI()}
+  else renderAdminLogin(res.data&&res.data.error||'Ошибка доступа');
+}
+
+// Hidden triggers:
+// A) In Telegram, ONLY owner ID 1788817433 sees a subtle 👑 on the Istanbul pill
+try{
+  const tgUid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
+  if(Number(tgUid)===OWNER_TG_ID){
+    const pill=$('#istLivePill');
+    if(pill){
+      const crown=document.createElement('span');
+      crown.textContent='👑';crown.style.cssText='margin-left:2px;font-size:.78rem';
+      pill.appendChild(crown);
+      pill.style.cursor='pointer';
+      pill.addEventListener('click',()=>openAdminPanel());
+    }
+  }
+}catch(_){}
+
+// B) Secret 5-tap gesture on Istanbul pill (invisible to regular users)
+{
+  let taps=0,tapT=null;
+  const pill=$('#istLivePill');
+  if(pill)pill.addEventListener('click',()=>{
+    taps++;clearTimeout(tapT);
+    if(taps>=5){taps=0;openAdminPanel();return}
+    tapT=setTimeout(()=>{taps=0},1400);
+  });
+}
+
+// Admin modal event delegation
+mb.addEventListener('click',async e=>{
+  if(e.target.closest('#admKeyGo')){
+    const inp=$('#admKeyIn'),err=$('#admKeyErr');if(!inp)return;
+    admKey=inp.value.trim();
+    if(!admKey){err.textContent='Введите ключ';return}
+    err.textContent='...';
+    const res=await admCall({action:'dashboard'});
+    if(res.status===403||!(res.data&&res.data.ok)){
+      admKey='';try{sessionStorage.removeItem('gid_adm_k')}catch(_){}
+      err.textContent='Неверный ключ';return;
+    }
+    try{sessionStorage.setItem('gid_adm_k',admKey)}catch(_){}
+    admData=res.data;renderAdminUI();return;
+  }
+  if(e.target.closest('#admRefresh')){openAdminPanel();return}
+  const tabB=e.target.closest('[data-af]');
+  if(tabB){admFilter=tabB.dataset.af;renderAdminUI();return}
+  const cp=e.target.closest('[data-copy-code]');
+  if(cp){try{navigator.clipboard.writeText(cp.dataset.copyCode)}catch(_){}toast('📋 '+cp.dataset.copyCode);return}
+  if(e.target.closest('#admCreateBtn')){
+    const btn=e.target.closest('#admCreateBtn');btn.disabled=true;
+    const name=($('#admNewName')?.value||'').trim()||'Клиент';
+    const days=+($('#admNewDays')?.value||3);
+    const max_devices=+($('#admNewMax')?.value||1);
+    const res=await admCall({action:'create_code',name,days,max_devices});
+    if(res.data&&res.data.ok){
+      try{navigator.clipboard.writeText(res.data.code)}catch(_){}
+      toast('✅ Код создан: '+res.data.code);
+      const d=await admCall({action:'dashboard'});
+      if(d.data&&d.data.ok){admData=d.data;renderAdminUI()}
+    }else{toast('❌ Ошибка');btn.disabled=false}
+    return;
+  }
+  const actB=e.target.closest('[data-adm-act]');
+  if(actB){
+    actB.disabled=true;
+    const action=actB.dataset.admAct,code=actB.dataset.code,val=+(actB.dataset.val||0);
+    const body={action,code};
+    if(action==='extend')body.add_days=val;
+    if(action==='set_limit')body.max_devices=val;
+    const res=await admCall(body);
+    if(res.data&&res.data.ok){
+      haptic('medium');
+      toast(action==='revoke'?'🚫 Доступ закрыт':action==='unrevoke'?'✅ Доступ возвращён':action==='extend'?`✅ +${val} дн добавлено`:action==='set_limit'?`✅ Лимит: ${val} тел.`:'🔄 Телефон сброшен');
+      const d=await admCall({action:'dashboard'});
+      if(d.data&&d.data.ok){admData=d.data;renderAdminUI()}
+    }else{toast('❌ Ошибка');actB.disabled=false}
+    return;
+  }
+});
+mb.addEventListener('input',e=>{
+  if(e.target&&e.target.id==='admSearchIn'){
+    admSearch=e.target.value;
+    const pos=e.target.selectionStart;
+    renderAdminUI();
+    const ni=$('#admSearchIn');if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(_){}}
+  }
+});
+
 initMap();list();go();budget();today();loadFx();applyLangUI();
 if(cyr){walk(document.body);watch()}
-try{if(location.search.includes('kod=1')&&!isVip)setTimeout(()=>openPaywall(),350);else if(!localStorage.getItem('gid_onb'))setTimeout(onboard,450)}catch(e){}
+try{if(location.search.includes('panel=owner'))setTimeout(openAdminPanel,350);else if(location.search.includes('kod=1')&&!isVip)setTimeout(()=>openPaywall(),350);else if(!localStorage.getItem('gid_onb'))setTimeout(onboard,450)}catch(e){}
 document.addEventListener('click',e=>{const sb=e.target.closest('[data-share-app]');if(sb){e.preventDefault();shareGuide();return}const a=e.target.closest('a[data-tg]');if(a&&tg){e.preventDefault();tg.openTelegramLink(a.href)}});
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});
 }
