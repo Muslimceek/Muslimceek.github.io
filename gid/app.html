@@ -346,6 +346,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .admBtn.lim{background:rgba(191,90,242,.18);color:#d8b4fe;border-color:rgba(191,90,242,.3)}
 .admBtn.kick{background:rgba(255,69,58,.18);color:#ff6961;border-color:rgba(255,69,58,.3)}
 .admBtn.ok{background:rgba(48,209,88,.18);color:#30d158;border-color:rgba(48,209,88,.3)}
+.blurImg{filter:blur(16px) brightness(.42) saturate(1.1);transform:scale(1.22);pointer-events:none}
+.ppin.vipLock{background:linear-gradient(145deg,#1f1a0d,#0b0d14);border-color:#f5c542;display:grid;place-items:center;color:#f5c542;font-size:1.05rem;box-shadow:0 6px 18px rgba(245,197,66,.35)}
+.mpin.vipLock{background:linear-gradient(135deg,#f5c542,#ea580c);box-shadow:0 0 0 2px rgba(245,197,66,.32)}
 
 .num-pop{animation:numPop 260ms var(--out)}
 @keyframes numPop{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1);opacity:1}}
@@ -929,8 +932,12 @@ addEventListener('resize',()=>{map&&map.invalidateSize()});
 
 function makeIcon(p,photoMode,isAct){
   const [ic,col]=CAT[p.category]||CAT.history;
+  const lk=isLocked(p.id);
   if(!photoMode&&!isAct){
-    return L.divIcon({className:'',html:`<div class="mpin" style="--pc:${col}"></div>`,iconSize:[14,14],iconAnchor:[7,7]});
+    return L.divIcon({className:'',html:`<div class="mpin ${lk?'vipLock':''}" style="--pc:${col}"></div>`,iconSize:[14,14],iconAnchor:[7,7]});
+  }
+  if(lk){
+    return L.divIcon({className:'',html:`<div class="ppin vipLock ${isAct?'active':''}" style="--pc:#f5c542"><i class="ph-fill ph-lock-key"></i></div>`,iconSize:[42,42],iconAnchor:[21,46]});
   }
   const badge=p.category==='secret'?'<span class="pdot sec">✦</span>':(isFree(p)?'<span class="pdot">0₺</span>':'');
   return L.divIcon({className:'',html:`<div class="ppin ${isAct?'active':''}" style="--pc:${col}"><img src="${pImg(p,true)}" alt="" loading="lazy">${badge}</div>`,iconSize:[44,44],iconAnchor:[22,48]});
@@ -943,9 +950,10 @@ function updatePinModes(){
   filtered.forEach(p=>{
     const m=markers[p.id];if(!m)return;
     const isAct=p.id===activeId;
+    const lk=isLocked(p.id);
     const wantPhoto=isAct||showAllPhotos||FLAGSHIP.has(p.id)||(z>=13&&b.contains(p.coords));
-    if(m._photo!==wantPhoto||m._act!==isAct){
-      m._photo=wantPhoto;m._act=isAct;
+    if(m._photo!==wantPhoto||m._act!==isAct||m._lk!==lk){
+      m._photo=wantPhoto;m._act=isAct;m._lk=lk;
       m.setIcon(makeIcon(p,wantPhoto,isAct));
       m.setZIndexOffset(isAct?950:(wantPhoto?200:0));
     }
@@ -958,7 +966,7 @@ let isVip=false;try{isVip=!!localStorage.getItem('gid_vip')||!!localStorage.getI
 const isLocked=id=>!isVip&&!FREE_IDS.has(id);
 const ADMIN_TG='Muslim_Ostanov';
 const BOT_GID_URL='https://t.me/istanbulda_ish_bot?start=gid';
-const SHARE_URL='https://muslimceek.github.io/gid/';
+const SHARE_URL=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)?`https://t.me/istanbulda_ish_bot?start=gid_${tg.initDataUnsafe.user.id}`:BOT_GID_URL;
 
 function shareGuide(){
   haptic('medium');
@@ -1008,7 +1016,7 @@ function openPaywall(itemName=''){
 function renderCardHtml(p){
   const c=CAT[p.category]||CAT.history,sv=saved.includes(p.id),fr=isFree(p),lk=isLocked(p.id);
   return `<div class="mcard glass ${p.id===activeId?'active':''}" data-cid="${p.id}">
-    <div class="mcard-img" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><span class="mcard-tag">${lk?'🔒 VIP':(Lstr('c_'+p.category)||c[2])}</span></div>
+    <div class="mcard-img" data-p="${p.id}"><img class="${lk?'blurImg':''}" src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><span class="mcard-tag">${lk?'🔒 VIP':(Lstr('c_'+p.category)||c[2])}</span></div>
     <div class="mcard-body">
       <div>
         <div class="mcard-title ${lk?'blurTxt':''}" data-p="${p.id}">${esc(p.name)}</div>
@@ -1150,7 +1158,7 @@ function renderGrid(){
   const slice=filtered.slice(0,gridLimit);
   mgrid.innerHTML=slice.length?slice.map(p=>{
     const c=CAT[p.category]||CAT.history,fr=isFree(p),lk=isLocked(p.id);
-    return `<button class="gcard" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><div class="gt"><span class="gpill">${Lstr('c_'+p.category)||c[2]}</span>${lk?'<span class="gpill" style="background:linear-gradient(135deg,#f59e0b,#ea580c)">🔒 VIP</span>':(fr?`<span class="gpill" style="background:rgba(16,185,129,.78)">${Lstr('freeTag')}</span>`:'')}</div><div class="gb"><b class="${lk?'blurTxt':''}">${esc(p.name)}</b><small class="${lk?'blurTxt':''}">${esc(p.district.split('(')[0].trim())}</small></div></button>`;
+    return `<button class="gcard" data-p="${p.id}"><img class="${lk?'blurImg':''}" src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><div class="gt"><span class="gpill">${Lstr('c_'+p.category)||c[2]}</span>${lk?'<span class="gpill" style="background:linear-gradient(135deg,#f59e0b,#ea580c)">🔒 VIP</span>':(fr?`<span class="gpill" style="background:rgba(16,185,129,.78)">${Lstr('freeTag')}</span>`:'')}</div><div class="gb"><b class="${lk?'blurTxt':''}">${esc(p.name)}</b><small class="${lk?'blurTxt':''}">${esc(p.district.split('(')[0].trim())}</small></div></button>`;
   }).join('')+(filtered.length>gridLimit?`<button class="btn tinted wide" id="moreGrid" style="grid-column:span 2;margin-top:6px">${Lstr('showMore')} (${filtered.length-gridLimit})</button>`:''):`<p class="empty" style="grid-column:span 2">—</p>`;
 }
 
@@ -1360,7 +1368,7 @@ $('#to').value=toId;
 function renderToPicks(){
   $('#toPicks').innerHTML=QUICK_DESTS.map(byId).filter(Boolean).map(p=>{
     const lk=isLocked(p.id);
-    return `<button class="dpick ${p.id===toId?'on':''} ${lk?'locked':''}" data-dk="${p.id}"><img src="${pImg(p,true)}" alt="" loading="lazy"><span class="dpTag ${lk?'vip':''}">${lk?'🔒 VIP':'FREE'}</span><span class="dpName ${lk?'blurTxt':''}">${esc(p.name.split('—')[0].split('-')[0].trim())}</span></button>`;
+    return `<button class="dpick ${p.id===toId?'on':''} ${lk?'locked':''}" data-dk="${p.id}"><img class="${lk?'blurImg':''}" src="${pImg(p,true)}" alt="" loading="lazy"><span class="dpTag ${lk?'vip':''}">${lk?'🔒 VIP':'FREE'}</span><span class="dpName ${lk?'blurTxt':''}">${esc(p.name.split('—')[0].split('-')[0].trim())}</span></button>`;
   }).join('');
 }
 renderToPicks();
@@ -1732,7 +1740,7 @@ function today(){
   <div class="tiles m-in m-d4">${TILE_DEF.map(([k,tk,bg,glow,svg])=>`<button class="tile" data-sec="${k}"><span class="squircle" style="background:${bg};--glow:${glow}">${svg}</span>${Lstr(tk)}</button>`).join('')}</div>
 
   <div class="sechead m-in m-d5"><h3>${Lstr('featuredH')}</h3><button type="button" id="allPlacesBtn">${Lstr('allBtn')} (${P.length})</button></div>
-  <div class="hstrip m-in m-d5">${featured.map(p=>{const c=CAT[p.category]||CAT.history,lk=isLocked(p.id);return `<button class="pmini" data-p="${p.id}"><img src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><span class="ptag" ${lk?'style="background:linear-gradient(135deg,#f59e0b,#ea580c)"':''}>${lk?'🔒 VIP':(Lstr('c_'+p.category)||c[2])}</span><span class="pinfo"><b class="${lk?'blurTxt':''}">${esc(p.name)}</b><small class="${lk?'blurTxt':''}">${esc(p.district.split('(')[0].trim())}</small></span></button>`}).join('')}</div>
+  <div class="hstrip m-in m-d5">${featured.map(p=>{const c=CAT[p.category]||CAT.history,lk=isLocked(p.id);return `<button class="pmini" data-p="${p.id}"><img class="${lk?'blurImg':''}" src="${pImg(p,false)}" alt="${lk?'VIP':esc(p.name)}" loading="lazy"><span class="ptag" ${lk?'style="background:linear-gradient(135deg,#f59e0b,#ea580c)"':''}>${lk?'🔒 VIP':(Lstr('c_'+p.category)||c[2])}</span><span class="pinfo"><b class="${lk?'blurTxt':''}">${esc(p.name)}</b><small class="${lk?'blurTxt':''}">${esc(p.district.split('(')[0].trim())}</small></span></button>`}).join('')}</div>
 
   <div class="sechead m-in m-d6"><h3>${Lstr('todayPlan')}</h3></div>
   <button class="rcard m-in m-d6" id="planToday">
